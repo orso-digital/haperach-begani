@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>אישור ביקורות, הפרח בגני</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6e9d6;color:#2b2f1c;font:18px/1.55 Assistant,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:36px 20px 80px}h1{font:400 46px/1.1 Bellefair,serif;margin:0 0 24px}
+button{min-height:48px;padding:0 22px;border:1px solid #3f4a22;border-radius:2px;background:#fff;color:#2b2f1c;font:600 17px Assistant,Arial,sans-serif;cursor:pointer}
+button.yes,.tabs [aria-pressed=true]{background:#3f4a22;color:#fff}button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #6f7f2e;outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}article{background:#fff;padding:24px;margin-bottom:14px;display:grid;gap:12px}
+article p{margin:0;font-size:20px;overflow-wrap:anywhere;white-space:pre-line}.meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.meta b{font-weight:600}.meta time{color:#5a6140}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.stars{display:flex;gap:3px}.stars svg{width:20px;fill:#c9cdb4}.stars .on{fill:#6f7f2e}[hidden]{display:none!important}#msg{font-weight:600}
+</style>
+</head>
+<body><main>
+<h1>אישור ביקורות</h1>
+<p id="msg" role="status"></p>
+<button id="in" class="yes" hidden>כניסה עם חשבון Google</button>
+<div id="app" hidden><div class="tabs" id="tabs"></div><div id="rows"></div><button id="out" hidden>יציאה</button></div>
+</main>
+<script src="config.js"></script>
+<script src="reviews.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), names = { pending: 'ממתינות', approved: 'מאושרות', rejected: 'נדחו' };
+const none = { pending: 'אין ביקורות שמחכות לאישור.', approved: 'עוד לא אישרת ביקורות.', rejected: 'לא דחית אף ביקורת.' };
+let all = [], tab = 'pending', stop;
+const say = t => $('#msg').textContent = t;
+const button = (t, cls, fn) => { const b = document.createElement('button'); b.textContent = t; b.className = cls; b.onclick = fn; return b; };
+const set = async (id, s, b) => { b.disabled = true; try { await Reviews.setStatus(id, s); say(s === 'approved' ? 'הביקורת אושרה ומופיעה באתר.' : 'הביקורת נדחתה ולא מופיעה באתר.'); } catch { b.disabled = false; say('הפעולה לא נשמרה. נסה שוב.'); } };
+const draw = () => {
+  $('#tabs').replaceChildren(...Object.keys(names).map(k => { const b = button(`${names[k]} (${all.filter(r => r.status === k).length})`, '', () => { tab = k; say(''); draw(); }); b.setAttribute('aria-pressed', k === tab); return b; }));
+  const rows = all.filter(r => r.status === tab);
+  if (!rows.length) { const p = document.createElement('p'); p.textContent = none[tab]; return $('#rows').replaceChildren(p); }
+  $('#rows').replaceChildren(...rows.map(r => { const a = document.createElement('article'), m = document.createElement('div'), n = document.createElement('b'), t = document.createElement('time'), p = document.createElement('p'), x = document.createElement('div');
+    m.className = 'meta'; n.textContent = r.name; t.textContent = new Date(r.at).toLocaleDateString('he-IL'); m.append(starRow(r.rating), n, t); p.textContent = r.text; x.className = 'acts';
+    if (r.status !== 'approved') x.append(button('אישור', 'yes', e => set(r.id, 'approved', e.target)));
+    if (r.status !== 'rejected') x.append(button(r.status === 'approved' ? 'הסרה מהאתר' : 'דחייה', '', e => set(r.id, 'rejected', e.target)));
+    x.append(button('מחיקה לצמיתות', '', async e => { const b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'בטוח? אי אפשר לשחזר'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'מחיקה לצמיתות'; } }, 4000); return; } b.disabled = true; try { await Reviews.remove(r.id); say('הביקורת נמחקה.'); } catch { b.disabled = false; say('המחיקה לא הצליחה. נסה שוב.'); } }));
+    a.append(m, p, x); return a; }));
+};
+const open = async () => { $('#app').hidden = false; stop = await Reviews.watchAll(r => { all = r; draw(); }, () => { $('#app').hidden = true; $('#in').hidden = false; say('לחשבון הזה אין הרשאה לאשר ביקורות.'); }); };
+if (Reviews.demo) open();
+else {
+  $('#in').onclick = () => Reviews.signIn().catch(() => say('הכניסה לא הושלמה. נסה שוב.'));
+  $('#out').onclick = () => Reviews.signOut();
+  Reviews.onUser(u => { stop?.(); stop = null; $('#in').hidden = !!u; $('#out').hidden = !u; $('#app').hidden = !u; say(''); if (u) open(); }).catch(() => say('אין חיבור לשרת. רענן את העמוד.'));
+}
+}
+</script>
+</body>
+</html>
