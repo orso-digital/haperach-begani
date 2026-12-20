@@ -298,6 +298,7 @@ const soft = x => 1 - (1 - clamp(x)) ** 3;
 const words = [...story.children], whats = [...document.querySelectorAll('.what .grid > div')].map(box => ({ box, h: box.querySelector('h3'), p: box.querySelector('p'), v: 0 }));
 const growS = $('.grow'), growH = growS.querySelector('h2'), growP = growS.querySelector('.txt p'), growI = growS.querySelector('figure img');
 let grv = 0, grp = .5;
+let atEnd = false;
 let heroH = innerHeight, heroW = innerWidth, hs = 0, sv = 0, gv = 0, run2 = 0, galOpen = false, due = false;
 const fx = (e, s) => { if (s >= .999) { e.style.opacity = e.style.filter = e.style.transform = ''; return; } e.style.opacity = s.toFixed(3); e.style.filter = `blur(${(Math.round((1 - s) * 12) / 2)}px)`; e.style.transform = `translate3d(0,${(8 * (1 - s)).toFixed(1)}px,0)`; };
 const targets = H => { const still = calm.matches;
@@ -323,7 +324,7 @@ let gRect = null; const g0 = () => gRect ||= gal.getBoundingClientRect();
 const kick = () => { gRect = null; if (!run2) run2 = requestAnimationFrame(frame); };
 const draw = () => { due = false; const H = innerHeight, y = scrollY;
   { const b = track.getBoundingClientRect(), now = b.bottom > H * .15 && b.top < H * .85 && (galOpen || calm.matches); if (now !== seen) { seen = now; play(); } }
-  $('#float').classList.toggle('show', y > H * .8 && $('#reviews').getBoundingClientRect().top > H * .8);
+  $('#float').classList.toggle('show', y > H * .8 && $('#reviews').getBoundingClientRect().top > H * .8); { const g = $('#visit').getBoundingClientRect().bottom < H + 120; if (g !== atEnd) { atEnd = g; document.body.style.backgroundColor = g ? '#3f4a22' : ''; } }
   kick(); };
 const ask = () => { if (!due) { due = true; requestAnimationFrame(draw); } };
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { if (Math.abs(innerHeight - heroH) > 160 || innerWidth !== heroW) { heroH = innerHeight; heroW = innerWidth; } measure(); size(); ask(); }); play(); if (SITE.businessId) { $('#biz').hidden = false; $('#biz').textContent = 'עוסק / ח.פ ' + SITE.businessId; } quiet.addEventListener('change', ask); addEventListener('a11y', () => { play(); size(); ask(); }); draw();
