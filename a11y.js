@@ -41,7 +41,7 @@ const apply = () => {
 // המיקום נשמר כחלק מהמסך, כדי שיתאים גם אחרי סיבוב הטלפון
 const W = () => root.clientWidth - S, H = () => innerHeight - S, keep = (v, m) => Math.min(m - 8, Math.max(8, v));
 const place = (x, y) => { x = keep(x, W()); y = keep(y, H()); box.style.left = x + 'px'; box.style.top = y + 'px'; return [x, y]; };
-const put = () => st.x === null ? place(16, H() - 84) : place(st.x * W(), st.y * H());
+const put = () => st.x === null ? place(16, H() - 150) : place(st.x * W(), st.y * H());
 const move = (x, y) => { [x, y] = place(x, y); st.x = x / W(); st.y = y / H(); };
 const open = on => { pop.hidden = !on; btn.setAttribute('aria-expanded', on); if (!on) return;
   const b = box.getBoundingClientRect(), low = b.top > innerHeight / 2;
