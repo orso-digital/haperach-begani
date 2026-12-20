@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ishur.html
+
+Sitemap: https://haperachbegani-flowers.co.il/sitemap.xml
