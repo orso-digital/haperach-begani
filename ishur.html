@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>אישור ביקורות, הפרח בגני</title>
+<title>ניהול האתר, הפרח בגני</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e6e9d6;color:#2b2f1c;font:18px/1.55 Assistant,Arial,sans-serif}
@@ -13,14 +13,31 @@ button{min-height:48px;padding:0 22px;border:1px solid #3f4a22;border-radius:2px
 button.yes,.tabs [aria-pressed=true]{background:#3f4a22;color:#fff}button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #6f7f2e;outline-offset:2px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}article{background:#fff;padding:24px;margin-bottom:14px;display:grid;gap:12px}
 article p{margin:0;font-size:20px;overflow-wrap:anywhere;white-space:pre-line}.meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.meta b{font-weight:600}.meta time{color:#5a6140}
-.acts{display:flex;flex-wrap:wrap;gap:10px}.stars{display:flex;gap:3px}.stars svg{width:20px;fill:#c9cdb4}.stars .on{fill:#6f7f2e}[hidden]{display:none!important}#msg{font-weight:600}
+#ed{display:grid;gap:26px}#ed fieldset{border:0;background:#fff;padding:22px;margin:0;display:grid;gap:16px}#ed legend{font:400 28px Bellefair,serif;padding:0;margin-bottom:4px;float:right;width:100%}#ed label{display:grid;gap:6px;font-weight:600}#ed small{font-weight:400;color:#5a6140}#ed input,#ed textarea{width:100%;padding:12px 14px;border:1px solid #7f8858;border-radius:2px;background:#fff;color:#2b2f1c;font:17px/1.5 Assistant,Arial,sans-serif}#ed textarea{min-height:84px;resize:vertical}#ed input[dir=ltr]{text-align:left}.save{position:sticky;bottom:0;background:#e6e9d6;padding:14px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#pvd{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:12px;border:0;background:#e6e9d6}#pvd::backdrop{background:rgba(0,0,0,.4)}.pvbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pvbar .tabs{margin:0}#stage{height:calc(100dvh - 120px);overflow:hidden;display:flex;justify-content:center;align-items:flex-start;margin-top:10px}#pvf{border:1px solid #7f8858;background:#fff;transform-origin:top center;flex:none}.pvnote{margin:6px 0 0;font-size:15px;text-align:center}.acts{display:flex;flex-wrap:wrap;gap:10px}.stars{display:flex;gap:3px}.stars svg{width:20px;fill:#c9cdb4}.stars .on{fill:#6f7f2e}[hidden]{display:none!important}#msg{font-weight:600}
 </style>
 </head>
 <body><main>
-<h1>אישור ביקורות</h1>
+<h1>ניהול האתר</h1>
 <p id="msg" role="status"></p>
 <button id="in" class="yes" hidden>כניסה עם חשבון Google</button>
-<div id="app" hidden><div class="tabs" id="tabs"></div><div id="rows"></div><button id="out" hidden>יציאה</button></div>
+<div id="app" hidden><div class="tabs" id="mode"><button type="button" data-m="rev" aria-pressed="true">ביקורות</button><button type="button" data-m="ed" aria-pressed="false">עריכת האתר</button></div>
+<div id="revs"><div class="tabs" id="tabs"></div><div id="rows"></div></div>
+<form id="ed" hidden novalidate>
+<fieldset><legend>יצירת קשר וקישורים</legend>
+<label>וואטסאפ של החנות<small>קישור (https://wa.me/...) או מספר טלפון, למשל 050-1234567</small><input name="wa" dir="ltr" inputmode="url"></label>
+<label>טלפון החנות<small>כפי שיופיע באתר, למשל 050-3417333</small><input name="phone" dir="ltr" inputmode="tel"></label>
+<label>אינסטגרם<small>קישור מלא שמתחיל ב-https://</small><input name="ig" dir="ltr" inputmode="url"></label>
+<label>Wolt<small>קישור מלא שמתחיל ב-https://</small><input name="wolt" dir="ltr" inputmode="url"></label>
+<label>טופס משלוח<small>קישור מלא שמתחיל ב-https://</small><input name="form" dir="ltr" inputmode="url"></label>
+</fieldset>
+<fieldset><legend>שעות פתיחה</legend>
+<label>שורה לכל יום<small>יום | שעות, למשל: רביעי–חמישי | 10:00–19:00</small><textarea name="hours" rows="4"></textarea></label>
+</fieldset>
+<fieldset id="texts"><legend>טקסטים באתר</legend></fieldset>
+<div class="save"><button type="button" id="pv">תצוגה מקדימה</button><button class="yes" type="submit">שמירה</button><span id="edmsg" role="status"></span></div>
+</form>
+<dialog id="pvd" aria-label="תצוגה מקדימה"><div class="pvbar"><div class="tabs" id="dev"><button type="button" data-w="390" aria-pressed="true">טלפון</button><button type="button" data-w="820" aria-pressed="false">טאבלט</button><button type="button" data-w="1280" aria-pressed="false">מחשב</button></div><button type="button" id="pvx">סגירה</button></div><div id="stage"><iframe id="pvf" title="תצוגה מקדימה של האתר"></iframe></div><p class="pvnote">זו תצוגה בלבד. השינויים נשמרים רק אחרי לחיצה על "שמירה".</p></dialog>
+<button id="out" hidden>יציאה</button></div>
 </main>
 <script src="config.js"></script>
 <script src="reviews.js"></script>
@@ -43,6 +60,55 @@ const draw = () => {
     x.append(button('מחיקה לצמיתות', '', async e => { const b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'בטוח? אי אפשר לשחזר'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'מחיקה לצמיתות'; } }, 4000); return; } b.disabled = true; try { await Reviews.remove(r.id); say('הביקורת נמחקה.'); } catch { b.disabled = false; say('המחיקה לא הצליחה. נסה שוב.'); } }));
     a.append(m, p, x); return a; }));
 };
+
+// עריכת האתר: ברירות המחדל נקראות מהאתר עצמו, וההגדרות נשמרות ב-Firestore (settings/site)
+const KEYS = ['wa', 'phone', 'ig', 'wolt', 'form'];
+const linkKey = h => h.includes('wa.me/message/APTWRSOYKRQOG1') ? 'wa' : h.includes('instagram.com/herzliya_flowers') ? 'ig' : h.includes('wolt.com') ? 'wolt' : h.includes('mishloach') ? 'form' : h.startsWith('tel:') ? 'phone' : '';
+let edReady = false;
+const edLoad = async () => {
+  if (edReady) return; const f = $('#ed'); $('#edmsg').textContent = 'טוען…';
+  try {
+    const [html, S] = await Promise.all([fetch('index.html').then(r => r.text()), Reviews.getSettings()]);
+    const doc = new DOMParser().parseFromString(html, 'text/html'), def = {};
+    doc.querySelectorAll('a[href]').forEach(a => { const k = linkKey(a.getAttribute('href')); if (k && !def[k]) def[k] = k === 'phone' ? a.textContent.trim() : a.getAttribute('href'); });
+    KEYS.forEach(k => f.elements[k].value = S[k] || def[k] || '');
+    const dl = [...doc.querySelectorAll('#hours > *')], rows = []; for (let i = 0; i < dl.length; i += 2) rows.push(dl[i].textContent + ' | ' + (dl[i + 1]?.textContent || ''));
+    f.elements.hours.value = S.hours || rows.join('\n');
+    const T = S.texts || {};
+    $('#texts').replaceChildren($('#texts legend'), ...[...doc.querySelectorAll('[data-e]')].map(e => { const l = document.createElement('label'), t = document.createElement('textarea');
+      l.textContent = e.dataset.l; t.name = 't_' + e.dataset.e; t.rows = 2; t.value = T[e.dataset.e] || e.textContent.trim(); t.dataset.def = e.textContent.trim(); l.append(t); return l; }));
+    edReady = true; $('#edmsg').textContent = '';
+  } catch { $('#edmsg').textContent = 'לא הצלחתי לטעון את ההגדרות. רענן את העמוד.'; }
+};
+$('#ed').onsubmit = async e => {
+  e.preventDefault(); const f = e.target, v = {}, bad = [];
+  KEYS.forEach(k => { v[k] = f.elements[k].value.trim(); });
+  ['ig', 'wolt', 'form'].forEach(k => { if (v[k] && !/^https:\/\/\S+$/i.test(v[k])) bad.push(k); });
+  if (v.wa && !/^https:\/\/\S+$/i.test(v.wa) && v.wa.replace(/\D/g, '').length < 9) bad.push('wa');
+  if (v.phone && v.phone.replace(/\D/g, '').length < 9) bad.push('phone');
+  if (bad.length) { $('#edmsg').textContent = 'יש קישור או מספר לא תקין. בדוק את השדות המסומנים.'; bad.forEach(k => f.elements[k].setAttribute('aria-invalid', 'true')); f.elements[bad[0]].focus(); return; }
+  KEYS.forEach(k => f.elements[k].removeAttribute('aria-invalid'));
+  v.hours = f.elements.hours.value.trim(); v.texts = {};
+  f.querySelectorAll('#texts textarea').forEach(t => { const x = t.value.trim(); if (x && x !== t.dataset.def) v.texts[t.name.slice(2)] = x; });
+  const b = f.querySelector('[type=submit]'); b.disabled = true; $('#edmsg').textContent = 'שומר…';
+  try { await Reviews.saveSettings(v); $('#edmsg').textContent = 'נשמר. השינויים יופיעו באתר בטעינה הבאה.'; } catch { $('#edmsg').textContent = 'השמירה לא הצליחה. נסה שוב.'; }
+  b.disabled = false;
+};
+
+// תצוגה מקדימה: האתר נטען במסגרת ומקבל את הטיוטה מהטופס, בלי לשמור כלום
+const draft = () => { const f = $('#ed'), v = {}; KEYS.forEach(k => v[k] = f.elements[k].value.trim()); v.hours = f.elements.hours.value.trim(); v.texts = {};
+  f.querySelectorAll('#texts textarea').forEach(t => { const x = t.value.trim(); if (x) v.texts[t.name.slice(2)] = x; }); return v; };
+let devW = 390;
+const fit = () => { const st = $('#stage'), fr = $('#pvf'), h = devW === 390 ? 844 : devW === 820 ? 1180 : 800;
+  const k = Math.min(1, st.clientWidth / devW, st.clientHeight / h); fr.style.width = devW + 'px'; fr.style.height = h + 'px'; fr.style.transform = `scale(${k})`; };
+const send = () => $('#pvf').contentWindow?.postMessage({ type: 'site-preview', settings: draft() }, location.origin);
+addEventListener('message', e => { if (e.origin === location.origin && e.data?.type === 'preview-ready') send(); });
+$('#pv').onclick = () => { $('#pvd').showModal(); fit(); $('#pvf').src = 'index.html?preview=1&t=' + Date.now(); };
+$('#pvx').onclick = () => $('#pvd').close();
+$('#dev').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; devW = +b.dataset.w; $('#dev').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit(); };
+addEventListener('resize', () => { if ($('#pvd').open) fit(); });
+$('#mode').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const ed = b.dataset.m === 'ed';
+  $('#mode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ed').hidden = !ed; $('#revs').hidden = ed; say(''); if (ed) edLoad(); };
 const open = async () => { $('#app').hidden = false; stop = await Reviews.watchAll(r => { all = r; draw(); }, () => { $('#app').hidden = true; $('#in').hidden = false; say('לחשבון הזה אין הרשאה לאשר ביקורות.'); }); };
 if (Reviews.demo) open();
 else {

@@ -12,7 +12,9 @@ window.Reviews = (() => {
     watchApproved(cb) { const f = () => cb(local.all().filter(r => r.status === 'approved')); f(); addEventListener('reviews-changed', f); addEventListener('storage', f); },
     watchAll(cb) { const f = () => cb(local.all()); f(); addEventListener('reviews-changed', f); addEventListener('storage', f); },
     async remove(id) { local.save(local.all().filter(r => r.id !== id)); },
-    async setStatus(id, status) { local.save(local.all().map(r => r.id === id ? { ...r, status } : r)); }
+    async setStatus(id, status) { local.save(local.all().map(r => r.id === id ? { ...r, status } : r)); },
+    async getSettings() { try { return JSON.parse(localStorage.getItem('haperach-settings')) || {}; } catch { return {}; } },
+    async saveSettings(v) { localStorage.setItem('haperach-settings', JSON.stringify(v)); }
   };
   const base = `https://www.gstatic.com/firebasejs/${V}/`;
   // ללקוחות נטענת גרסה קלה של Firestore; מסך האישור צריך את המלאה כדי להתעדכן לבד
@@ -32,6 +34,8 @@ window.Reviews = (() => {
     async watchAll(cb, fail) { const { fs, db } = await full(); return fs.onSnapshot(fs.collection(db, 'reviews'), s => cb(rows(s)), fail); },
     async setStatus(id, status) { const { fs, db } = await full(); await fs.updateDoc(fs.doc(db, 'reviews', id), { status }); },
     async remove(id) { const { fs, db } = await full(); await fs.deleteDoc(fs.doc(db, 'reviews', id)); },
+    async getSettings() { const { fs, db } = await full(); const d = await fs.getDoc(fs.doc(db, 'settings', 'site')); return d.exists() ? d.data() : {}; },
+    async saveSettings(v) { const { fs, db } = await full(); await fs.setDoc(fs.doc(db, 'settings', 'site'), { ...v, updatedAt: fs.serverTimestamp() }); },
     async onUser(cb) { const { m, a } = await auth(); m.onAuthStateChanged(a, cb); },
     async signIn() { const { m, a } = await auth(); await m.signInWithPopup(a, new m.GoogleAuthProvider()); },
     async signOut() { const { m, a } = await auth(); await m.signOut(a); }
