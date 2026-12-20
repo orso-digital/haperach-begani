@@ -235,10 +235,18 @@ const media = [   // קובץ, תיאור, ו־1 בסוף אם זו תמונה �
   ['p3.jpg', 'סחלב לבן בעציץ']
 ];
 const track = $('#track');
-track.innerHTML = media.map(([f, alt, tall]) => `<div class="item${tall || f.endsWith('.mp4') ? ' film' : ''}"><div>${f.endsWith('.mp4')
-  ? `<video src="media/${f}" data-poster="media/${f.replace('.mp4', '.jpg')}" muted loop playsinline preload="metadata" aria-label="${alt}"></video><button class="mark" type="button"><svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true"><path class="pl" d="M3 1l16 10L3 21z"/><path class="pa" d="M3 2h5v18H3zM12 2h5v18h-5z"/></svg></button>`
-  : `<img data-src="media/${f}" alt="${alt}" decoding="async">`}</div></div>`).join('');
-const items = [...track.children], n = items.length;
+// פריט בגלריה: קובץ מתיקיית media או קישור מלא (תמונות וסרטונים שהועלו מדף הניהול)
+const isVid = f => /\.(mp4|mov|webm|m4v)(\?|$)/i.test(f) || f.includes('/video/upload/');
+const posterOf = src => src.includes('/video/upload/') ? src.replace('/video/upload/', '/video/upload/so_0,f_jpg,q_auto,w_900/').replace(/\.[a-z0-9]+$/i, '.jpg') : src.replace(/\.(mp4|mov|webm|m4v)$/i, '.jpg');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const itemHTML = ([f, alt = '', tall]) => { const src = /^https:\/\//.test(f) ? f : 'media/' + f, v = isVid(f);
+  return `<div class="item${tall || v ? ' film' : ''}"><div>${v
+  ? `<video src="${esc(src)}" data-poster="${esc(posterOf(src))}" muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video><button class="mark" type="button"><svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true"><path class="pl" d="M3 1l16 10L3 21z"/><path class="pa" d="M3 2h5v18H3zM12 2h5v18h-5z"/></svg></button>`
+  : `<img data-src="${esc(src)}" alt="${esc(alt)}" decoding="async">`}</div></div>`; };
+let items = [], n = 0, galKey = '';
+const build = list => { galKey = JSON.stringify(list); track.innerHTML = list.map(itemHTML).join(''); items = [...track.children]; n = items.length; };
+let gal0 = media; try { const c = JSON.parse(localStorage.getItem('haperach-gallery')); if (Array.isArray(c) && c.length) gal0 = c; } catch {}
+build(gal0);
 // גלריה מעגלית: pos הוא המיקום הנוכחי, target הוא היעד. אחרי הפריט האחרון בא הראשון באותה תנועה
 let pos = 0, target = 0, cur = -1, seen = false, moving = 0, then = 0;
 const wrap = i => ((i % n) + n) % n, off = i => { const d = wrap(i - pos); return d > n / 2 ? d - n : d; };
@@ -262,7 +270,8 @@ const tick = t => { const dt = Math.min(.04, (t - then) / 1000 || .016); then = 
 const run = () => { if (calm.matches) { pos = target = wrap(target); size(); } else if (!moving) { then = 0; moving = requestAnimationFrame(tick); } };
 const halt = () => { cancelAnimationFrame(moving); moving = 0; };
 const rail = $('.rail'); measure(); size();
-document.querySelectorAll('.item img, .grow img').forEach(im => { const ok = () => im.decode ? im.decode().catch(() => {}).then(() => im.classList.add('ok')) : im.classList.add('ok'); if (im.complete && im.naturalWidth) ok(); im.addEventListener('load', ok); });
+const fade = q => document.querySelectorAll(q).forEach(im => { const ok = () => im.decode ? im.decode().catch(() => {}).then(() => im.classList.add('ok')) : im.classList.add('ok'); if (im.complete && im.naturalWidth) ok(); im.addEventListener('load', ok); });
+fade('.item img, .grow img');
 // אחרי שהעמוד נטען, כל התמונות ותמונות הסרטונים נטענות ברקע כדי שלא יופיע ריבוע ריק
 addEventListener('load', () => setTimeout(() => track.querySelectorAll('[data-src],[data-poster]').forEach(m => { if (m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; } else { m.poster = m.dataset.poster; m.parentElement.style.backgroundImage = `url(${m.poster})`; delete m.dataset.poster; } }), 800));
 const step = d => { const b = track.getBoundingClientRect(); if (b.top < 0 || b.bottom > innerHeight) rail.scrollIntoView({ block: 'start', behavior: calm.matches ? 'instant' : 'smooth' }); target = Math.round(target) + d; run(); };
@@ -277,8 +286,9 @@ const drop = e => { if (g && dragged) { const fling = e.timeStamp - g.lt > 90 ? 
 track.addEventListener('pointerup', drop); track.addEventListener('pointercancel', drop);
 // גלילה לצד במשטח מגע
 let wheelRest; track.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); halt(); pos += e.deltaX / items[0].offsetWidth; target = pos; size(); clearTimeout(wheelRest); wheelRest = setTimeout(() => { target = Math.round(pos); run(); }, 110); }, { passive: false });
-items.forEach((it, i) => { it.querySelector('.mark')?.addEventListener('click', e => { e.stopPropagation(); if (dragged) { dragged = false; return; } const v = it.querySelector('video'); if (v.paused) { delete it.dataset.off; v.play().catch(() => {}); } else { it.dataset.off = 1; v.pause(); } });
+const bind = () => items.forEach((it, i) => { it.querySelector('.mark')?.addEventListener('click', e => { e.stopPropagation(); if (dragged) { dragged = false; return; } const v = it.querySelector('video'); if (v.paused) { delete it.dataset.off; v.play().catch(() => {}); } else { it.dataset.off = 1; v.pause(); } });
   it.onclick = () => { if (dragged) { dragged = false; return; } const d = Math.round(off(i)); if (d) { target = Math.round(target) + d; return run(); } enlarge(it); }; });
+bind();
 // הגדלה: התמונה או הסרטון נפתחים במסך מלא, והאתר מאחור כהה ומטושטש
 const lb = $('#lb'), lbm = $('#lbm');
 const enlarge = it => { const m = it.querySelector('img,video'), src = m.getAttribute('src') || m.dataset.src, alt = m.getAttribute('alt') || m.getAttribute('aria-label') || '';
@@ -336,6 +346,8 @@ const SKEY = 'haperach-settings';
 const waUrl = v => /^https?:/i.test(v) ? v : 'https://wa.me/' + v.replace(/\D/g, '').replace(/^0/, '972');
 const telUrl = v => 'tel:+' + v.replace(/\D/g, '').replace(/^0/, '972');
 const linkKey = h => h.includes('wa.me/message/APTWRSOYKRQOG1') ? 'wa' : h.includes('instagram.com/herzliya_flowers') ? 'ig' : h.includes('wolt.com') ? 'wolt' : h.includes('mishloach') ? 'form' : h.startsWith('tel:') ? 'phone' : '';
+window.setGallery = list => { if (!Array.isArray(list) || !list.length || JSON.stringify(list) === galKey) return;
+  build(list); pos = target = 0; cur = -1; items.forEach(it => it._vis = undefined); size(); bind(); fade('.item img'); play(); };
 window.applySite = (S, root = document) => {
   if (!S) return;
   root.querySelectorAll('a[href]').forEach(a => { const k = a.dataset.k ||= linkKey(a.getAttribute('href')); const v = (S[k] || '').trim(); if (!k || !v) return;
@@ -349,12 +361,17 @@ window.applySite = (S, root = document) => {
 };
 let SITESET = null;
 const PREVIEW = new URLSearchParams(location.search).has('preview');
-if (PREVIEW) { addEventListener('message', e => { if (e.origin === location.origin && e.data?.type === 'site-preview') { SITESET = e.data.settings; applySite(SITESET); } }); parent.postMessage({ type: 'preview-ready' }, location.origin); }
+if (PREVIEW) { addEventListener('message', e => { if (e.origin === location.origin && e.data?.type === 'site-preview') { SITESET = e.data.settings; applySite(SITESET); if (e.data.gallery) setGallery(e.data.gallery); } }); parent.postMessage({ type: 'preview-ready' }, location.origin); }
 else try { SITESET = JSON.parse(localStorage.getItem(SKEY)); applySite(SITESET); } catch {}
 if (SITE.firebase && !PREVIEW) fetch(`https://firestore.googleapis.com/v1/projects/${SITE.firebase.projectId}/databases/(default)/documents/settings/site?key=${SITE.firebase.apiKey}`).then(r => r.ok ? r.json() : null).then(j => {
   const f = j?.fields; if (!f) return; const S = {};
   for (const [k, v] of Object.entries(f)) if (v.stringValue !== undefined) S[k] = v.stringValue; else if (v.mapValue) { S[k] = {}; for (const [a, b] of Object.entries(v.mapValue.fields || {})) S[k][a] = b.stringValue || ''; }
   SITESET = S; try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch {} applySite(S);
+}).catch(() => {});
+if (SITE.firebase && !PREVIEW) fetch(`https://firestore.googleapis.com/v1/projects/${SITE.firebase.projectId}/databases/(default)/documents/settings/gallery?key=${SITE.firebase.apiKey}`).then(r => r.ok ? r.json() : null).then(j => {
+  const a = j?.fields?.items?.arrayValue?.values; if (!a) return;
+  const list = a.map(v => { const f = v.mapValue?.fields || {}; return [f.f?.stringValue || '', f.alt?.stringValue || '', f.tall?.booleanValue ? 1 : 0]; }).filter(x => x[0]);
+  try { localStorage.setItem('haperach-gallery', JSON.stringify(list)); } catch {} setGallery(list);
 }).catch(() => {});
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { if (Math.abs(innerHeight - heroH) > 160 || innerWidth !== heroW) { heroH = innerHeight; heroW = innerWidth; } measure(); size(); ask(); }); play(); if (SITE.businessId) { $('#biz').hidden = false; $('#biz').textContent = 'עוסק / ח.פ ' + SITE.businessId; } quiet.addEventListener('change', ask); addEventListener('a11y', () => { play(); size(); ask(); }); draw();
 

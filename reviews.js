@@ -14,7 +14,9 @@ window.Reviews = (() => {
     async remove(id) { local.save(local.all().filter(r => r.id !== id)); },
     async setStatus(id, status) { local.save(local.all().map(r => r.id === id ? { ...r, status } : r)); },
     async getSettings() { try { return JSON.parse(localStorage.getItem('haperach-settings')) || {}; } catch { return {}; } },
-    async saveSettings(v) { localStorage.setItem('haperach-settings', JSON.stringify(v)); }
+    async saveSettings(v) { localStorage.setItem('haperach-settings', JSON.stringify(v)); },
+    async getGallery() { try { return JSON.parse(localStorage.getItem('haperach-gallery')); } catch { return null; } },
+    async saveGallery(list) { localStorage.setItem('haperach-gallery', JSON.stringify(list)); }
   };
   const base = `https://www.gstatic.com/firebasejs/${V}/`;
   // ללקוחות נטענת גרסה קלה של Firestore; מסך האישור צריך את המלאה כדי להתעדכן לבד
@@ -36,6 +38,8 @@ window.Reviews = (() => {
     async remove(id) { const { fs, db } = await full(); await fs.deleteDoc(fs.doc(db, 'reviews', id)); },
     async getSettings() { const { fs, db } = await full(); const d = await fs.getDoc(fs.doc(db, 'settings', 'site')); return d.exists() ? d.data() : {}; },
     async saveSettings(v) { const { fs, db } = await full(); await fs.setDoc(fs.doc(db, 'settings', 'site'), { ...v, updatedAt: fs.serverTimestamp() }); },
+    async getGallery() { const { fs, db } = await full(); const d = await fs.getDoc(fs.doc(db, 'settings', 'gallery')); return d.exists() ? (d.data().items || []).map(x => [x.f, x.alt || '', x.tall ? 1 : 0]) : null; },
+    async saveGallery(list) { const { fs, db } = await full(); await fs.setDoc(fs.doc(db, 'settings', 'gallery'), { items: list.map(([f, alt, tall]) => ({ f, alt: alt || '', tall: !!tall })), updatedAt: fs.serverTimestamp() }); },
     async onUser(cb) { const { m, a } = await auth(); m.onAuthStateChanged(a, cb); },
     async signIn() { const { m, a } = await auth(); await m.signInWithPopup(a, new m.GoogleAuthProvider()); },
     async signOut() { const { m, a } = await auth(); await m.signOut(a); }
