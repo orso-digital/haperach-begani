@@ -125,6 +125,8 @@ main{background:#fff}@media(max-width:700px),(max-aspect-ratio:1/1){footer.visit
 
 <style>
 .rev{padding:clamp(80px,9vw,120px) 0}
+.gcard{background:var(--olive);color:#fff;text-align:center;padding:clamp(26px,4vw,40px) clamp(20px,3vw,36px);margin-top:8px}.gcard .gst{font-size:calc(28px*var(--fs,1));letter-spacing:.22em;color:#e8e3b0;line-height:1}.gcard h3{margin:12px 0 6px;font-size:calc(26px*var(--fs,1));font-weight:700;color:#fff}.gcard p{margin:0 0 20px;font-size:calc(18px*var(--fs,1));line-height:1.45;opacity:.88}.gcard .gbtn{display:flex;align-items:center;justify-content:center;min-height:54px;max-width:360px;margin:0 auto;background:#f3f1e2;color:var(--olive);font:600 calc(17px*var(--fs,1)) Assistant,Arial,sans-serif;text-decoration:none;border-radius:2px}.gcard .gbtn:focus-visible{outline:3px solid #e8e3b0;outline-offset:3px}
+
 .cols{display:grid;grid-template-columns:1.35fr 1fr;gap:40px clamp(40px,7vw,96px);margin-top:36px;align-items:start}
 #list article{padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid var(--line);display:grid;gap:10px}#list p{font-size:calc(20px*var(--fs,1));line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}#list b{font-weight:600}
 #list .empty{font-size:calc(22px*var(--fs,1));max-width:24em}
@@ -140,7 +142,13 @@ fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-direction:row-rever
 <section class="rev" id="reviews"><div class="in">
   <h2>מה כתבו לנו</h2>
   <div class="cols">
-    <div id="list" aria-live="polite"></div>
+    <div class="rvcol"><div id="list" aria-live="polite"></div>
+    <aside class="gcard">
+      <div class="gst" aria-hidden="true">★★★★★</div>
+      <h3 data-e="gTitle" data-l="כרטיס ביקורת בגוגל – כותרת">נהניתם מהפרחים?</h3>
+      <p data-e="gText" data-l="כרטיס ביקורת בגוגל – משפט">כל ביקורת בגוגל עוזרת לעסק המשפחתי שלנו לצמוח</p>
+      <a class="gbtn" href="https://g.page/r/Cb3W58uHSOfxEBM/review" target="_blank" rel="noopener">לכתיבת ביקורת בגוגל</a>
+    </aside></div>
     <form id="form" novalidate>
       <h3>קניתם אצלנו? ספרו איך היה</h3>
       <div><label for="name">שם</label><input id="name" maxlength="40" autocomplete="name"></div>
