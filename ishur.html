@@ -73,7 +73,7 @@ const draw = () => {
 
 // עריכת האתר: ברירות המחדל נקראות מהאתר עצמו, וההגדרות נשמרות ב-Firestore (settings/site)
 const KEYS = ['wa', 'phone', 'ig', 'wolt', 'form'], CLD = ['cloud', 'preset'];
-const linkKey = h => h.includes('wa.me/message/APTWRSOYKRQOG1') ? 'wa' : h.includes('instagram.com/haperach_begani_herzliya') ? 'ig' : h.includes('wolt.com') ? 'wolt' : h.includes('mishloach') ? 'form' : h.startsWith('tel:') ? 'phone' : '';
+const linkKey = h => h.includes('wa.me/message/APTWRSOYKRQOG1') ? 'wa' : h.includes('instagram.com/herzliya_flowers') ? 'ig' : h.includes('wolt.com') ? 'wolt' : h.includes('mishloach') ? 'form' : h.startsWith('tel:') ? 'phone' : '';
 
 // גלריה: רשימה של [קובץ, תיאור, צר-וגבוה]. קבצים קיימים נמצאים בתיקיית media, חדשים עולים ל-Cloudinary
 let gal = [];
