@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>try{const v=JSON.parse(sessionStorage.getItem('haperach-back-y'));if(v&&Date.now()-v[1]<18e5){history.scrollRestoration='manual';document.documentElement.style.scrollBehavior='auto'}}catch(e){}</script>
+<script>try{const v=JSON.parse(sessionStorage.getItem('haperach-back-y'));if(v&&Date.now()-v[1]<18e5){history.scrollRestoration='manual';const h=document.documentElement;h.style.scrollBehavior='auto';h.classList.add('rst');setTimeout(()=>h.classList.remove('rst'),1200);addEventListener('pagereveal',e=>{const t=e.viewTransition;if(t){t.ready.catch(()=>{});t.finished.catch(()=>{});t.skipTransition()}})}}catch(e){}</script><style>html.rst body{visibility:hidden}</style>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>הפרח בגני – חנות פרחים בהרצליה, סוקולוב 40</title>
@@ -602,7 +602,11 @@ $('#form').addEventListener('submit', async e => { e.preventDefault();
   const off = back ? off0 : 0; let user = false; addEventListener('touchstart', () => user = true, { once: true, passive: true }); addEventListener('wheel', () => user = true, { once: true, passive: true });
   const go = () => { if (user) return; const html = document.documentElement; html.style.scrollBehavior = 'auto'; scrollTo(0, top() + off); requestAnimationFrame(() => requestAnimationFrame(() => html.style.scrollBehavior = '')); };
   go();
+  const reveal = () => { go(); document.documentElement.classList.remove('rst'); };
+  const fr = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.race([fr, new Promise(r => setTimeout(r, 600))]).then(() => requestAnimationFrame(() => { go(); requestAnimationFrame(reveal); }));
 })();
+addEventListener('pageshow', e => { if (e.persisted) { try { sessionStorage.removeItem('haperach-back-y'); } catch {} document.documentElement.classList.remove('rst'); } });
 </script>
 </body>
 </html>
