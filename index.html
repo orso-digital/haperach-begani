@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>try{const v=JSON.parse(sessionStorage.getItem('haperach-back-y'));if(v&&Date.now()-v[1]<18e5){history.scrollRestoration='manual';document.documentElement.style.scrollBehavior='auto'}}catch(e){}</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>הפרח בגני – חנות פרחים בהרצליה, סוקולוב 40</title>
 <meta name="description" content="הפרח בגני הרצליה – חנות פרחים משפחתית מ־1990 בסוקולוב 40. זרי פרחים טריים מהמשק, פרחים לשבת, זרי כלה ואירועים, ומשלוחי פרחים בהרצליה.">
@@ -35,7 +37,7 @@ a{color:inherit}img,video{display:block;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"הפרח בגני","alternateName":["הפרח בגני הרצליה","haperachbegani-flowers.co.il"],"url":"https://haperachbegani-flowers.co.il/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Florist","name":"הפרח בגני","logo":"https://haperachbegani-flowers.co.il/logo.png","foundingDate":"1990","description":"חנות פרחים משפחתית בהרצליה: זרי פרחים, פרחים לשבת, זרי כלה, פרחים לאירועים ומשלוחים.","url":"https://haperachbegani-flowers.co.il/","image":"https://haperachbegani-flowers.co.il/media/hero.jpg","areaServed":"הרצליה והסביבה","telephone":"+972-50-341-7333","sameAs":["https://www.instagram.com/herzliya_flowers","https://wolt.com/he/isr/tel-aviv/venue/haperah-begani"],"address":{"@type":"PostalAddress","streetAddress":"סוקולוב 40","addressLocality":"הרצליה","addressCountry":"IL"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Florist","name":"הפרח בגני","logo":"https://haperachbegani-flowers.co.il/logo.png","foundingDate":"1990","description":"חנות פרחים משפחתית בהרצליה: זרי פרחים, פרחים לשבת, זרי כלה, פרחים לאירועים ומשלוחים.","url":"https://haperachbegani-flowers.co.il/","image":"https://haperachbegani-flowers.co.il/media/hero.jpg","areaServed":"הרצליה והסביבה","telephone":"+972-50-341-7333","sameAs":["https://www.instagram.com/haperach_begani_herzliya/","https://wolt.com/he/isr/tel-aviv/venue/haperah-begani"],"address":{"@type":"PostalAddress","streetAddress":"סוקולוב 40","addressLocality":"הרצליה","addressCountry":"IL"}}</script>
 <noscript><style>.hero img{opacity:1}</style></noscript>
 </head>
 <body>
@@ -57,7 +59,7 @@ main{background:#fff}@media(max-width:700px),(max-aspect-ratio:1/1){footer.visit
 <header class="hero" id="top">
   <picture><source media="(max-width:700px),(max-aspect-ratio:1/1)" srcset="media/hero-m.jpg" width="1024" height="1536"><img src="media/hero.jpg" alt="חתן וכלה עם זר דליות, אנתוריום וקאלות לבנות" fetchpriority="high" decoding="async"></picture>
   <script>(i=>{const ok=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>i.classList.add("ok"));i.complete&&i.naturalWidth?i.classList.add("ok"):i.addEventListener("load",ok);i.addEventListener("error",()=>i.classList.add("ok"));setTimeout(()=>i.classList.add("ok"),4000)})(document.currentScript.previousElementSibling.querySelector("img"))</script>
-  <nav aria-label="ניווט"><span class="name">הפרח בגני</span><a href="#gallery">גלריה</a><a href="#reviews">ביקורות</a><a href="#visit">יצירת קשר</a></nav>
+  <nav aria-label="ניווט"><span class="name">הפרח בגני</span></nav>
   <div class="copy"><h1>הפרח בגני <span data-e="tagline" data-l="משפט מתחת לשם (בתמונה הפותחת)">מהחקלאי לצרכן</span></h1><p data-e="intro" data-l="תיאור קצר בתמונה הפותחת">חנות פרחים בהרצליה. זרים, עציצים ופרחים לאירועים.</p><div class="cta"><a class="btn light" href="https://wa.me/message/APTWRSOYKRQOG1" target="_blank" rel="noopener">הזמנה בוואטסאפ</a><a class="btn ghost" href="https://haperach-begani.github.io/mishloach/" target="_blank" rel="noopener">טופס משלוח</a></div></div>
 </header>
 
@@ -70,6 +72,41 @@ main{background:#fff}@media(max-width:700px),(max-aspect-ratio:1/1){footer.visit
 .grow .txt p{font-size:calc(22px*var(--fs,1));line-height:1.55;max-width:24em}
 @media(max-width:800px){.grow{grid-template-columns:1fr}.grow figure{height:auto;width:100%;aspect-ratio:3/4}}
 </style>
+<button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="פתיחת תפריט"><span></span><span></span><span></span></button>
+<div class="menu" id="menu" hidden><div class="mwrap"><ul><li style="--i:0"><a href="#gallery"><span class="mn" aria-hidden="true">01</span><span class="mt">גלריה</span></a></li><li style="--i:1"><a href="#order"><span class="mn" aria-hidden="true">02</span><span class="mt">איך מזמינים</span></a></li><li style="--i:2"><a href="#tips"><span class="mn" aria-hidden="true">03</span><span class="mt">טיפים מהחנות</span></a></li><li style="--i:3"><a href="#reviews"><span class="mn" aria-hidden="true">04</span><span class="mt">ביקורות</span></a></li><li style="--i:4"><a href="#faq"><span class="mn" aria-hidden="true">05</span><span class="mt">שאלות נפוצות</span></a></li><li style="--i:5"><a href="#visit"><span class="mn" aria-hidden="true">06</span><span class="mt">יצירת קשר</span></a></li></ul>
+<div class="mfoot"><a href="https://wa.me/message/APTWRSOYKRQOG1" target="_blank" rel="noopener">וואטסאפ</a><a href="tel:+972503417333" dir="ltr">050-3417333</a><a href="https://www.instagram.com/haperach_begani_herzliya/" target="_blank" rel="noopener">אינסטגרם</a></div></div></div>
+<style>
+.mbtn{position:fixed;z-index:60;top:max(16px,calc(env(safe-area-inset-top) + 10px));left:max(16px,env(safe-area-inset-left));width:52px;height:52px;border:0;border-radius:50%;background:var(--olive);cursor:pointer;display:grid;place-content:center;gap:5px;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:background .3s}
+.mbtn span{display:block;width:22px;height:2px;border-radius:2px;background:#fff;transition:transform .45s cubic-bezier(.7,0,.2,1),opacity .3s}
+.mbtn[aria-expanded="true"]{background:rgba(255,255,255,.12);box-shadow:none}
+.mbtn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.mbtn[aria-expanded="true"] span:nth-child(2){opacity:0}.mbtn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.menu{position:fixed;z-index:55;inset:0;background:#2b3418;color:#fff;clip-path:inset(16px calc(100% - 68px) calc(100% - 68px) 16px round 26px);transition:clip-path .65s cubic-bezier(.7,0,.2,1);overflow-y:auto;overscroll-behavior:contain}
+.menu.open{clip-path:inset(0 0 0 0 round 0)}
+.menu .mwrap{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:110px var(--pad) 50px;max-width:900px;margin:auto}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{opacity:0;transform:translateY(16px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:0s}
+.menu.open li{opacity:1;transform:none;transition-delay:calc(.28s + var(--i) * .06s)}
+.menu li a{display:flex;align-items:baseline;gap:16px;padding:10px 0;text-decoration:none;color:#fff}
+.menu .mn{font:600 calc(13px*var(--fs,1)) Arial,sans-serif;opacity:.45;min-width:24px}
+.menu .mt{font:400 calc(clamp(34px,8vw,64px)*var(--fs,1))/1.15 Bellefair,serif;transition:opacity .25s,transform .3s}
+.menu li a:hover .mt,.menu li a:focus-visible .mt{transform:translateX(-8px)}
+.menu ul:hover .mt{opacity:.55}.menu ul li a:hover .mt{opacity:1}
+.menu .mfoot{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2);opacity:0;transition:opacity .4s}
+.menu.open .mfoot{opacity:.85;transition-delay:.7s}.menu .mfoot a{color:#fff;padding:6px 0}
+.menu :focus-visible{outline:3px solid #fff;outline-offset:4px}
+html.mopen,html.mopen body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.menu{transition:none}.menu li,.menu .mfoot{transition:none!important}}
+</style>
+<script>
+(() => { const b = document.getElementById('mbtn'), m = document.getElementById('menu'); let t;
+  const open = () => { clearTimeout(t); m.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add('open'))); b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-label', 'סגירת תפריט'); document.documentElement.classList.add('mopen'); setTimeout(() => m.querySelector('a')?.focus({ preventScroll: true }), 350); };
+  const close = (focus = true) => { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'פתיחת תפריט'); document.documentElement.classList.remove('mopen'); t = setTimeout(() => m.hidden = true, 650); if (focus) b.focus({ preventScroll: true }); };
+  b.addEventListener('click', () => b.getAttribute('aria-expanded') === 'true' ? close() : open());
+  m.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const el = document.querySelector(a.getAttribute('href')); close(false); setTimeout(() => el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 380); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') close(); if (e.key === 'Tab' && b.getAttribute('aria-expanded') === 'true') { const f = [b, ...m.querySelectorAll('a')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } });
+})();
+</script>
 <main id="main" tabindex="-1">
 <section class="story"><div class="in"><p id="story" data-e="story" data-l="המשפט הגדול (עסק משפחתי...)">עסק משפחתי מ־1990, דור שני וממשיך דרכה של ״אפוקה״ הוותיקה בהרצליה.</p></div></section>
 <section class="grow">
@@ -120,6 +157,55 @@ main{background:#fff}@media(max-width:700px),(max-aspect-ratio:1/1){footer.visit
     <div><h3 data-e="why2" data-l="יתרון 2: כותרת">מחירים לכל כיס</h3><p data-e="why2t" data-l="יתרון 2: טקסט">פרחים במחירים נוחים, מזרי פרחים קטנים לשבת ועד סידורים גדולים.</p></div>
     <div><h3 data-e="why3" data-l="יתרון 3: כותרת">הכול לאירוע במקום אחד</h3><p data-e="why3t" data-l="יתרון 3: טקסט">זרי כלה, קישוט חופה וקישוט רכב, בסגנון ובצבעים שאתם אוהבים.</p></div>
     <div><h3 data-e="why4" data-l="יתרון 4: כותרת">משלוח עד הבית</h3><p><span data-e="why4t" data-l="יתרון 4: טקסט">לא צריך לצאת. כותבים לנו בוואטסאפ, ואנחנו מביאים את הפרחים אליכם.</span> <br><a class="ulink" href="https://haperach-begani.github.io/mishloach/" target="_blank" rel="noopener">טופס משלוח</a></p></div>
+  </div>
+</div></section>
+
+
+<style>
+.nums{padding:clamp(70px,8vw,110px) 0}
+.nums .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(32px,5vw,72px);margin-top:36px}
+.nums .row>div{border-top:1px solid var(--line);padding:22px 0}
+.nums b{display:block;font:400 calc(clamp(64px,8vw,104px)*var(--fs,1))/1 Bellefair,serif;color:var(--olive);font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:8px;font-size:calc(20px*var(--fs,1))}
+.order{background:var(--sage);padding:clamp(70px,8vw,110px) 0}
+.steps{position:relative;list-style:none;margin:40px 0 0;padding:0 56px 0 0;max-width:760px;--p:0}
+.steps::before,.steps::after{content:"";position:absolute;right:19px;top:8px;bottom:8px;width:2px;background:#c3c9a5}
+.steps::after{background:var(--olive);bottom:auto;height:calc((100% - 16px)*var(--p))}
+.steps li{position:relative;padding-bottom:36px}.steps li:last-child{padding-bottom:0}
+.steps i{position:absolute;z-index:1;right:-56px;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 17px Arial,sans-serif;font-style:normal;background:#fff;color:var(--olive);border:2px solid #c3c9a5;transition:background .3s,color .3s,border-color .3s}
+.steps li.on i{background:var(--olive);color:#fff;border-color:var(--olive);box-shadow:0 0 0 6px rgba(63,74,34,.12)}.steps li.cur i{box-shadow:0 0 0 7px rgba(63,74,34,.16),0 0 26px 8px rgba(111,127,46,.45);animation:sglow 2.4s ease-in-out infinite}@keyframes sglow{50%{box-shadow:0 0 0 10px rgba(63,74,34,.1),0 0 34px 12px rgba(111,127,46,.32)}}.steps li{transition:opacity .4s}.steps li:not(.on) h3,.steps li:not(.on) p{opacity:.55;transition:opacity .4s}.steps li.on h3,.steps li.on p{opacity:1}.steps .sdot{position:absolute;z-index:2;right:14px;top:calc(8px + (100% - 16px) * var(--p));width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--olive);box-shadow:0 0 0 4px rgba(63,74,34,.18),0 0 18px 6px rgba(111,127,46,.55);opacity:calc(var(--p) * 20);pointer-events:none}@media (prefers-reduced-motion:reduce){.steps li.cur i{animation:none}}
+.steps h3{margin:4px 0 6px}.steps p{font-size:calc(19px*var(--fs,1));line-height:1.5}
+@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}.tips{padding:clamp(70px,8vw,110px) 0}
+.tips .sub{margin-top:10px;font-size:calc(20px*var(--fs,1))}
+.tips .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px}
+.tip{display:block;text-decoration:none;color:inherit}
+.tip .im{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--sage)}.tip img{transition:transform .5s ease}.tip:hover img{transform:scale(1.04)}
+.tip h3{margin:14px 0 6px;line-height:1.3}.tip p{font-size:calc(17px*var(--fs,1));opacity:.8}
+.tip .more{display:inline-block;margin-top:8px;font-weight:600;color:var(--olive);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){.nums .row,.tips .grid{grid-template-columns:1fr}.tips .grid{gap:28px}}
+</style>
+<section class="nums" aria-labelledby="numsT"><div class="in">
+  <h2 id="numsT" data-e="numsTitle" data-l="מספרים: כותרת">במספרים</h2>
+  <div class="row">
+    <div><b class="cnt" data-since="1990">36</b><span data-e="num1" data-l="מספרים: שנים (המספר מתעדכן לבד)">שנים של פרחים בהרצליה</span></div>
+    <div><b class="cnt" data-to="2">2</b><span data-e="num2" data-l="מספרים: דורות">דורות במשפחה</span></div>
+    <div><b><span class="cnt" data-to="0" style="display:inline;margin:0;font-size:inherit">0</span> ₪</b><span data-e="num3" data-l="מספרים: שזירה">על השזירה</span></div>
+  </div>
+</div></section>
+<section class="order" id="order" aria-labelledby="orderT"><div class="in">
+  <h2 id="orderT" data-e="orderTitle" data-l="איך מזמינים: כותרת">איך מזמינים אצלנו</h2>
+  <ol class="steps" id="steps"><span class="sdot" aria-hidden="true"></span>
+    <li><i>1</i><h3 data-e="step1" data-l="איך מזמינים: שלב 1">בוחרים פרחים</h3><p data-e="step1t" data-l="איך מזמינים: שלב 1 טקסט">בחנות, או שולחים לנו בוואטסאפ מה אתם אוהבים.</p></li>
+    <li><i>2</i><h3 data-e="step2" data-l="איך מזמינים: שלב 2">אנחנו שוזרים</h3><p data-e="step2t" data-l="איך מזמינים: שלב 2 טקסט">זר ביד, בלי תוספת תשלום על השזירה.</p></li>
+    <li><i>3</i><h3 data-e="step3" data-l="איך מזמינים: שלב 3">משלוח או איסוף</h3><p data-e="step3t" data-l="איך מזמינים: שלב 3 טקסט">עד הבית בהרצליה והסביבה, דרך Wolt, או איסוף מהחנות.</p></li>
+  </ol>
+</div></section>
+<section class="tips" id="tips" aria-labelledby="tipsT"><div class="in">
+  <h2 id="tipsT">טיפים מהחנות</h2><p class="sub">כל מה שכדאי לדעת על פרחים</p>
+  <div class="grid">
+    <a class="tip" href="tip-fresh.html"><div class="im"><img style="view-transition-name:tipfresh;background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAASABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBLPQ7cKLrVwfMP3QegrTjnsmXylWNi/DYHWs1L6HVLEQG5TzFPy5OKgs7KSKcvN90HFYxdolSfvak2p6BbRW0l3YROJ0O7FFaOqXhsNPBt3DsVwR14ooc9di4x0PM4iROuCRz2rqr6aUBQJHHyD+I0UVqZEikmCEkkksKKKK5Tujsf/9k=) center/cover" src="media/n04.jpg" decoding="async" fetchpriority="low" alt="זר עם הורטנזיה כחולה וליזיאנטוס ורוד"></div><h3>איך לשמור על פרחים טריים לאורך זמן</h3><p>כמה צעדים פשוטים שיעזרו לזר להחזיק יותר.</p><span class="more">לקריאה</span></a>
+    <a class="tip" href="tip-bride.html"><div class="im"><img style="view-transition-name:tipbride;background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAASABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDLstoMO8ZO7iu0QvcWDwyAMCvBrhY5xEiEKDnv6V1GkamggJk2hPrWU9y1FtFCySexnzIPlJNFaoit5klIkLBzke1FYNa6HXB6ao4uP/j0NWrM/wCjkUUV0VPhZxx3Ot0MA6acgdaKKKmn8KKZ/9k=) center/cover" src="media/bride.jpg" decoding="async" fetchpriority="low" alt="זר כלה מדליות, אנתוריום וקאלות לבנות"></div><h3>איך לבחור זר כלה מושלם לחתונה</h3><p>סגנון, עונה וצבעים, ומה חשוב לבדוק מראש.</p><span class="more">לקריאה</span></a>
+    <a class="tip" href="tip-farm.html"><div class="im"><img style="view-transition-name:tipfarm;background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAQTGF2YzYwLjMxLjEwMgD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAASABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDRuQ8QBujuK+nSsyKZ/wB4+NkbH5SKgiN0bb9/Nu3nG0nkVWgnmiZo5PnAbgCsYJdDt5IwW+5e8yVriBWcfLzgUU23ZY184piQ/wB6iuhEJxW5UhOb3mrOmAG+kyAaKKwpDW69R2q8XWB0xRRRXQc9T4mf/9k=) center/cover" src="media/n14.jpg" decoding="async" fetchpriority="low" alt="זרים צבעוניים עטופים בחנות"></div><h3>מה ההבדל בין פרחים מהחקלאי לפרחים מחנות רגילה</h3><p>למה הדרך שהפרח עושה משנה כמה זמן הוא יחזיק.</p><span class="more">לקריאה</span></a>
   </div>
 </div></section>
 
@@ -177,16 +263,71 @@ fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-direction:row-rever
 @media(max-width:800px){.visit .grid{grid-template-columns:1fr}.float{display:flex}.float.show{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .7s ease,visibility 0s}.visit{padding-bottom:110px}}
 </style>
 </main>
+
+<style>
+.faq{background:#fff;padding:clamp(70px,8vw,110px) 0}
+.faq .list{max-width:860px;margin-top:32px;border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:600;font-size:calc(20px*var(--fs,1))}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:22px;color:var(--olive);transition:transform .35s cubic-bezier(.4,0,.2,1),background .35s,color .35s}.faq details.op summary::after{transform:rotate(45deg);background:var(--olive);color:#fff;border-color:var(--olive)}
+
+.faq .ans{overflow:hidden}.faq details p{padding:0 0 22px;font-size:calc(19px*var(--fs,1));line-height:1.55;max-width:44em}
+.band{background:#fff;padding:0 0 clamp(60px,7vw,100px)}
+.band .box{background:var(--olive);color:#fff;border-radius:24px;padding:clamp(40px,6vw,72px) clamp(24px,5vw,64px);text-align:center}
+.band h2{color:#fff}.band p{margin:14px auto 28px;font-size:calc(20px*var(--fs,1));opacity:.9;max-width:30em}
+.band .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.band .btn{border-radius:14px;min-width:220px}.band .btn.light{background:#f3f1e2;color:var(--olive)}.band .btn.line{background:transparent;border:1.5px solid rgba(255,255,255,.85);color:#fff}
+@media(max-width:600px){.band .btn{flex:1 1 100%}}
+</style>
+<section class="faq" id="faq" aria-labelledby="faqT"><div class="in">
+  <h2 id="faqT">שאלות נפוצות</h2>
+  <div class="list"><details><summary><span data-e="faq1q" data-l="שאלה 1">משלמים על השזירה?</span></summary><div class="ans"><p data-e="faq1a" data-l="תשובה 1">לא. בוחרים פרחים, ואנחנו שוזרים מהם זר ביד בלי תוספת תשלום.</p></div></details><details><summary><span data-e="faq2q" data-l="שאלה 2">יש משלוחים?</span></summary><div class="ans"><p data-e="faq2a" data-l="תשובה 2">כן, בהרצליה והסביבה, וגם דרך Wolt. הזמנתם בטלפון או בוואטסאפ? אפשר למלא את פרטי המקבל והברכה בטופס המשלוח.</p></div></details><details><summary><span data-e="faq3q" data-l="שאלה 3">אתם עושים זרי כלה ופרחים לאירועים?</span></summary><div class="ans"><p data-e="faq3a" data-l="תשובה 3">כן. זרי כלה, קישוט חופה וקישוט רכב, בסגנון ובצבעים שאתם אוהבים. כתבו לנו בוואטסאפ ונתאם.</p></div></details><details><summary><span data-e="faq4q" data-l="שאלה 4">מאיפה מגיעים הפרחים?</span></summary><div class="ans"><p data-e="faq4a" data-l="תשובה 4">את רוב הפרחים אנחנו מגדלים בעצמנו, והם מגיעים ישר מהמשק לחנות, בלי תחנות בדרך.</p></div></details><details><summary><span data-e="faq5q" data-l="שאלה 5">מתי החנות פתוחה?</span></summary><div class="ans"><p data-e="faq5a" data-l="תשובה 5">החנות פתוחה ברביעי, בחמישי ובשישי. השעות המעודכנות, כולל שעות שישי בקיץ ובחורף, מופיעות בתחתית העמוד.</p></div></details></div>
+</div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "משלמים על השזירה?", "acceptedAnswer": {"@type": "Answer", "text": "לא. בוחרים פרחים, ואנחנו שוזרים מהם זר ביד בלי תוספת תשלום."}}, {"@type": "Question", "name": "יש משלוחים?", "acceptedAnswer": {"@type": "Answer", "text": "כן, בהרצליה והסביבה, וגם דרך Wolt. הזמנתם בטלפון או בוואטסאפ? אפשר למלא את פרטי המקבל והברכה בטופס המשלוח."}}, {"@type": "Question", "name": "אתם עושים זרי כלה ופרחים לאירועים?", "acceptedAnswer": {"@type": "Answer", "text": "כן. זרי כלה, קישוט חופה וקישוט רכב, בסגנון ובצבעים שאתם אוהבים. כתבו לנו בוואטסאפ ונתאם."}}, {"@type": "Question", "name": "מאיפה מגיעים הפרחים?", "acceptedAnswer": {"@type": "Answer", "text": "את רוב הפרחים אנחנו מגדלים בעצמנו, והם מגיעים ישר מהמשק לחנות, בלי תחנות בדרך."}}, {"@type": "Question", "name": "מתי החנות פתוחה?", "acceptedAnswer": {"@type": "Answer", "text": "החנות פתוחה ברביעי, בחמישי ובשישי. השעות המעודכנות, כולל שעות שישי בקיץ ובחורף, מופיעות בתחתית העמוד."}}]}</script>
+<section class="band" aria-labelledby="ctaT"><div class="in"><div class="box">
+  <h2 id="ctaT" data-e="ctaTitle" data-l="באנר בסוף: כותרת">רוצים לשמח מישהו שאתם אוהבים?</h2>
+  <p data-e="ctaText" data-l="באנר בסוף: משפט">כתבו לנו, ונשזור עבורו זר טרי.</p>
+  <div class="acts"><a class="btn light" href="https://wa.me/message/APTWRSOYKRQOG1" target="_blank" rel="noopener">הזמנה בוואטסאפ</a><a class="btn line" href="https://haperach-begani.github.io/mishloach/" target="_blank" rel="noopener">טופס משלוח</a></div>
+</div></div></section>
+<style>
+.visit .ftop{display:flex;align-items:center;gap:16px}.visit .ftop img{width:72px;height:72px;border-radius:50%;flex:none}
+.visit .ftop .name{display:block;font-size:calc(40px*var(--fs,1))}.visit .ftop .tg{display:block;opacity:.8;margin-top:4px}
+.visit .ficons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 18px;max-width:640px}
+.visit .ficons a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:66px;border-radius:18px;background:rgba(255,255,255,.1);text-decoration:none;font-size:calc(14px*var(--fs,1))}
+.visit .ficons a:hover{background:rgba(255,255,255,.18)}.visit .ficons .fi{width:24px;height:24px}
+.visit svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.visit .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.visit .fbox{background:rgba(255,255,255,.08);border-radius:20px;padding:20px 22px}
+.visit .fbox h3{font-size:calc(16px*var(--fs,1));font-weight:600;opacity:.75;margin:0 0 10px;padding:0;border:0}
+.visit .fbox .big{font-size:calc(21px*var(--fs,1))}.visit .fbox .sp{margin-top:10px}.visit .fbox .note{margin:6px 0 0;font-size:calc(15px*var(--fs,1))}
+.visit .fbox .links{margin-top:6px}
+.visit .fnav{display:flex;flex-direction:column;align-items:flex-start;padding:0;margin:0;position:static;background:none;inset:auto;width:auto}.visit .fnav a{padding:7px 0;text-decoration:none}.visit .fnav a:hover{text-decoration:underline}
+.visit .word{font:400 calc(clamp(64px,13vw,170px)*var(--fs,1))/1 Bellefair,serif;color:rgba(255,255,255,.08);text-align:center;margin:36px 0 10px;user-select:none}
+.visit .law{justify-content:center;border-top:1px solid rgba(255,255,255,.22);padding-top:18px!important;font-size:calc(15px*var(--fs,1))}
+.visit .fcopy{text-align:center;font-size:calc(14px*var(--fs,1));opacity:.75;margin:8px 0 18px}
+.visit .credit2{display:flex;align-items:center;justify-content:center;gap:10px;max-width:290px;margin:0 auto;background:#f3f1e2;color:var(--olive);border-radius:14px;padding:9px 16px;text-decoration:none}
+.visit .credit2 svg{width:20px;height:20px}.visit .credit2 b{display:block;font-size:calc(15px*var(--fs,1))}.visit .credit2 small{display:block;font-size:calc(12.5px*var(--fs,1));opacity:.8}
+.visit .credit2:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:900px){.visit .fgrid{grid-template-columns:1fr}}
+</style>
 <footer class="visit" id="visit"><div class="in">
-  <h2 data-e="visitTitle" data-l="כותרת בתחתית האתר">בואו לבחור פרחים</h2>
-  <div class="grid">
-    <div><h3>שעות פתיחה</h3><dl id="hours"><dt>רביעי–חמישי</dt><dd>10:00–19:00</dd><dt>שישי (קיץ)</dt><dd>06:30–15:30</dd><dt>שישי (חורף)</dt><dd>06:30–14:30</dd></dl></div>
-    <div><h3>החנות</h3><p class="big" data-e="address" data-l="כתובת החנות">סוקולוב 40, הרצליה</p><p class="big"><a href="tel:+972503417333" dir="ltr">050-3417333</a></p><div class="links"><a href="https://waze.com/ul?q=%D7%A1%D7%95%D7%A7%D7%95%D7%9C%D7%95%D7%91%2040%20%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94&navigate=yes" target="_blank" rel="noopener">ניווט ב־Waze</a><a href="https://www.google.com/maps/search/?api=1&query=%D7%A1%D7%95%D7%A7%D7%95%D7%9C%D7%95%D7%91%2040%20%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94" target="_blank" rel="noopener">Google Maps</a></div></div>
-    <div><h3>משלוחים</h3><p class="big" data-e="delivery" data-l="משלוחים: אזור">בהרצליה והסביבה, וגם דרך Wolt.</p><p class="note" data-e="deliveryNote" data-l="משלוחים: הסבר על טופס המשלוח">הזמנתם בטלפון או בוואטסאפ? מלאו את פרטי המקבל והברכה.</p><div class="links"><a href="https://haperach-begani.github.io/mishloach/" target="_blank" rel="noopener">טופס משלוח</a><a href="https://wolt.com/he/isr/tel-aviv/venue/haperah-begani?no_universal_links=true" target="_blank" rel="noopener">הזמנה ב־Wolt</a></div></div>
+  <div class="ftop"><img src="logo.png" alt="" width="72" height="72" loading="lazy"><div><span class="name">הפרח בגני</span><span class="tg">חנות פרחים בהרצליה, מהחקלאי לצרכן</span></div></div>
+  <div class="ficons">
+    <a href="https://wa.me/message/APTWRSOYKRQOG1" target="_blank" rel="noopener"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>וואטסאפ</span></a>
+    <a href="tel:+972503417333"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>טלפון</span></a>
+    <a href="https://www.instagram.com/haperach_begani_herzliya/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span>אינסטגרם</span></a>
+    <a href="https://waze.com/ul?q=%D7%A1%D7%95%D7%A7%D7%95%D7%9C%D7%95%D7%91%2040%20%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94&amp;navigate=yes" target="_blank" rel="noopener"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M5.2 15.6C3.7 14.8 3 13.6 3 12.2 3 7.6 7 4 12.2 4 17.1 4 21 7.4 21 11.7c0 3.6-2.8 6.2-6.4 6.6"/><path d="M9.6 18.4c-1 .1-2.6-.4-4.4-2.8"/><circle cx="8" cy="18.6" r="1.6"/><circle cx="16.6" cy="18.6" r="1.6"/><path d="M9.6 18.6h5.4"/><circle cx="10" cy="10" r=".6" style="fill:currentColor"/><circle cx="15" cy="10" r=".6" style="fill:currentColor"/><path d="M9.6 12.9c1.3 1.3 3.9 1.3 5.2 0"/></svg><span>Waze</span></a>
   </div>
-  <div class="end"><span class="name">הפרח בגני</span><a class="ig" href="https://www.instagram.com/herzliya_flowers" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17" cy="7" r=".6"/></svg>עקבו אחרינו באינסטגרם</a><a class="btn light" href="https://wa.me/message/APTWRSOYKRQOG1" target="_blank" rel="noopener">הזמנה בוואטסאפ</a></div>
-<nav class="law" aria-label="מידע משפטי"><a href="negishut.html">הצהרת נגישות</a><a href="pratiyut.html">מדיניות פרטיות</a><a href="takanon.html">תקנון</a><span id="biz" hidden></span></nav>
-  <p class="credit"><a href="https://wa.me/message/HMZA62J7EGJPK1" target="_blank" rel="noopener">עוצב ונבנה ע״י אור בדש <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 19 17h-8l-5 4v-4H5a2.5 2.5 0 0 1-2.5-2.5v-8A2.5 2.5 0 0 1 5 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/></svg></a></p>
+  <div class="fgrid">
+    <div class="fbox"><h3>שעות פתיחה</h3><dl id="hours"><dt>רביעי–חמישי</dt><dd>10:00–19:00</dd><dt>שישי (קיץ)</dt><dd>06:30–15:30</dd><dt>שישי (חורף)</dt><dd>06:30–14:30</dd></dl></div>
+    <div class="fbox"><h3>החנות ומשלוחים</h3><p class="big" data-e="address" data-l="כתובת החנות">סוקולוב 40, הרצליה</p><p><a href="tel:+972503417333" dir="ltr">050-3417333</a></p><p class="sp" data-e="delivery" data-l="משלוחים: אזור">בהרצליה והסביבה, וגם דרך Wolt.</p><p class="note" data-e="deliveryNote" data-l="משלוחים: הסבר על טופס המשלוח">הזמנתם בטלפון או בוואטסאפ? מלאו את פרטי המקבל והברכה.</p><div class="links"><a href="https://haperach-begani.github.io/mishloach/" target="_blank" rel="noopener">טופס משלוח</a><a href="https://wolt.com/he/isr/tel-aviv/venue/haperah-begani?no_universal_links=true" target="_blank" rel="noopener">הזמנה ב־Wolt</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%D7%A1%D7%95%D7%A7%D7%95%D7%9C%D7%95%D7%91%2040%20%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94" target="_blank" rel="noopener">Google Maps</a></div></div>
+    <div class="fbox"><h3>ניווט באתר</h3><nav class="fnav" aria-label="ניווט באתר"><a href="#gallery">גלריה</a><a href="#order">איך מזמינים</a><a href="#tips">טיפים מהחנות</a><a href="#reviews">ביקורות</a><a href="#faq">שאלות נפוצות</a></nav></div>
+  </div>
+  <div class="word" aria-hidden="true">הפרח בגני</div>
+  <nav class="law" aria-label="מידע משפטי"><a href="negishut.html">הצהרת נגישות</a><a href="pratiyut.html">מדיניות פרטיות</a><a href="takanon.html">תקנון</a><span id="biz" hidden></span></nav>
+  <p class="fcopy">כל הזכויות שמורות © הפרח בגני – <span id="yr">2026</span></p>
+  <a class="credit2" href="https://wa.me/message/HMZA62J7EGJPK1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 19 17h-8l-5 4v-4H5a2.5 2.5 0 0 1-2.5-2.5v-8A2.5 2.5 0 0 1 5 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/></svg><span><b>עוצב ונבנה ע״י אור בדש</b><small>רוצים אתר כזה? דברו איתי</small></span></a>
 </div></footer>
 <div class="float" id="float"><a class="btn" href="https://wa.me/message/APTWRSOYKRQOG1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>הזמנה בוואטסאפ</a><a class="btn form" href="https://haperach-begani.github.io/mishloach/" target="_blank" rel="noopener">טופס משלוח</a></div>
 
@@ -356,7 +497,7 @@ const ask = () => { if (!due) { due = true; requestAnimationFrame(draw); } };
 const SKEY = 'haperach-settings';
 const waUrl = v => /^https?:/i.test(v) ? v : 'https://wa.me/' + v.replace(/\D/g, '').replace(/^0/, '972');
 const telUrl = v => 'tel:+' + v.replace(/\D/g, '').replace(/^0/, '972');
-const linkKey = h => h.includes('wa.me/message/APTWRSOYKRQOG1') ? 'wa' : h.includes('instagram.com/herzliya_flowers') ? 'ig' : h.includes('wolt.com') ? 'wolt' : h.includes('mishloach') ? 'form' : h.startsWith('tel:') ? 'phone' : '';
+const linkKey = h => h.includes('wa.me/message/APTWRSOYKRQOG1') ? 'wa' : /instagram\.com\/(herzliya_flowers|haperach_begani_herzliya)/.test(h) ? 'ig' : h.includes('wolt.com') ? 'wolt' : h.includes('mishloach') ? 'form' : h.startsWith('tel:') ? 'phone' : '';
 window.setGallery = list => { if (!Array.isArray(list) || !list.length || JSON.stringify(list) === galKey) return;
   build(list); pos = target = 0; cur = -1; items.forEach(it => it._vis = undefined); size(); bind(); fade('.item img'); play(); };
 window.applySite = (S, root = document) => {
@@ -424,6 +565,44 @@ $('#form').addEventListener('submit', async e => { e.preventDefault();
   catch { msg.textContent = 'הביקורת לא נשלחה. בדקו את החיבור לאינטרנט ונסו שוב.'; }
   b.disabled = false; });
 }
+</script>
+
+<script>
+(() => { const y = new Date().getFullYear(), yr = document.getElementById('yr'); if (yr) yr.textContent = y;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cnt').forEach(el => { const to = el.dataset.since ? y - +el.dataset.since : +el.dataset.to; el.dataset.v = to; el.textContent = to; });
+  const run = el => { const to = +el.dataset.v; if (calm || to === 0) { el.textContent = to; return; } const t0 = performance.now(), d = 1400; const f = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(f); }; el.textContent = 0; requestAnimationFrame(f); };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .6 }); document.querySelectorAll('.cnt').forEach(el => io.observe(el)); }
+  const st = document.getElementById('steps'); if (!st) return; const lis = [...st.querySelectorAll('li')];
+  const upd = () => { const r = st.getBoundingClientRect(), H = innerHeight, mid = H * .6; const p = Math.max(0, Math.min(1, (mid - r.top) / r.height)); st.style.setProperty('--p', p.toFixed(3)); let last = -1; lis.forEach((li, k) => { const on = li.getBoundingClientRect().top < mid; li.classList.toggle('on', on); if (on) last = k; }); lis.forEach((li, k) => li.classList.toggle('cur', k === last)); };
+  addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); upd();
+})();
+</script>
+<script>
+(() => { const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.faq details').forEach(d => { const sm = d.querySelector('summary'), a = d.querySelector('.ans'); let anim;
+    if (d.open) d.classList.add('op');
+    sm.addEventListener('click', e => { e.preventDefault(); if (anim) anim.cancel();
+      const opening = !d.classList.contains('op'); d.classList.toggle('op', opening);
+      if (calm) { d.open = opening; return; }
+      if (opening) { d.open = true; const h = a.scrollHeight; anim = a.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' }); anim.onfinish = () => { anim = null; }; }
+      else { const h = a.scrollHeight; anim = a.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 300, easing: 'cubic-bezier(.4,0,.2,1)' }); anim.onfinish = () => { d.open = false; anim = null; }; }
+    }); });
+})();
+</script>
+<script>
+(() => { const K = 'haperach-back-y', tips = () => document.getElementById('tips');
+  const top = () => tips().getBoundingClientRect().top + scrollY;
+  document.querySelectorAll('a.tip').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem(K, JSON.stringify([scrollY - top(), Date.now()])); } catch {} }));
+  let d = null; try { d = sessionStorage.getItem(K); } catch {}
+  let off0 = 0, back = false; try { const v = JSON.parse(d); if (Array.isArray(v) && Date.now() - v[1] < 30 * 60e3) { back = true; off0 = +v[0]; } } catch {}
+  if (!back && location.hash !== '#tips') return;
+  try { sessionStorage.removeItem(K); } catch {}
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const off = back ? off0 : 0; let user = false; addEventListener('touchstart', () => user = true, { once: true, passive: true }); addEventListener('wheel', () => user = true, { once: true, passive: true });
+  const go = () => { if (user) return; const html = document.documentElement; html.style.scrollBehavior = 'auto'; scrollTo(0, top() + off); requestAnimationFrame(() => requestAnimationFrame(() => html.style.scrollBehavior = '')); };
+  go();
+})();
 </script>
 </body>
 </html>
