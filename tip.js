@@ -5,10 +5,10 @@
   const show = url => { const own = /^https:\/\/\S+$/i.test(url || ''), src = own ? url : def.src; if (im.getAttribute('src') === src) return;
     im.style.backgroundImage = own ? 'none' : def.bg; im.alt = own ? 'תמונה לטיפ: ' + document.title.split(/[|,]/)[0].trim() : def.alt; im.src = src; };
   let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-  show(S.tips && S.tips[name]);
+  show(S.texts && S.texts['tipimg_' + name]);
   const f = window.SITE && SITE.firebase; if (!f) return;
   fetch(`https://firestore.googleapis.com/v1/projects/${f.projectId}/databases/(default)/documents/settings/site?key=${f.apiKey}`).then(r => r.ok ? r.json() : null).then(j => {
-    if (!j || !j.fields) return; const t = j.fields.tips?.mapValue?.fields || {}, tips = {}; for (const k in t) tips[k] = t[k].stringValue || '';
-    try { S.tips = tips; if (localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
-    const u = tips[name]; if (!u) return show(''); const p = new Image(); p.onload = () => show(u); p.src = u; }).catch(() => {});
+    if (!j || !j.fields) return; const t = j.fields.texts?.mapValue?.fields || {}, texts = {}; for (const k in t) texts[k] = t[k].stringValue || '';
+    try { S.texts = texts; if (localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+    const u = texts['tipimg_' + name]; if (!u) return show(''); const p = new Image(); p.onload = () => show(u); p.src = u; }).catch(() => {});
 })();

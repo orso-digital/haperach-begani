@@ -132,7 +132,7 @@ html.mopen,html.mopen body{overflow:hidden}
 .item .mark{top:auto;bottom:14px;position:absolute;inset-inline-start:14px;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center}.item .mark svg{width:18px;stroke:none}.item .mark path{fill:var(--olive)}.item .pa,.item.playing .pl{display:none}.item.playing .pa{display:block}
 </style>
 <section class="gal">
-  <div class="in"><h2>מהשולחן שלנו</h2></div>
+  <div class="in"><h2 data-e="galTitle" data-l="כותרת הגלריה">מהשולחן שלנו</h2></div>
   <div class="rail" id="gallery">
     <div class="track" id="track" tabindex="0" role="region" aria-label="גלריית תמונות וסרטונים, אפשר לעבור עם החיצים"></div>
     <div class="pill" dir="ltr"><button class="prev" type="button" aria-label="התמונה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="count" dir="ltr"></span><button class="next" type="button" aria-label="התמונה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -203,7 +203,7 @@ html.mopen,html.mopen body{overflow:hidden}
   </ol>
 </div></section>
 <section class="tips" id="tips" aria-labelledby="tipsT"><div class="in">
-  <h2 id="tipsT">טיפים מהחנות</h2><p class="sub">כל מה שכדאי לדעת על פרחים</p>
+  <h2 id="tipsT" data-e="tipsTitle" data-l="כותרת הטיפים">טיפים מהחנות</h2><p class="sub" data-e="tipsSub" data-l="משפט מתחת לכותרת הטיפים">כל מה שכדאי לדעת על פרחים</p>
   <div class="grid">
     <a class="tip" href="tip-fresh.html"><div class="im"><img style="view-transition-name:tipfresh;background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAASABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBLPQ7cKLrVwfMP3QegrTjnsmXylWNi/DYHWs1L6HVLEQG5TzFPy5OKgs7KSKcvN90HFYxdolSfvak2p6BbRW0l3YROJ0O7FFaOqXhsNPBt3DsVwR14ooc9di4x0PM4iROuCRz2rqr6aUBQJHHyD+I0UVqZEikmCEkkksKKKK5Tujsf/9k=) center/cover" src="media/n04.jpg" decoding="async" fetchpriority="low" alt="זר עם הורטנזיה כחולה וליזיאנטוס ורוד"></div><h3>איך לשמור על פרחים טריים לאורך זמן</h3><p>כמה צעדים פשוטים שיעזרו לזר להחזיק יותר.</p><span class="more">לקריאה</span></a>
     <a class="tip" href="tip-bride.html"><div class="im"><img style="view-transition-name:tipbride;background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAASABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDLstoMO8ZO7iu0QvcWDwyAMCvBrhY5xEiEKDnv6V1GkamggJk2hPrWU9y1FtFCySexnzIPlJNFaoit5klIkLBzke1FYNa6HXB6ao4uP/j0NWrM/wCjkUUV0VPhZxx3Ot0MA6acgdaKKKmn8KKZ/9k=) center/cover" src="media/bride.jpg" decoding="async" fetchpriority="low" alt="זר כלה מדליות, אנתוריום וקאלות לבנות"></div><h3>איך לבחור זר כלה מושלם לחתונה</h3><p>סגנון, עונה וצבעים, ומה חשוב לבדוק מראש.</p><span class="more">לקריאה</span></a>
@@ -230,7 +230,7 @@ fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-direction:row-rever
 @media(max-width:800px){.cols{grid-template-columns:1fr}}
 </style>
 <section class="rev" id="reviews"><div class="in">
-  <h2>מה כתבו לנו</h2>
+  <h2 data-e="revTitle" data-l="כותרת הביקורות">מה כתבו לנו</h2>
   <div class="cols">
     <div class="rvcol"><div id="list" aria-live="polite"></div>
     <aside class="gcard">
@@ -523,7 +523,7 @@ window.applySite = (S, root = document) => {
     if (e.id === 'story') { e.textContent = v; split(e); words = [...e.children]; if (typeof kick === 'function') kick(); } else e.textContent = v; });
   // תמונות הטיפים: תמונה שהוחלפה בדף הניהול, ואם אין אז התמונה המקורית
   root.querySelectorAll('a.tip').forEach(a => { const k = (a.getAttribute('href').match(/tip-(\w+)/) || [])[1], im = a.querySelector('img'); if (!k || !im) return;
-    const d = im._def ||= { src: im.getAttribute('src'), alt: im.alt, bg: im.style.background }, u = (S.tips && S.tips[k] || '').trim(), own = /^https:\/\/\S+$/i.test(u), src = own ? u : d.src;
+    const d = im._def ||= { src: im.getAttribute('src'), alt: im.alt, bg: im.style.background }, u = (T['tipimg_' + k] || '').trim(), own = /^https:\/\/\S+$/i.test(u), src = own ? u : d.src;
     if (im.getAttribute('src') === src) return; im.style.background = own ? 'none' : d.bg; im.alt = own ? '' : d.alt; im.src = src; });
   const H = (S.hours || '').trim(), dl = root.querySelector('#hours');
   if (H && dl) dl.replaceChildren(...H.split('\n').map(l => l.split('|')).filter(x => x[0].trim()).flatMap(([a, b = '']) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = a.trim(); d.textContent = b.trim(); return [t, d]; }));

@@ -2,184 +2,211 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>ניהול האתר, הפרח בגני</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#e6e9d6;color:#2b2f1c;font:18px/1.55 Assistant,Arial,sans-serif}
-main{max-width:760px;margin:auto;padding:36px 20px 80px}h1{font:400 46px/1.1 Bellefair,serif;margin:0 0 24px}
-button{min-height:48px;padding:0 22px;border:1px solid #3f4a22;border-radius:2px;background:#fff;color:#2b2f1c;font:600 17px Assistant,Arial,sans-serif;cursor:pointer}
-button.yes,.tabs [aria-pressed=true]{background:#3f4a22;color:#fff}button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #6f7f2e;outline-offset:2px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}article{background:#fff;padding:24px;margin-bottom:14px;display:grid;gap:12px}
-article p{margin:0;font-size:20px;overflow-wrap:anywhere;white-space:pre-line}.meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.meta b{font-weight:600}.meta time{color:#5a6140}
-#ed{display:grid;gap:26px}#ed fieldset{border:0;background:#fff;padding:22px;margin:0;display:grid;gap:16px}#ed legend{font:400 28px Bellefair,serif;padding:0;margin-bottom:4px;float:right;width:100%}#ed label{display:grid;gap:6px;font-weight:600}#ed small{font-weight:400;color:#5a6140}#ed input,#ed textarea{width:100%;padding:12px 14px;border:1px solid #7f8858;border-radius:2px;background:#fff;color:#2b2f1c;font:17px/1.5 Assistant,Arial,sans-serif}#ed textarea{min-height:84px;resize:vertical}#ed input[dir=ltr]{text-align:left}.save{position:sticky;bottom:0;background:#e6e9d6;padding:14px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#pvd{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:12px;border:0;background:#e6e9d6}#pvd::backdrop{background:rgba(0,0,0,.4)}.pvbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pvbar .tabs{margin:0}#stage{height:calc(100dvh - 120px);overflow:hidden;display:flex;justify-content:center;align-items:flex-start;margin-top:10px}#pvf{border:1px solid #7f8858;background:#fff;transform-origin:top center;flex:none}.pvnote{margin:6px 0 0;font-size:15px;text-align:center}.hint{margin:0;color:#5a6140;font-size:16px}#glist{display:grid;gap:10px}.gi{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;border:1px solid #d6dabf;padding:8px}.gi img,.gi video{width:72px;height:96px;object-fit:cover;background:#2f3819;display:block}.gi input{font-size:15px!important;padding:8px 10px!important}.gi .b{display:flex;flex-direction:column;gap:4px}.gi .b button{min-height:34px;padding:0 10px;font-size:14px}.up{display:inline-flex!important;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#3f4a22;color:#fff;cursor:pointer;width:max-content}.up input{position:absolute;opacity:0;width:1px;height:1px}#gmsg{margin:0;font-weight:600}button:disabled{opacity:.35;cursor:default}details summary{cursor:pointer;color:#5a6140}.acts{display:flex;flex-wrap:wrap;gap:10px}.stars{display:flex;gap:3px}.stars svg{width:20px;fill:#c9cdb4}.stars .on{fill:#6f7f2e}[hidden]{display:none!important}#msg{font-weight:600}
-.ti{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;border:1px solid #d6dabf;padding:10px}.ti img{width:112px;height:84px;object-fit:cover;background:#e6e9d6;display:block}.ti b{display:block;font-weight:600;line-height:1.35;margin-bottom:8px}.ti .acts button{min-height:44px}.ti .up{min-height:44px;padding:0 16px}#tlist{display:grid;gap:10px}#tmsg{margin:0;font-weight:600}
-#ed .up{position:relative;overflow:hidden}#ed .up input{width:1px;height:1px;padding:0;border:0}
+:root{--olive:#3f4a22;--ink:#2b2f1c;--soft:#555c3b;--sage:#e6e9d6;--pale:#f3f5ea;--line:#7f8858;--nav:calc(84px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #6f7f2e;outline-offset:2px}
+main{max-width:640px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(var(--nav) + 110px)}
+h1,h2{font:400 40px/1.1 Bellefair,serif;margin:0}h3{font-size:19px;line-height:1.3;margin:0}p{margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-bottom:16px}
+.b{min-height:48px;padding:0 18px;border:1px solid var(--olive);border-radius:13px;background:#fff;font-weight:600}.b.yes{background:var(--olive);color:#fff;font-weight:700}.b.no{border-color:#9c3b2b;color:#8a2f20}.b:disabled{opacity:.45;cursor:default}
+.lnk{min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.hint{color:var(--soft);font-size:16px;margin-bottom:14px}.msg:not(:empty){font-weight:600;padding:10px 14px;border-radius:12px;background:var(--sage);margin-bottom:14px}
+#login{min-height:70svh;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--olive);padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
+nav>div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:0;border:0;border-radius:14px;background:none;color:#fff;font-size:14px;font-weight:600;line-height:1.2}
+nav button[aria-current=page]{background:#fff;color:var(--ink);font-weight:700}nav svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav button:focus-visible{outline-color:#fff}
+nav i{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#d9f07a;color:#1f2414;font:700 13px/20px Assistant,Arial,sans-serif}
+#save{position:fixed;z-index:6;inset:auto 0 var(--nav);padding:12px 20px;background:#fff;box-shadow:0 -6px 24px rgba(43,47,28,.18)}#save>div{max-width:600px;margin:auto;display:flex;align-items:center;gap:12px}#save span{flex:1;font-weight:600;line-height:1.3}#save .yes{min-width:120px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:14px;background:var(--sage);margin-bottom:16px}.seg button{min-height:46px;border:0;border-radius:11px;background:none;font-weight:600;padding:0 4px}.seg [aria-pressed=true]{background:#fff;font-weight:700}
+.card{background:var(--pale);border-radius:18px;padding:18px;margin-bottom:14px;display:grid;gap:12px}.card>p{font-size:18px;overflow-wrap:anywhere;white-space:pre-line}.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.top time{color:var(--soft);font-size:15px}
+.stars{display:flex;gap:3px}.stars svg{width:20px;fill:#c9cdb4}.stars .on{fill:#6f7f2e}.acts{display:grid;grid-template-columns:2fr 1fr;gap:10px}.acts .b{min-height:52px}.empty{padding:40px 10px;text-align:center;color:var(--soft)}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(min-width:600px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#grid button{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#2f3819}#grid img{display:block;width:100%;height:100%;object-fit:cover}
+#grid span{position:absolute;top:7px;inset-inline-start:7px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:#fff;font:700 14px/26px Assistant,Arial,sans-serif}#grid svg{position:absolute;bottom:8px;inset-inline-end:8px;width:28px;height:28px;padding:8px;border-radius:50%;background:#fff;fill:var(--olive)}
+.up{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.up input{position:absolute;width:1px;height:1px;opacity:0}.up:focus-within{outline:3px solid #6f7f2e;outline-offset:2px}
+.tip{margin-bottom:16px;border-radius:18px;overflow:hidden;background:var(--pale)}.tip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.tip div{padding:14px 16px;display:grid;gap:10px}.tip .row{padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+details{background:var(--pale);border-radius:16px;margin-bottom:10px}summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:12px 18px;border-radius:16px}summary::-webkit-details-marker{display:none}summary b{display:block;font-size:19px;line-height:1.3}summary small{display:block;font-size:15px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}summary>span{min-width:0}summary svg{flex:none;width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}[open]>summary svg{transform:rotate(180deg)}
+.in{padding:4px 18px 18px;display:grid;gap:16px}label.f,.f{display:grid;gap:6px;font-weight:600}.f small{font-weight:400;color:var(--soft);font-size:15px}
+input:not([type=file]),textarea,select{width:100%;min-height:50px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:400}textarea{display:block;resize:none;overflow:hidden;line-height:1.5}input[dir=ltr]{text-align:left}[aria-invalid=true]{border:2px solid #9c3b2b!important}
+.box{background:var(--pale);border-radius:18px;padding:18px;margin-bottom:14px;display:grid;gap:14px}.hr{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;align-items:center}.hr button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:#8a2f20}
+#sheet{width:100%;max-width:640px;margin:auto auto 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;color:inherit;max-height:92dvh;overflow-y:auto}#sheet[open]{display:grid;gap:14px;animation:up .25s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}dialog::backdrop{background:rgba(30,34,20,.5)}
+#sheet .pic{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}#sheet img{width:96px;height:128px;object-fit:cover;border-radius:12px;background:#2f3819}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pvd{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;border:0;background:var(--sage)}#stage{height:calc(100dvh - 130px);overflow:hidden;display:flex;justify-content:center;align-items:flex-start;margin-top:10px}#pvf{border:1px solid var(--line);background:#fff;transform-origin:top center;flex:none}.pvbar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.pvbar .seg{margin:0;background:#cfd6b0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body><main>
-<h1>ניהול האתר</h1>
-<p id="msg" role="status"></p>
-<button id="in" class="yes" hidden>כניסה עם חשבון Google</button>
-<div id="app" hidden><div class="tabs" id="mode"><button type="button" data-m="rev" aria-pressed="true">ביקורות</button><button type="button" data-m="ed" aria-pressed="false">עריכת האתר</button></div>
-<div id="revs"><div class="tabs" id="tabs"></div><div id="rows"></div></div>
-<form id="ed" hidden novalidate>
-<fieldset id="galf"><legend>גלריה</legend>
-<p class="hint">הסדר כאן הוא הסדר באתר. הראשון מוצג ראשון.</p>
-<div id="glist"></div>
-<label class="up">הוספת תמונה או סרטון<input type="file" id="gfile" accept="image/*,video/*" multiple></label>
-<p id="gmsg" role="status"></p>
-<details id="cldbox"><summary>הגדרות העלאה (Cloudinary)</summary>
-<label>Cloud name<input name="cloud" dir="ltr" autocomplete="off"></label>
-<label>Upload preset<small>מסוג Unsigned</small><input name="preset" dir="ltr" autocomplete="off"></label>
-</details>
-</fieldset>
-<fieldset id="tipf"><legend>תמונות הטיפים</legend>
-<p class="hint">התמונה מתחלפת גם בעמוד הבית וגם בתוך המאמר. הכי טוב תמונה לרוחב.</p>
-<div id="tlist"></div>
-<p id="tmsg" role="status"></p>
-</fieldset>
-<fieldset><legend>יצירת קשר וקישורים</legend>
-<label>וואטסאפ של החנות<small>קישור (https://wa.me/...) או מספר טלפון, למשל 050-1234567</small><input name="wa" dir="ltr" inputmode="url"></label>
-<label>טלפון החנות<small>כפי שיופיע באתר, למשל 050-3417333</small><input name="phone" dir="ltr" inputmode="tel"></label>
-<label>אינסטגרם<small>קישור מלא שמתחיל ב-https://</small><input name="ig" dir="ltr" inputmode="url"></label>
-<label>Wolt<small>קישור מלא שמתחיל ב-https://</small><input name="wolt" dir="ltr" inputmode="url"></label>
-<label>טופס משלוח<small>קישור מלא שמתחיל ב-https://</small><input name="form" dir="ltr" inputmode="url"></label>
-</fieldset>
-<fieldset><legend>שעות פתיחה</legend>
-<label>שורה לכל יום<small>יום | שעות, למשל: רביעי–חמישי | 10:00–19:00</small><textarea name="hours" rows="4"></textarea></label>
-</fieldset>
-<fieldset id="texts"><legend>טקסטים באתר</legend></fieldset>
-<div class="save"><button type="button" id="pv">תצוגה מקדימה</button><button class="yes" type="submit">שמירה</button><span id="edmsg" role="status"></span></div>
+<body>
+<main>
+<p id="msg" class="msg" role="status"></p>
+<div id="login" hidden><h1>ניהול האתר</h1><p>הפרח בגני</p><button id="in" class="b yes" type="button">כניסה עם חשבון Google</button></div>
+<div id="app" hidden>
+<section id="p-rev"><header><h2>ביקורות</h2><a class="lnk" href="./" target="_blank" rel="noopener" style="color:inherit;display:flex;align-items:center">לאתר</a></header><div class="seg" id="tabs"></div><div id="rows"></div></section>
+<section id="p-gal" hidden><header><h2>גלריה</h2><label class="b yes up">הוספה<input type="file" id="gfile" accept="image/*,video/*" multiple></label></header><p class="hint">לוחצים על תמונה כדי לשנות אותה, להזיז או למחוק.</p><p id="gmsg" class="msg" role="status"></p><div id="grid"></div></section>
+<section id="p-tips" hidden><header><h2>טיפים</h2></header><p class="hint">התמונה מתחלפת בעמוד הבית וגם בתוך המאמר. הכי טוב תמונה לרוחב.</p><p id="tmsg" class="msg" role="status"></p><div id="tlist"></div></section>
+<section id="p-txt" hidden><header><h2>טקסטים</h2><button class="lnk" type="button" data-pv>איך זה נראה</button></header><p class="hint">בוחרים חלק באתר ומשנים את המלל. הסדר כאן הוא כמו באתר.</p><div id="texts"></div></section>
+<section id="p-shop" hidden><header><h2>פרטי החנות</h2><button class="lnk" type="button" data-pv>איך זה נראה</button></header>
+<form id="ed" novalidate>
+<div class="box"><h3>שעות פתיחה</h3><div id="hours" style="display:grid;gap:8px"></div><button class="b" type="button" id="hadd">הוספת שורה</button></div>
+<div class="box"><h3>טלפון וקישורים</h3>
+<label class="f">טלפון החנות<input name="phone" dir="ltr" inputmode="tel"></label>
+<label class="f">וואטסאפ<small>מספר טלפון או קישור</small><input name="wa" dir="ltr"></label>
+<label class="f">אינסטגרם<input name="ig" dir="ltr" inputmode="url"></label>
+<label class="f">Wolt<input name="wolt" dir="ltr" inputmode="url"></label>
+<label class="f">טופס משלוח<input name="form" dir="ltr" inputmode="url"></label></div>
+<details id="cldbox"><summary><span><b>הגדרות העלאה</b><small>Cloudinary. אין צורך לגעת בזה ביום־יום</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="in"><label class="f">Cloud name<input name="cloud" dir="ltr" autocomplete="off"></label><label class="f">Upload preset<small>מסוג Unsigned</small><input name="preset" dir="ltr" autocomplete="off"></label></div></details>
 </form>
-<dialog id="pvd" aria-label="תצוגה מקדימה"><div class="pvbar"><div class="tabs" id="dev"><button type="button" data-w="390" aria-pressed="true">טלפון</button><button type="button" data-w="820" aria-pressed="false">טאבלט</button><button type="button" data-w="1280" aria-pressed="false">מחשב</button></div><button type="button" id="pvx">סגירה</button></div><div id="stage"><iframe id="pvf" title="תצוגה מקדימה של האתר"></iframe></div><p class="pvnote">זו תצוגה בלבד. השינויים נשמרים רק אחרי לחיצה על "שמירה".</p></dialog>
-<button id="out" hidden>יציאה</button></div>
+<button id="out" class="b" type="button" hidden style="width:100%;margin-top:14px">יציאה מהחשבון</button></section>
+</div>
 </main>
+<div id="save" role="region" aria-label="שמירה" hidden><div><span id="smsg" role="status">יש שינויים שלא נשמרו</span><button class="lnk" type="button" id="undo">ביטול</button><button class="b yes" type="button" id="dosave">שמירה</button></div></div>
+<nav id="nav" aria-label="תפריט" hidden><div>
+<button type="button" data-p="rev" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 6 6.300.7-4.700 4.200 1.400 6.300L12 17l-5.700 3.200 1.400-6.300L3 9.700 9.300 9z"/></svg>ביקורות<i id="badge" hidden></i></button>
+<button type="button" data-p="gal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M4 17l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="8.500" r="1.400"/></svg>גלריה</button>
+<button type="button" data-p="tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-5-2-8-1.500v14c3-.5 6-.1 8 1.500 2-1.600 5-2 8-1.500v-14c-3-.5-6-.1-8 1.500zM12 6v14"/></svg>טיפים</button>
+<button type="button" data-p="txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></svg>טקסטים</button>
+<button type="button" data-p="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/></svg>החנות</button>
+</div></nav>
+<dialog id="sheet" aria-label="עריכת פריט בגלריה"></dialog>
+<dialog id="pvd" aria-label="תצוגה מקדימה"><div class="pvbar"><div class="seg" id="dev"><button type="button" data-w="390" aria-pressed="true">טלפון</button><button type="button" data-w="820" aria-pressed="false">טאבלט</button><button type="button" data-w="1280" aria-pressed="false">מחשב</button></div><button class="b" type="button" id="pvx">סגירה</button></div><div id="stage"><iframe id="pvf" title="תצוגה מקדימה של האתר"></iframe></div><p style="text-align:center;margin-top:8px;font-size:15px">תצוגה בלבד. השינויים עולים לאתר רק אחרי שמירה.</p></dialog>
 <script src="config.js"></script>
 <script src="reviews.js"></script>
 <script>
 {
-const $ = s => document.querySelector(s), names = { pending: 'ממתינות', approved: 'מאושרות', rejected: 'נדחו' };
-const none = { pending: 'אין ביקורות שמחכות לאישור.', approved: 'עוד לא אישרת ביקורות.', rejected: 'לא דחית אף ביקורת.' };
-let all = [], tab = 'pending', stop;
+const $ = s => document.querySelector(s), el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
+const btn = (t, cls, fn) => el('button', { type: 'button', className: cls, textContent: t, onclick: fn });
 const say = t => $('#msg').textContent = t;
-const button = (t, cls, fn) => { const b = document.createElement('button'); b.textContent = t; b.className = cls; b.onclick = fn; return b; };
-const set = async (id, s, b) => { b.disabled = true; try { await Reviews.setStatus(id, s); say(s === 'approved' ? 'הביקורת אושרה ומופיעה באתר.' : 'הביקורת נדחתה ולא מופיעה באתר.'); } catch { b.disabled = false; say('הפעולה לא נשמרה. נסה שוב.'); } };
-const draw = () => {
-  $('#tabs').replaceChildren(...Object.keys(names).map(k => { const b = button(`${names[k]} (${all.filter(r => r.status === k).length})`, '', () => { tab = k; say(''); draw(); }); b.setAttribute('aria-pressed', k === tab); return b; }));
-  const rows = all.filter(r => r.status === tab);
-  if (!rows.length) { const p = document.createElement('p'); p.textContent = none[tab]; return $('#rows').replaceChildren(p); }
-  $('#rows').replaceChildren(...rows.map(r => { const a = document.createElement('article'), m = document.createElement('div'), n = document.createElement('b'), t = document.createElement('time'), p = document.createElement('p'), x = document.createElement('div');
-    m.className = 'meta'; n.textContent = r.name; t.textContent = new Date(r.at).toLocaleDateString('he-IL'); m.append(starRow(r.rating), n, t); p.textContent = r.text; x.className = 'acts';
-    if (r.status !== 'approved') x.append(button('אישור', 'yes', e => set(r.id, 'approved', e.target)));
-    if (r.status !== 'rejected') x.append(button(r.status === 'approved' ? 'הסרה מהאתר' : 'דחייה', '', e => set(r.id, 'rejected', e.target)));
-    x.append(button('מחיקה לצמיתות', '', async e => { const b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'בטוח? אי אפשר לשחזר'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'מחיקה לצמיתות'; } }, 4000); return; } b.disabled = true; try { await Reviews.remove(r.id); say('הביקורת נמחקה.'); } catch { b.disabled = false; say('המחיקה לא הצליחה. נסה שוב.'); } }));
-    a.append(m, p, x); return a; }));
-};
+// כפתור שמבקש אישור בלחיצה שנייה
+const sure = (t, ask, cls, fn) => btn(t, cls, e => { const b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = ask; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = t; } }, 4000); return; } fn(b); });
 
-// עריכת האתר: ברירות המחדל נקראות מהאתר עצמו, וההגדרות נשמרות ב-Firestore (settings/site)
-const KEYS = ['wa', 'phone', 'ig', 'wolt', 'form'], CLD = ['cloud', 'preset'];
+// ---------- מעבר בין מסכים ----------
+const pages = ['rev', 'gal', 'tips', 'txt', 'shop'];
+const go = p => { pages.forEach(x => $('#p-' + x).hidden = x !== p); $('#nav').querySelectorAll('button').forEach(b => b.dataset.p === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); say(''); scrollTo(0, 0); if (p !== 'rev') load(); if (p === 'txt') $('#texts').querySelectorAll('[open] textarea').forEach(grow); };
+$('#nav').onclick = e => { const b = e.target.closest('[data-p]'); if (b) go(b.dataset.p); };
+
+// ---------- ביקורות ----------
+const names = { pending: 'ממתינות', approved: 'מאושרות', rejected: 'נדחו' }, none = { pending: 'אין ביקורות שמחכות לאישור.', approved: 'עוד לא אישרת ביקורות.', rejected: 'לא דחית אף ביקורת.' };
+let all = [], tab = 'pending', stop;
+const set = async (id, s, b) => { b.disabled = true; try { await Reviews.setStatus(id, s); say(s === 'approved' ? 'הביקורת אושרה ומופיעה באתר.' : 'הביקורת לא מופיעה באתר.'); } catch { b.disabled = false; say('הפעולה לא נשמרה. נסה שוב.'); } };
+const draw = () => { const n = all.filter(r => r.status === 'pending').length; $('#badge').hidden = !n; $('#badge').textContent = n;
+  $('#tabs').replaceChildren(...Object.keys(names).map(k => { const b = btn(`${names[k]} (${all.filter(r => r.status === k).length})`, '', () => { tab = k; say(''); draw(); }); b.setAttribute('aria-pressed', k === tab); return b; }));
+  const rows = all.filter(r => r.status === tab); if (!rows.length) return $('#rows').replaceChildren(el('p', { className: 'empty', textContent: none[tab] }));
+  $('#rows').replaceChildren(...rows.map(r => { const x = el('div', { className: 'acts' }), wipe = sure('מחיקה', 'בטוח?', 'b no', async b => { b.disabled = true; try { await Reviews.remove(r.id); say('הביקורת נמחקה.'); } catch { b.disabled = false; say('המחיקה לא הצליחה. נסה שוב.'); } });
+    if (r.status === 'pending') x.append(btn('אישור', 'b yes', e => set(r.id, 'approved', e.target)), btn('דחייה', 'b', e => set(r.id, 'rejected', e.target)));
+    else x.append(r.status === 'approved' ? btn('הסרה מהאתר', 'b', e => set(r.id, 'rejected', e.target)) : btn('אישור', 'b yes', e => set(r.id, 'approved', e.target)), wipe);
+    return el('article', { className: 'card' }, el('div', { className: 'top' }, el('h3', { textContent: r.name }), el('time', { textContent: new Date(r.at).toLocaleDateString('he-IL') })), starRow(r.rating), el('p', { textContent: r.text }), x); })); };
+
+// ---------- נתוני האתר: ברירות המחדל נקראות מהאתר עצמו, וההגדרות נשמרות ב-Firestore ----------
+const KEYS = ['wa', 'phone', 'ig', 'wolt', 'form'], CLD = ['cloud', 'preset'], F = $('#ed').elements;
 const linkKey = h => h.includes('wa.me/message/APTWRSOYKRQOG1') ? 'wa' : /instagram\.com\/(herzliya_flowers|haperach_begani_herzliya)/.test(h) ? 'ig' : h.includes('wolt.com') ? 'wolt' : h.includes('mishloach') ? 'form' : h.startsWith('tel:') ? 'phone' : '';
+let gal = [], tips = {}, tipList = [], textDefs = [], texts = {}, hours = [], html = '', doc, def = {}, S = {}, G = null, ready = false, loading = false, baseS = '', baseG = '';
+const packG = () => gal.map(g => [g[0], (g[1] || '').trim(), g[2] ? 1 : 0]);
+const packS = () => { const v = {}; KEYS.concat(CLD).forEach(k => v[k] = F[k].value.trim()); v.hours = hours.filter(h => h[0].trim()).map(h => h[0].trim() + ' | ' + h[1].trim()).join('\n'); v.texts = {};
+  textDefs.forEach(t => { const x = (texts[t.k] || '').trim(); if (x && x !== t.d) v.texts[t.k] = x; }); for (const k in tips) v.texts['tipimg_' + k] = tips[k]; return v; };
+const dirty = () => ready && (JSON.stringify(packS()) !== baseS || JSON.stringify(packG()) !== baseG);
+const check = () => { const d = dirty(); $('#save').hidden = !d; if (d) $('#smsg').textContent = 'יש שינויים שלא נשמרו'; };
+addEventListener('beforeunload', e => { if (dirty()) e.preventDefault(); });
+const fill = () => {
+  KEYS.forEach(k => { F[k].value = S[k] || def[k] || ''; F[k].removeAttribute('aria-invalid'); }); CLD.forEach(k => F[k].value = S[k] || '');
+  gal = (G && G.length ? G : (m => m ? [...m[1].matchAll(/\['([^']+)',\s*'([^']*)'(,\s*1)?\]/g)].map(x => [x[1], x[2], x[3] ? 1 : 0]) : [])(html.match(/const media = \[([\s\S]*?)\n\];/))).map(g => [...g]);
+  const T = S.texts || {}; tips = {}; for (const k in T) if (k.startsWith('tipimg_') && T[k]) tips[k.slice(7)] = T[k];
+  textDefs = [...doc.querySelectorAll('[data-e]')].map(e => ({ k: e.dataset.e, l: e.dataset.l, d: e.textContent.trim() })); texts = {}; textDefs.forEach(t => texts[t.k] = T[t.k] || t.d);
+  const dl = [...doc.querySelectorAll('#hours > *')], rows = []; for (let i = 0; i < dl.length; i += 2) rows.push(dl[i].textContent + ' | ' + (dl[i + 1]?.textContent || ''));
+  hours = (S.hours || rows.join('\n')).split('\n').map(l => l.split('|')).map(([a, ...b]) => [a.trim(), b.join('|').trim()]);
+  gdraw(); tdraw(); xdraw(); hdraw(); ['#gmsg', '#tmsg'].forEach(q => $(q).textContent = ''); baseS = JSON.stringify(packS()); baseG = JSON.stringify(packG()); ready = true; check(); };
+const load = async () => { if (ready || loading) return; loading = true; say('טוען…');
+  try { [html, S, G] = await Promise.all([fetch('index.html', { cache: 'no-cache' }).then(r => r.text()), Reviews.getSettings(), Reviews.getGallery().catch(() => { throw new Error('gallery'); })]); S = S || {};
+    doc = new DOMParser().parseFromString(html, 'text/html'); def = {}; doc.querySelectorAll('a[href]').forEach(a => { const k = linkKey(a.getAttribute('href')); if (k && !def[k]) def[k] = k === 'phone' ? a.textContent.trim() : a.getAttribute('href'); });
+    tipList = [...doc.querySelectorAll('a.tip')].map(a => ({ k: (a.getAttribute('href').match(/tip-(\w+)/) || [])[1], title: a.querySelector('h3').textContent.trim(), src: a.querySelector('img').getAttribute('src') })).filter(t => t.k);
+    fill(); say(''); } catch { say('לא הצלחתי לטעון את האתר. רענן את העמוד.'); }
+  loading = false; };
 
-// גלריה: רשימה של [קובץ, תיאור, צר-וגבוה]. קבצים קיימים נמצאים בתיקיית media, חדשים עולים ל-Cloudinary
-let gal = [];
-const gsrc = f => /^https:\/\//.test(f) ? f : 'media/' + f;
-const gvid = f => /\.(mp4|mov|webm|m4v)(\?|$)/i.test(f) || f.includes('/video/upload/');
-const gthumb = f => { const s = gsrc(f); if (!gvid(f)) return s; return s.includes('/video/upload/') ? s.replace('/video/upload/', '/video/upload/so_0,f_jpg,w_200/').replace(/\.[a-z0-9]+$/i, '.jpg') : s.replace(/\.(mp4|mov|webm|m4v)$/i, '.jpg'); };
-const gdraw = () => $('#glist').replaceChildren(...gal.map((g, i) => { const row = document.createElement('div'), im = document.createElement('img'), alt = document.createElement('input'), b = document.createElement('div');
-  row.className = 'gi'; im.src = gthumb(g[0]); im.alt = ''; im.loading = 'lazy'; alt.value = g[1] || ''; alt.placeholder = gvid(g[0]) ? 'תיאור הסרטון' : 'תיאור התמונה'; alt.setAttribute('aria-label', `תיאור פריט ${i + 1}`); alt.oninput = () => g[1] = alt.value;
-  b.className = 'b'; const mk = (t, fn, dis) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = t; x.disabled = !!dis; x.onclick = fn; return x; };
-  b.append(mk('▲ למעלה', () => { [gal[i - 1], gal[i]] = [gal[i], gal[i - 1]]; gdraw(); }, i === 0), mk('▼ למטה', () => { [gal[i + 1], gal[i]] = [gal[i], gal[i + 1]]; gdraw(); }, i === gal.length - 1),
-    mk('הסרה', e => { const x = e.target; if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = 'בטוח?'; return; } gal.splice(i, 1); gdraw(); }));
-  row.append(im, alt, b); return row; }));
-const gload = async html => { const saved = await Reviews.getGallery().catch(() => null);
-  if (saved && saved.length) gal = saved; else { const m = html.match(/const media = \[([\s\S]*?)\n\];/); gal = m ? [...m[1].matchAll(/\['([^']+)',\s*'([^']*)'(,\s*1)?\]/g)].map(x => [x[1], x[2], x[3] ? 1 : 0]) : []; }
-  gdraw(); };
-const upload = (file, cloud, preset, note = x => $('#gmsg').textContent = x) => new Promise((ok, no) => { const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', preset);
-  const x = new XMLHttpRequest(); x.open('POST', `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloud)}/auto/upload`);
-  x.upload.onprogress = e => { if (e.lengthComputable) note(`מעלה ${file.name}: ${Math.round(e.loaded / e.total * 100)}%`); };
+// ---------- העלאת קבצים ----------
+const upload = (file, note) => new Promise((ok, no) => { const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', F.preset.value.trim());
+  const x = new XMLHttpRequest(); x.open('POST', `https://api.cloudinary.com/v1_1/${encodeURIComponent(F.cloud.value.trim())}/auto/upload`);
+  x.upload.onprogress = e => { if (e.lengthComputable) note(`מעלה: ${Math.round(e.loaded / e.total * 100)}%`); };
   x.onload = () => { try { const j = JSON.parse(x.responseText); if (x.status === 200 && j.secure_url) ok(j); else no(new Error(j.error?.message || 'upload')); } catch (e) { no(e); } }; x.onerror = () => no(new Error('network')); x.send(fd); });
-$('#gfile').onchange = async e => { const f = $('#ed'), cloud = f.elements.cloud.value.trim(), preset = f.elements.preset.value.trim(), files = [...e.target.files]; e.target.value = '';
-  if (!cloud || !preset) { $('#cldbox').open = true; $('#gmsg').textContent = 'כדי להעלות קבצים צריך למלא קודם את הגדרות ההעלאה.'; return; }
-  for (const file of files) {
-    const isV = file.type.startsWith('video/'), MB = 1024 * 1024;
-    if (!isV && file.size > 10 * MB) { $('#gmsg').textContent = `${file.name} גדול מ-10MB. צריך תמונה קטנה יותר.`; continue; }
-    if (isV && file.size > 100 * MB) { $('#gmsg').textContent = `${file.name} גדול מ-100MB. צריך סרטון קצר יותר.`; continue; }
-    try { const j = await upload(file, cloud, preset), vid = j.resource_type === 'video';
-      const url = vid && file.size > 40 * MB ? j.secure_url : j.secure_url.replace(`/${j.resource_type}/upload/`, `/${j.resource_type}/upload/${vid ? 'q_auto,w_900' : 'f_auto,q_auto,w_1400'}/`);
-      gal.push([url, '', !vid && j.height > j.width * 1.25 ? 1 : 0]); gdraw(); $('#gmsg').textContent = `${file.name} נוסף לסוף הגלריה. אל תשכח ללחוץ "שמירה".`;
-    } catch (err) { $('#gmsg').textContent = `ההעלאה של ${file.name} לא הצליחה (${err.message}). בדוק את הגדרות ההעלאה ונסה שוב.`; }
-  }
-};
-// תמונות הטיפים: tips שומר רק תמונות שהוחלפו, לפי שם המאמר (fresh, bride, farm)
-let tips = {}, tipList = [];
-const tdraw = () => $('#tlist').replaceChildren(...tipList.map(t => { const row = document.createElement('div'), im = document.createElement('img'), d = document.createElement('div'), h = document.createElement('b'), a = document.createElement('div'), l = document.createElement('label'), i = document.createElement('input');
-  row.className = 'ti'; im.src = tips[t.k] || t.src; im.alt = ''; h.textContent = t.title; a.className = 'acts'; l.className = 'up'; l.textContent = 'החלפת תמונה'; i.type = 'file'; i.accept = 'image/*'; i.setAttribute('aria-label', 'החלפת תמונה: ' + t.title); i.onchange = () => tipUp(t, i); l.append(i); a.append(l);
-  if (tips[t.k]) { const b = button('חזרה לתמונה המקורית', '', () => { delete tips[t.k]; tdraw(); $('#tmsg').textContent = 'התמונה המקורית חזרה. אל תשכח ללחוץ "שמירה".'; }); b.type = 'button'; a.append(b); }
-  d.append(h, a); row.append(im, d); return row; }));
-const tipUp = async (t, inp) => { const f = $('#ed'), cloud = f.elements.cloud.value.trim(), preset = f.elements.preset.value.trim(), file = inp.files[0], msg = x => $('#tmsg').textContent = x; inp.value = ''; if (!file) return;
-  if (!cloud || !preset) { $('#cldbox').open = true; msg('כדי להעלות תמונה צריך למלא קודם את הגדרות ההעלאה, בחלק של הגלריה.'); return; }
-  if (!file.type.startsWith('image/')) return msg('אפשר להעלות כאן רק תמונה.');
-  if (file.size > 10 * 1024 * 1024) return msg('התמונה גדולה מ-10MB. צריך תמונה קטנה יותר.');
-  const sv = f.querySelector('[type=submit]'); sv.disabled = true; msg('מעלה את התמונה…');
-  try { const j = await upload(file, cloud, preset, msg); tips[t.k] = j.secure_url.replace('/image/upload/', '/image/upload/f_auto,q_auto,w_1400/'); tdraw(); msg('התמונה הוחלפה. אל תשכח ללחוץ "שמירה".'); }
-  catch (err) { msg(`ההעלאה לא הצליחה (${err.message}). בדוק את הגדרות ההעלאה ונסה שוב.`); }
-  sv.disabled = false; };
-let edReady = false;
-const edLoad = async () => {
-  if (edReady) return; const f = $('#ed'); $('#edmsg').textContent = 'טוען…';
-  try {
-    const [html, S] = await Promise.all([fetch('index.html').then(r => r.text()), Reviews.getSettings()]);
-    const doc = new DOMParser().parseFromString(html, 'text/html'), def = {};
-    doc.querySelectorAll('a[href]').forEach(a => { const k = linkKey(a.getAttribute('href')); if (k && !def[k]) def[k] = k === 'phone' ? a.textContent.trim() : a.getAttribute('href'); });
-    KEYS.forEach(k => f.elements[k].value = S[k] || def[k] || ''); CLD.forEach(k => f.elements[k].value = S[k] || ''); if (!S.cloud) $('#cldbox').open = true;
-    await gload(html);
-    tips = { ...(S.tips || {}) }; tipList = [...doc.querySelectorAll('a.tip')].map(a => ({ k: (a.getAttribute('href').match(/tip-(\w+)/) || [])[1], title: a.querySelector('h3').textContent.trim(), src: a.querySelector('img').getAttribute('src') })).filter(t => t.k); tdraw();
-    const dl = [...doc.querySelectorAll('#hours > *')], rows = []; for (let i = 0; i < dl.length; i += 2) rows.push(dl[i].textContent + ' | ' + (dl[i + 1]?.textContent || ''));
-    f.elements.hours.value = S.hours || rows.join('\n');
-    const T = S.texts || {};
-    $('#texts').replaceChildren($('#texts legend'), ...[...doc.querySelectorAll('[data-e]')].map(e => { const l = document.createElement('label'), t = document.createElement('textarea');
-      l.textContent = e.dataset.l; t.name = 't_' + e.dataset.e; t.rows = 2; t.value = T[e.dataset.e] || e.textContent.trim(); t.dataset.def = e.textContent.trim(); l.append(t); return l; }));
-    edReady = true; $('#edmsg').textContent = '';
-  } catch { $('#edmsg').textContent = 'לא הצלחתי לטעון את ההגדרות. רענן את העמוד.'; }
-};
-$('#ed').onsubmit = async e => {
-  e.preventDefault(); const f = e.target, v = {}, bad = [];
-  KEYS.forEach(k => { v[k] = f.elements[k].value.trim(); });
-  ['ig', 'wolt', 'form'].forEach(k => { if (v[k] && !/^https:\/\/\S+$/i.test(v[k])) bad.push(k); });
-  if (v.wa && !/^https:\/\/\S+$/i.test(v.wa) && v.wa.replace(/\D/g, '').length < 9) bad.push('wa');
-  if (v.phone && v.phone.replace(/\D/g, '').length < 9) bad.push('phone');
-  if (bad.length) { $('#edmsg').textContent = 'יש קישור או מספר לא תקין. בדוק את השדות המסומנים.'; bad.forEach(k => f.elements[k].setAttribute('aria-invalid', 'true')); f.elements[bad[0]].focus(); return; }
-  KEYS.forEach(k => f.elements[k].removeAttribute('aria-invalid'));
-  CLD.forEach(k => { v[k] = f.elements[k].value.trim(); }); v.hours = f.elements.hours.value.trim(); v.tips = { ...tips }; v.texts = {};
-  f.querySelectorAll('#texts textarea').forEach(t => { const x = t.value.trim(); if (x && x !== t.dataset.def) v.texts[t.name.slice(2)] = x; });
-  const b = f.querySelector('[type=submit]'); b.disabled = true; $('#edmsg').textContent = 'שומר…';
-  try { await Reviews.saveSettings(v); await Reviews.saveGallery(gal.map(g => [g[0], (g[1] || '').trim(), g[2] ? 1 : 0])); $('#edmsg').textContent = 'נשמר. השינויים יופיעו באתר בטעינה הבאה.'; } catch { $('#edmsg').textContent = 'השמירה לא הצליחה. נסה שוב.'; }
-  b.disabled = false;
-};
+let ups = 0; const lockSave = d => { ups += d; $('#dosave').disabled = ups > 0; };
+// מחזיר [קישור, תיאור, צר-וגבוה] או null אם לא הצליח
+const send = async (file, note, onlyImg) => { const MB = 1048576, vid = file.type.startsWith('video/');
+  if (!F.cloud.value.trim() || !F.preset.value.trim()) { note('כדי להעלות קבצים צריך למלא קודם את "הגדרות העלאה" במסך החנות.'); $('#cldbox').open = true; return null; }
+  if (onlyImg && !file.type.startsWith('image/')) { note('אפשר להעלות כאן רק תמונה.'); return null; }
+  if (file.size > (vid ? 100 : 10) * MB) { note(vid ? 'הסרטון גדול מ-100MB. צריך סרטון קצר יותר.' : 'התמונה גדולה מ-10MB. צריך תמונה קטנה יותר.'); return null; }
+  lockSave(1); note('מעלה…');
+  try { const j = await upload(file, note), v = j.resource_type === 'video'; return [v && file.size > 40 * MB ? j.secure_url : j.secure_url.replace(`/${j.resource_type}/upload/`, `/${j.resource_type}/upload/${v ? 'q_auto,w_900' : 'f_auto,q_auto,w_1400'}/`), '', !v && j.height > j.width * 1.25 ? 1 : 0]; }
+  catch (e) { note(`ההעלאה לא הצליחה. נסה שוב. (${e.message})`); return null; } finally { lockSave(-1); } };
 
-// תצוגה מקדימה: האתר נטען במסגרת ומקבל את הטיוטה מהטופס, בלי לשמור כלום
-const draft = () => { const f = $('#ed'), v = {}; KEYS.forEach(k => v[k] = f.elements[k].value.trim()); v.hours = f.elements.hours.value.trim(); v.tips = { ...tips }; v.texts = {};
-  f.querySelectorAll('#texts textarea').forEach(t => { const x = t.value.trim(); if (x) v.texts[t.name.slice(2)] = x; }); return v; };
+// ---------- גלריה ----------
+const gvid = f => /\.(mp4|mov|webm|m4v)(\?|$)/i.test(f) || f.includes('/video/upload/');
+const gthumb = f => { const s = /^https:\/\//.test(f) ? f : 'media/' + f; if (!gvid(f)) return s.replace('/image/upload/f_auto,q_auto,w_1400/', '/image/upload/f_auto,q_auto,w_500/'); return s.includes('/video/upload/') ? s.replace('/video/upload/', '/video/upload/so_0,f_jpg,w_400/').replace(/\.[a-z0-9]+$/i, '.jpg') : s.replace(/\.(mp4|mov|webm|m4v)$/i, '.jpg'); };
+const PLAY = '<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3 1l16 10L3 21z"/></svg>';
+const gdraw = () => { $('#grid').replaceChildren(...gal.map((g, i) => { const b = btn('', '', () => sheet(i)); b.setAttribute('aria-label', `${i + 1}. ${g[1] || (gvid(g[0]) ? 'סרטון' : 'תמונה')}`); b.append(el('img', { src: gthumb(g[0]), alt: '', loading: 'lazy' }), el('span', { textContent: i + 1 })); if (gvid(g[0])) b.insertAdjacentHTML('beforeend', PLAY); return b; })); check(); };
+const gnote = t => $('#gmsg').textContent = t;
+const sheet = i => { const g = gal[i], d = $('#sheet'), note = el('p', { className: 'msg', style: 'margin:0' }); note.setAttribute('role', 'status');
+  const alt = el('input', { value: g[1] || '', placeholder: 'למשל: זר ורדים לבנים', oninput: () => { g[1] = alt.value; check(); } }), pos = el('select', {}, ...gal.map((_, k) => el('option', { value: k, textContent: k ? `מקום ${k + 1}` : 'מקום 1, ראשונה' }))); pos.value = i;
+  const move = to => { gal.splice(to, 0, gal.splice(i, 1)[0]); gdraw(); sheet(to); }; pos.onchange = () => move(+pos.value);
+  const inp = el('input', { type: 'file', accept: 'image/*,video/*' }), rep = el('label', { className: 'b up' }, 'החלפה', inp);
+  inp.onchange = async () => { const f = inp.files[0]; if (!f) return; const r = await send(f, t => note.textContent = t); if (!r) return; r[1] = g[1]; const at = gal.indexOf(g); if (at < 0) return; gal[at] = r; gdraw(); if (d.open) sheet(at); };
+  d.replaceChildren(el('div', { className: 'pic', tabIndex: -1, autofocus: true, style: 'outline:none' }, el('img', { src: gthumb(g[0]), alt: '' }), el('label', { className: 'f' }, gvid(g[0]) ? 'תיאור הסרטון' : 'תיאור התמונה', alt)), el('label', { className: 'f' }, 'מיקום בגלריה', pos), note,
+    el('div', { className: 'two' }, rep, sure('מחיקה', 'בטוח? למחוק', 'b no', () => { gal.splice(gal.indexOf(g), 1); d.close(); gdraw(); })), btn('סיום', 'b yes', () => d.close()));
+  if (!d.open) d.showModal(); };
+$('#sheet').onclick = e => { if (e.target === $('#sheet')) { const r = $('#sheet').getBoundingClientRect(); if (e.clientY < r.top) $('#sheet').close(); } };
+$('#gfile').onchange = async e => { const files = [...e.target.files]; e.target.value = ''; if (!ready) return; let n = 0; for (const f of files) { const r = await send(f, t => gnote(files.length > 1 ? `${files.indexOf(f) + 1} מתוך ${files.length}. ${t}` : t)); if (!r) break; gal.push(r); n++; gdraw(); }
+  if (n === files.length && n) { gnote(n === 1 ? 'התוספת נמצאת בסוף הגלריה. אל תשכח לשמור.' : `נוספו ${n} פריטים לסוף הגלריה. אל תשכח לשמור.`); if (n === 1) sheet(gal.length - 1); } };
+
+// ---------- תמונות הטיפים ----------
+const tnote = t => $('#tmsg').textContent = t;
+const tdraw = () => { $('#tlist').replaceChildren(...tipList.map(t => { const i = el('input', { type: 'file', accept: 'image/*' }), row = el('div', { className: 'row' }, el('label', { className: 'b yes up' }, 'החלפת תמונה', i));
+  i.setAttribute('aria-label', 'החלפת תמונה: ' + t.title); i.onchange = async () => { const f = i.files[0]; if (!f) return; tnote(''); const lab = i.parentElement.firstChild; const r = await send(f, x => { lab.data = /^מעלה/.test(x) ? x : 'החלפת תמונה'; if (!/^מעלה/.test(x)) tnote(x); }, true); if (!r) { i.value = ''; return; } tips[t.k] = r[0]; tdraw(); };
+  if (tips[t.k]) row.append(btn('חזרה לתמונה המקורית', 'lnk', () => { delete tips[t.k]; tdraw(); }));
+  return el('article', { className: 'tip' }, el('img', { src: tips[t.k] || t.src, alt: '' }), el('div', {}, el('h3', { textContent: t.title }), row)); })); check(); };
+
+// ---------- טקסטים, מחולקים לפי חלקי האתר ----------
+const GROUPS = [['פתיחת האתר', /^(tagline|intro|story)$/], ['תמונת החנות', /^grow/], ['למה לקנות אצלנו', /^why/], ['מספרים', /^num/], ['איך מזמינים', /^(order|step)/], ['כותרות של גלריה, טיפים וביקורות', /^(gal|tips|rev)/], ['ביקורת בגוגל', /^g(Title|Text)$/], ['שאלות ותשובות', /^faq/], ['סוף העמוד', /^cta/], ['כתובת ומשלוחים', /^(address|delivery)/], ['עוד', /./]];
+const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+const xdraw = () => { const left = [...textDefs]; $('#texts').replaceChildren(...GROUPS.map(([name, re]) => { const mine = left.filter(t => re.test(t.k)); mine.forEach(t => left.splice(left.indexOf(t), 1)); if (!mine.length) return null;
+  const small = el('small', { textContent: texts[mine[0].k] }), d = el('details'), s = el('summary', {}, el('span', {}, el('b', { textContent: name }), small)); s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>');
+  d.append(s, el('div', { className: 'in' }, ...mine.map(t => { const a = el('textarea', { rows: 1, value: texts[t.k], id: 'x_' + t.k }), back = btn('חזרה למלל המקורי', 'lnk', () => { a.value = t.d; a.oninput(); }), lab = el('label', { textContent: t.l, htmlFor: 'x_' + t.k });
+    a.oninput = () => { texts[t.k] = a.value; back.hidden = a.value.trim() === t.d; if (t === mine[0]) small.textContent = a.value; grow(a); check(); }; back.hidden = texts[t.k].trim() === t.d; back.style.justifySelf = 'start'; return el('div', { className: 'f' }, lab, a, back); })));
+  d.ontoggle = () => { if (d.open) d.querySelectorAll('textarea').forEach(grow); }; return d; }).filter(Boolean)); };
+
+// ---------- שעות פתיחה ----------
+const hdraw = () => $('#hours').replaceChildren(...hours.map((h, i) => { const mk = (j, ph, lb) => { const x = el('input', { value: h[j], placeholder: ph, oninput: () => { h[j] = x.value; check(); } }); x.setAttribute('aria-label', `${lb}, שורה ${i + 1}`); return x; }, del = btn('×', '', () => { hours.splice(i, 1); hdraw(); check(); }); del.setAttribute('aria-label', `מחיקת שורה ${i + 1}`);
+  return el('div', { className: 'hr' }, mk(0, 'יום', 'יום'), mk(1, '10:00–19:00', 'שעות'), del); }));
+$('#hadd').onclick = () => { hours.push(['', '']); hdraw(); $('#hours').lastChild.firstChild.focus(); };
+$('#ed').oninput = check; $('#ed').onsubmit = e => e.preventDefault();
+
+// ---------- שמירה ----------
+$('#dosave').onclick = async () => { const v = packS(), g = packG(), bad = [];
+  ['ig', 'wolt', 'form'].forEach(k => { if (v[k] && !/^https:\/\/\S+$/i.test(v[k])) bad.push(k); }); if (v.wa && !/^https:\/\/\S+$/i.test(v.wa) && v.wa.replace(/\D/g, '').length < 9) bad.push('wa'); if (v.phone && v.phone.replace(/\D/g, '').length < 9) bad.push('phone');
+  KEYS.forEach(k => bad.includes(k) ? F[k].setAttribute('aria-invalid', 'true') : F[k].removeAttribute('aria-invalid')); if (bad.length) { go('shop'); $('#smsg').textContent = 'יש קישור או מספר לא תקין. הוא מסומן באדום.'; F[bad[0]].focus(); return; }
+  const b = $('#dosave'), js = JSON.stringify(v), jg = JSON.stringify(g); b.disabled = true; $('#smsg').textContent = 'שומר…';
+  try { if (js !== baseS) { await Reviews.saveSettings(v); S = v; baseS = js; } if (jg !== baseG) { await Reviews.saveGallery(g); G = g; baseG = jg; } $('#smsg').textContent = 'נשמר. יופיע באתר ברענון הבא.'; ['#gmsg', '#tmsg'].forEach(q => $(q).textContent = ''); setTimeout(check, 2600); }
+  catch (err) { const c = String(err && (err.code || err.message) || ''); $('#smsg').textContent = /permission/.test(c) ? 'השמירה נדחתה: אין הרשאה. צא והיכנס שוב עם חשבון החנות.' : `השמירה לא הצליחה. נסה שוב. (${c})`; }
+  b.disabled = ups > 0; };
+{ const u = $('#undo'); u.replaceWith(Object.assign(sure('ביטול', 'לבטל הכול?', 'lnk', b => { delete b.dataset.sure; b.textContent = 'ביטול'; fill(); }), { id: 'undo' })); }
+
+// ---------- תצוגה מקדימה: האתר נטען במסגרת ומקבל את הטיוטה, בלי לשמור ----------
 let devW = 390;
-const fit = () => { const st = $('#stage'), fr = $('#pvf'), h = devW === 390 ? 844 : devW === 820 ? 1180 : 800;
-  const k = Math.min(1, st.clientWidth / devW, st.clientHeight / h); fr.style.width = devW + 'px'; fr.style.height = h + 'px'; fr.style.transform = `scale(${k})`; };
-const send = () => $('#pvf').contentWindow?.postMessage({ type: 'site-preview', settings: draft(), gallery: gal.map(g => [g[0], g[1] || '', g[2] ? 1 : 0]) }, location.origin);
-addEventListener('message', e => { if (e.origin === location.origin && e.data?.type === 'preview-ready') send(); });
-$('#pv').onclick = () => { $('#pvd').showModal(); fit(); $('#pvf').src = 'index.html?preview=1&t=' + Date.now(); };
-$('#pvx').onclick = () => $('#pvd').close();
-$('#dev').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; devW = +b.dataset.w; $('#dev').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit(); };
+const fit = () => { const st = $('#stage'), fr = $('#pvf'), h = devW === 390 ? 844 : devW === 820 ? 1180 : 800, k = Math.min(1, st.clientWidth / devW, st.clientHeight / h); fr.style.width = devW + 'px'; fr.style.height = h + 'px'; fr.style.transform = `scale(${k})`; };
+const post = () => { const v = packS(); textDefs.forEach(t => v.texts[t.k] ||= t.d); $('#pvf').contentWindow?.postMessage({ type: 'site-preview', settings: v, gallery: packG() }, location.origin); };
+addEventListener('message', e => { if (e.origin === location.origin && e.data?.type === 'preview-ready') post(); });
+document.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { if (!ready) return; $('#pvd').showModal(); fit(); $('#pvf').src = 'index.html?preview=1&t=' + Date.now(); });
+$('#pvx').onclick = () => $('#pvd').close(); $('#dev').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; devW = +b.dataset.w; $('#dev').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit(); };
 addEventListener('resize', () => { if ($('#pvd').open) fit(); });
-$('#mode').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const ed = b.dataset.m === 'ed';
-  $('#mode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ed').hidden = !ed; $('#revs').hidden = ed; say(''); if (ed) edLoad(); };
-const open = async () => { $('#app').hidden = false; stop = await Reviews.watchAll(r => { all = r; draw(); }, () => { $('#app').hidden = true; $('#in').hidden = false; say('לחשבון הזה אין הרשאה לאשר ביקורות.'); }); };
+
+// ---------- כניסה ----------
+const show = on => { $('#app').hidden = $('#nav').hidden = !on; $('#login').hidden = on; if (!on) $('#save').hidden = true; };
+const open = async () => { show(true); draw(); stop = await Reviews.watchAll(r => { all = r; draw(); }, () => { show(false); say('לחשבון הזה אין הרשאה לנהל את האתר.'); }); };
 if (Reviews.demo) open();
-else {
-  $('#in').onclick = () => Reviews.signIn().catch(() => say('הכניסה לא הושלמה. נסה שוב.'));
-  $('#out').onclick = () => Reviews.signOut();
-  Reviews.onUser(u => { stop?.(); stop = null; $('#in').hidden = !!u; $('#out').hidden = !u; $('#app').hidden = !u; say(''); if (u) open(); }).catch(() => say('אין חיבור לשרת. רענן את העמוד.'));
-}
+else { $('#in').onclick = () => Reviews.signIn().catch(() => say('הכניסה לא הושלמה. נסה שוב.')); $('#out').onclick = () => Reviews.signOut();
+  Reviews.onUser(u => { stop?.(); stop = null; $('#out').hidden = !u; show(!!u); say(''); if (u) open(); }).catch(() => say('אין חיבור לשרת. רענן את העמוד.')); }
 }
 </script>
 </body>
