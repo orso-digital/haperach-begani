@@ -2,7 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>try{const v=JSON.parse(sessionStorage.getItem('haperach-back-y'));if(v&&Date.now()-v[1]<18e5){history.scrollRestoration='manual';const h=document.documentElement;h.style.scrollBehavior='auto';h.classList.add('rst');setTimeout(()=>h.classList.remove('rst'),1200);addEventListener('pagereveal',e=>{const t=e.viewTransition;if(t){t.ready.catch(()=>{});t.finished.catch(()=>{});t.skipTransition()}})}}catch(e){}</script><style>html.rst body{visibility:hidden}</style>
+<script>(()=>{const K='haperach-back-y',R=document.documentElement,has=()=>{try{const v=JSON.parse(sessionStorage.getItem(K));return !!v&&Date.now()-v[1]<18e5}catch(e){return false}},had=has();let first=true;
+addEventListener('pagereveal',e=>{const t=e.viewTransition;if(t&&((first&&had)||has())){t.ready.catch(()=>{});t.finished.catch(()=>{});t.skipTransition()}first=false});
+if(had||location.hash==='#tips'){history.scrollRestoration='manual';R.style.scrollBehavior='auto';R.classList.add('rst');setTimeout(()=>R.classList.remove('rst'),1200)}})()</script><style>html.rst{background:#fff}html.rst body{visibility:hidden}</style>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>הפרח בגני – חנות פרחים בהרצליה, סוקולוב 40</title>
@@ -405,14 +407,20 @@ const wrap = i => ((i % n) + n) % n, off = i => { const d = wrap(i - pos); retur
 const label = it => it.querySelector('.mark')?.setAttribute('aria-label', it.classList.contains('playing') ? 'עצירת הסרטון' : 'הפעלת הסרטון');
 const play = () => items.forEach((it, i) => { const v = it.querySelector('video'); if (!v) return; it.querySelector('.mark').tabIndex = i === cur ? 0 : -1; label(it); v.onplaying = v.onpause = () => { it.classList.toggle('playing', !v.paused); label(it); }; if (!v.ontimeupdate) v.ontimeupdate = () => { if (v.currentTime > .05) { v.classList.add('live'); v.ontimeupdate = () => {}; } };
   if (i === cur && seen && !calm.matches && !it.dataset.off) v.play().catch(() => {}); else v.pause(); });
-let lo = .8, add = .26;
+let lo = .8, add = .26, sp = calm.matches ? 1 : 0;   // sp: כמה הזר נפתח, 0 אסוף ו-1 פרוש
 const measure = () => { const c = getComputedStyle(rail); lo = +c.getPropertyValue('--lo') || .8; add = +c.getPropertyValue('--add') || .26; };
-const size = () => { const w = items[0].offsetWidth, dpr = devicePixelRatio || 1;
-  items.forEach((it, i) => { const d = off(i), a = Math.abs(d), k = clamp(1 - a), vis = a < 1.6;
+const size = () => { const w = items[0].offsetWidth, dpr = devicePixelRatio || 1, fan = sp < 1, e = sp * sp * (3 - 2 * sp), mix = (a, b) => a + (b - a) * e;
+  items.forEach((it, i) => { const d = off(i), a = Math.abs(d), k = clamp(1 - a), vis = a < (fan ? 3.5 : 1.6);
     if (it._vis !== vis) { it._vis = vis; it.style.visibility = vis ? 'visible' : 'hidden'; } if (!vis) return;
+    const s = lo + add * k, o = (.6 + .4 * k) * clamp(1 - (a - 1.05) / .5);
+    if (fan) { const big = lo + add;
+      it.style.zIndex = 9 - Math.round(a);
+      it.style.transform = `translate3d(${mix(d * .07 * big * w, d * w).toFixed(1)}px,${mix((a * .035 + .06) * 1.33 * big * w, 0).toFixed(1)}px,0) rotate(${mix(d * 11, 0).toFixed(2)}deg) scale(${mix(.62 * big, s).toFixed(4)})`;
+      it.style.opacity = mix(clamp(sp / .12), o).toFixed(3); return; }
+    it.style.zIndex = '';
     const x = Math.round(d * w * dpr) / dpr;
-    it.style.transform = `translate3d(${x}px,0,0) scale(${(lo + add * k).toFixed(4)})`;
-    it.style.opacity = ((.6 + .4 * k) * clamp(1 - (a - 1.05) / .5)).toFixed(3); });
+    it.style.transform = `translate3d(${x}px,0,0) scale(${s.toFixed(4)})`;
+    it.style.opacity = o.toFixed(3); });
   const c = wrap(Math.round(pos)); if (c === cur) return; cur = c; $('#count').textContent = `${c + 1} / ${n}`;
   items.forEach((it, i) => { delete it.dataset.off; const v = it.querySelector('video'); if (v && Math.abs(off(i)) < 1.5 && v.preload !== 'auto') v.preload = 'auto'; if (Math.abs(off(i)) > 5.5) return; const m = it.querySelector('[data-src],[data-poster]'); if (!m) return;
     if (m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; } else { m.poster = m.dataset.poster; m.parentElement.style.backgroundImage = `url(${m.poster})`; delete m.dataset.poster; } });
@@ -453,7 +461,7 @@ lb.addEventListener('close', () => { lbm.replaceChildren(); root.style.overflow 
 track.addEventListener('keydown', e => { if (e.key === 'Enter' && items[cur]) { e.preventDefault(); enlarge(items[cur]); } });
 
 
-// ---------- שלוש תנועות גלילה: התקרבות, מילים נדלקות, גלריה נפתחת ----------
+// ---------- שלוש תנועות גלילה: התקרבות, מילים נדלקות, גלריה נפרשת כמו זר ----------
 const pic = $('.hero img'), copy = $('.copy'), story = $('#story'), gal = $('.gal');
 // מילים לאנימציה: כל מילה מקבלת מספר כדי להופיע אחת אחרי השנייה
 const split = (e, from = 0) => { e.innerHTML = e.textContent.split(' ').map((w, i) => `<span style="--i:${from + i}">${w}</span>`).join(' '); return e.children.length; };
@@ -468,9 +476,9 @@ let atEnd = false;
 let heroH = innerHeight, heroW = innerWidth, hs = 0, sv = 0, gv = 0, run2 = 0, galOpen = false, due = false;
 const fx = (e, s) => { if (s >= .999) { e.style.opacity = e.style.filter = e.style.transform = ''; return; } e.style.opacity = s.toFixed(3); e.style.filter = `blur(${(Math.round((1 - s) * 12) / 2)}px)`; e.style.transform = `translate3d(0,${(8 * (1 - s)).toFixed(1)}px,0)`; };
 const targets = H => { const still = calm.matches;
-  const st = story.getBoundingClientRect(), g = gal.getBoundingClientRect();
+  const st = story.getBoundingClientRect(), g = track.getBoundingClientRect(), gEnd = Math.max(H * .22, (H - g.height) / 2 + H * .02);
   const gr = growS.getBoundingClientRect();
-  return { grow: still ? 1 : clamp((H * .95 - gr.top) / (H * .6)), par: still ? .5 : clamp((H - gr.top) / (H + gr.height)), hero: still ? 0 : clamp(scrollY / heroH), story: still ? 1 : clamp((H * .9 - st.top) / (H * .36)), gal: still ? 1 : clamp((H - g.top) / (H * .75)),
+  return { grow: still ? 1 : clamp((H * .95 - gr.top) / (H * .6)), par: still ? .5 : clamp((H - gr.top) / (H + gr.height)), hero: still ? 0 : clamp(scrollY / heroH), story: still ? 1 : clamp((H * .9 - st.top) / (H * .36)), gal: still ? 1 : clamp((H * .85 - g.top) / (H * .85 - gEnd)),
     what: whats.map(w => still ? 1 : clamp((H * .96 - w.box.getBoundingClientRect().top) / (H * .4))) }; };
 const ease = (v, t) => { const n = v + (t - v) * .2; return Math.abs(t - n) < .0008 ? t : n; };
 const frame = () => { run2 = 0; const H = innerHeight, t = targets(H); let moving = false;
@@ -482,12 +490,11 @@ const frame = () => { run2 = 0; const H = innerHeight, t = targets(H); let movin
     growI.style.transform = calm.matches ? '' : `translate3d(0,${((grp - .5) * -14).toFixed(2)}%,0)`; }
   sv = step(sv, t.story); words.forEach((w, i) => { const o = .16 + .84 * clamp(sv * (words.length + 3) - i, 0, 3) / 3; w.style.opacity = o > .999 ? '' : o.toFixed(3); });
   gv = step(gv, t.gal); const open = gv >= .999;
-  gal.style.clipPath = open ? '' : `circle(${Math.round(40 + gv * gv * Math.hypot(g0().width / 2, g0().height * .8))}px at 50% 34%)`;
+  { const s = open ? 1 : gv; if (s !== sp) { sp = s; size(); } }
   if (open !== galOpen) { galOpen = open; gal.classList.toggle('done', open); draw(); }
   whats.forEach((w, i) => { w.v = step(w.v, t.what[i]); w.box.style.setProperty('--l', soft(w.v / .5).toFixed(3)); fx(w.h, soft((w.v - .1) / .5)); fx(w.p, soft((w.v - .35) / .6)); });
   if (moving) run2 = requestAnimationFrame(frame); };
-let gRect = null; const g0 = () => gRect ||= gal.getBoundingClientRect();
-const kick = () => { gRect = null; if (!run2) run2 = requestAnimationFrame(frame); };
+const kick = () => { if (!run2) run2 = requestAnimationFrame(frame); };
 const draw = () => { due = false; const H = innerHeight, y = scrollY;
   { const b = track.getBoundingClientRect(), now = b.bottom > H * .15 && b.top < H * .85 && (galOpen || calm.matches); if (now !== seen) { seen = now; play(); } }
   $('#float').classList.toggle('show', y > H * .8 && $('#reviews').getBoundingClientRect().top > H * .8); { const g = $('#visit').getBoundingClientRect().bottom < H + 120; if (g !== atEnd) { atEnd = g; document.body.style.backgroundColor = g ? '#3f4a22' : ''; } }
@@ -508,6 +515,10 @@ window.applySite = (S, root = document) => {
   const T = S.texts || {};
   root.querySelectorAll('[data-e]').forEach(e => { const v = (T[e.dataset.e] || '').trim(); if (!v || e.dataset.cur === v) return; e.dataset.cur = v;
     if (e.id === 'story') { e.textContent = v; split(e); words = [...e.children]; if (typeof kick === 'function') kick(); } else e.textContent = v; });
+  // תמונות הטיפים: תמונה שהוחלפה בדף הניהול, ואם אין אז התמונה המקורית
+  root.querySelectorAll('a.tip').forEach(a => { const k = (a.getAttribute('href').match(/tip-(\w+)/) || [])[1], im = a.querySelector('img'); if (!k || !im) return;
+    const d = im._def ||= { src: im.getAttribute('src'), alt: im.alt, bg: im.style.background }, u = (S.tips && S.tips[k] || '').trim(), own = /^https:\/\/\S+$/i.test(u), src = own ? u : d.src;
+    if (im.getAttribute('src') === src) return; im.style.background = own ? 'none' : d.bg; im.alt = own ? '' : d.alt; im.src = src; });
   const H = (S.hours || '').trim(), dl = root.querySelector('#hours');
   if (H && dl) dl.replaceChildren(...H.split('\n').map(l => l.split('|')).filter(x => x[0].trim()).flatMap(([a, b = '']) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = a.trim(); d.textContent = b.trim(); return [t, d]; }));
 };
@@ -591,22 +602,25 @@ $('#form').addEventListener('submit', async e => { e.preventDefault();
 })();
 </script>
 <script>
-(() => { const K = 'haperach-back-y', tips = () => document.getElementById('tips');
-  const top = () => tips().getBoundingClientRect().top + scrollY;
+// חזרה מטיפ: מחזיקים את העמוד על חלק הטיפים עד שהכול נטען, אלא אם הגולש כבר נגע במסך
+(() => { const K = 'haperach-back-y', R = document.documentElement, tips = document.getElementById('tips');
+  const top = () => tips.getBoundingClientRect().top + scrollY;
   document.querySelectorAll('a.tip').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem(K, JSON.stringify([scrollY - top(), Date.now()])); } catch {} }));
-  let d = null; try { d = sessionStorage.getItem(K); } catch {}
-  let off0 = 0, back = false; try { const v = JSON.parse(d); if (Array.isArray(v) && Date.now() - v[1] < 30 * 60e3) { back = true; off0 = +v[0]; } } catch {}
-  if (!back && location.hash !== '#tips') return;
-  try { sessionStorage.removeItem(K); } catch {}
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  const off = back ? off0 : 0; let user = false; addEventListener('touchstart', () => user = true, { once: true, passive: true }); addEventListener('wheel', () => user = true, { once: true, passive: true });
-  const go = () => { if (user) return; const html = document.documentElement; html.style.scrollBehavior = 'auto'; scrollTo(0, top() + off); requestAnimationFrame(() => requestAnimationFrame(() => html.style.scrollBehavior = '')); };
-  go();
-  const reveal = () => { go(); document.documentElement.classList.remove('rst'); };
-  const fr = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.race([fr, new Promise(r => setTimeout(r, 600))]).then(() => requestAnimationFrame(() => { go(); requestAnimationFrame(reveal); }));
+  const take = () => { try { const v = JSON.parse(sessionStorage.getItem(K)); sessionStorage.removeItem(K); if (Array.isArray(v) && Date.now() - v[1] < 18e5) return +v[0] || 0; } catch {} return null; };
+  let stop = () => {};
+  const hold = off => { stop(); let on = true; const t0 = performance.now(), evs = ['touchstart', 'pointerdown', 'wheel', 'keydown'];
+    const end = () => { if (!on) return; on = false; evs.forEach(e => removeEventListener(e, end, true)); R.style.scrollBehavior = ''; R.classList.remove('rst'); };
+    stop = end; evs.forEach(e => addEventListener(e, end, { capture: true, passive: true }));
+    const put = () => { if (!on) return; R.style.scrollBehavior = 'auto'; const y = Math.max(0, Math.min(top() + off, R.scrollHeight - innerHeight)); if (Math.abs(scrollY - y) > 1) scrollTo(0, y); };
+    const tick = () => { put(); if (!on) return; if (performance.now() - t0 > 3000) end(); else requestAnimationFrame(tick); };
+    tick();
+    const fr = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.race([fr, new Promise(r => setTimeout(r, 600))]).then(() => requestAnimationFrame(() => { put(); requestAnimationFrame(() => R.classList.remove('rst')); }));
+  };
+  const saved = take();
+  if (saved !== null) hold(saved); else if (location.hash === '#tips') hold(0);
+  addEventListener('pageshow', e => { if (!e.persisted) return; R.classList.remove('rst'); const o = take(); if (o !== null) hold(o); });
 })();
-addEventListener('pageshow', e => { if (e.persisted) { try { sessionStorage.removeItem('haperach-back-y'); } catch {} document.documentElement.classList.remove('rst'); } });
 </script>
 </body>
 </html>

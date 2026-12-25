@@ -14,6 +14,8 @@ button.yes,.tabs [aria-pressed=true]{background:#3f4a22;color:#fff}button:hover{
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}article{background:#fff;padding:24px;margin-bottom:14px;display:grid;gap:12px}
 article p{margin:0;font-size:20px;overflow-wrap:anywhere;white-space:pre-line}.meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.meta b{font-weight:600}.meta time{color:#5a6140}
 #ed{display:grid;gap:26px}#ed fieldset{border:0;background:#fff;padding:22px;margin:0;display:grid;gap:16px}#ed legend{font:400 28px Bellefair,serif;padding:0;margin-bottom:4px;float:right;width:100%}#ed label{display:grid;gap:6px;font-weight:600}#ed small{font-weight:400;color:#5a6140}#ed input,#ed textarea{width:100%;padding:12px 14px;border:1px solid #7f8858;border-radius:2px;background:#fff;color:#2b2f1c;font:17px/1.5 Assistant,Arial,sans-serif}#ed textarea{min-height:84px;resize:vertical}#ed input[dir=ltr]{text-align:left}.save{position:sticky;bottom:0;background:#e6e9d6;padding:14px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#pvd{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:12px;border:0;background:#e6e9d6}#pvd::backdrop{background:rgba(0,0,0,.4)}.pvbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pvbar .tabs{margin:0}#stage{height:calc(100dvh - 120px);overflow:hidden;display:flex;justify-content:center;align-items:flex-start;margin-top:10px}#pvf{border:1px solid #7f8858;background:#fff;transform-origin:top center;flex:none}.pvnote{margin:6px 0 0;font-size:15px;text-align:center}.hint{margin:0;color:#5a6140;font-size:16px}#glist{display:grid;gap:10px}.gi{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;border:1px solid #d6dabf;padding:8px}.gi img,.gi video{width:72px;height:96px;object-fit:cover;background:#2f3819;display:block}.gi input{font-size:15px!important;padding:8px 10px!important}.gi .b{display:flex;flex-direction:column;gap:4px}.gi .b button{min-height:34px;padding:0 10px;font-size:14px}.up{display:inline-flex!important;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#3f4a22;color:#fff;cursor:pointer;width:max-content}.up input{position:absolute;opacity:0;width:1px;height:1px}#gmsg{margin:0;font-weight:600}button:disabled{opacity:.35;cursor:default}details summary{cursor:pointer;color:#5a6140}.acts{display:flex;flex-wrap:wrap;gap:10px}.stars{display:flex;gap:3px}.stars svg{width:20px;fill:#c9cdb4}.stars .on{fill:#6f7f2e}[hidden]{display:none!important}#msg{font-weight:600}
+.ti{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;border:1px solid #d6dabf;padding:10px}.ti img{width:112px;height:84px;object-fit:cover;background:#e6e9d6;display:block}.ti b{display:block;font-weight:600;line-height:1.35;margin-bottom:8px}.ti .acts button{min-height:44px}.ti .up{min-height:44px;padding:0 16px}#tlist{display:grid;gap:10px}#tmsg{margin:0;font-weight:600}
+#ed .up{position:relative;overflow:hidden}#ed .up input{width:1px;height:1px;padding:0;border:0}
 </style>
 </head>
 <body><main>
@@ -32,6 +34,11 @@ article p{margin:0;font-size:20px;overflow-wrap:anywhere;white-space:pre-line}.m
 <label>Cloud name<input name="cloud" dir="ltr" autocomplete="off"></label>
 <label>Upload preset<small>מסוג Unsigned</small><input name="preset" dir="ltr" autocomplete="off"></label>
 </details>
+</fieldset>
+<fieldset id="tipf"><legend>תמונות הטיפים</legend>
+<p class="hint">התמונה מתחלפת גם בעמוד הבית וגם בתוך המאמר. הכי טוב תמונה לרוחב.</p>
+<div id="tlist"></div>
+<p id="tmsg" role="status"></p>
 </fieldset>
 <fieldset><legend>יצירת קשר וקישורים</legend>
 <label>וואטסאפ של החנות<small>קישור (https://wa.me/...) או מספר טלפון, למשל 050-1234567</small><input name="wa" dir="ltr" inputmode="url"></label>
@@ -89,9 +96,9 @@ const gdraw = () => $('#glist').replaceChildren(...gal.map((g, i) => { const row
 const gload = async html => { const saved = await Reviews.getGallery().catch(() => null);
   if (saved && saved.length) gal = saved; else { const m = html.match(/const media = \[([\s\S]*?)\n\];/); gal = m ? [...m[1].matchAll(/\['([^']+)',\s*'([^']*)'(,\s*1)?\]/g)].map(x => [x[1], x[2], x[3] ? 1 : 0]) : []; }
   gdraw(); };
-const upload = (file, cloud, preset) => new Promise((ok, no) => { const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', preset);
+const upload = (file, cloud, preset, note = x => $('#gmsg').textContent = x) => new Promise((ok, no) => { const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', preset);
   const x = new XMLHttpRequest(); x.open('POST', `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloud)}/auto/upload`);
-  x.upload.onprogress = e => { if (e.lengthComputable) $('#gmsg').textContent = `מעלה ${file.name}: ${Math.round(e.loaded / e.total * 100)}%`; };
+  x.upload.onprogress = e => { if (e.lengthComputable) note(`מעלה ${file.name}: ${Math.round(e.loaded / e.total * 100)}%`); };
   x.onload = () => { try { const j = JSON.parse(x.responseText); if (x.status === 200 && j.secure_url) ok(j); else no(new Error(j.error?.message || 'upload')); } catch (e) { no(e); } }; x.onerror = () => no(new Error('network')); x.send(fd); });
 $('#gfile').onchange = async e => { const f = $('#ed'), cloud = f.elements.cloud.value.trim(), preset = f.elements.preset.value.trim(), files = [...e.target.files]; e.target.value = '';
   if (!cloud || !preset) { $('#cldbox').open = true; $('#gmsg').textContent = 'כדי להעלות קבצים צריך למלא קודם את הגדרות ההעלאה.'; return; }
@@ -105,6 +112,20 @@ $('#gfile').onchange = async e => { const f = $('#ed'), cloud = f.elements.cloud
     } catch (err) { $('#gmsg').textContent = `ההעלאה של ${file.name} לא הצליחה (${err.message}). בדוק את הגדרות ההעלאה ונסה שוב.`; }
   }
 };
+// תמונות הטיפים: tips שומר רק תמונות שהוחלפו, לפי שם המאמר (fresh, bride, farm)
+let tips = {}, tipList = [];
+const tdraw = () => $('#tlist').replaceChildren(...tipList.map(t => { const row = document.createElement('div'), im = document.createElement('img'), d = document.createElement('div'), h = document.createElement('b'), a = document.createElement('div'), l = document.createElement('label'), i = document.createElement('input');
+  row.className = 'ti'; im.src = tips[t.k] || t.src; im.alt = ''; h.textContent = t.title; a.className = 'acts'; l.className = 'up'; l.textContent = 'החלפת תמונה'; i.type = 'file'; i.accept = 'image/*'; i.setAttribute('aria-label', 'החלפת תמונה: ' + t.title); i.onchange = () => tipUp(t, i); l.append(i); a.append(l);
+  if (tips[t.k]) { const b = button('חזרה לתמונה המקורית', '', () => { delete tips[t.k]; tdraw(); $('#tmsg').textContent = 'התמונה המקורית חזרה. אל תשכח ללחוץ "שמירה".'; }); b.type = 'button'; a.append(b); }
+  d.append(h, a); row.append(im, d); return row; }));
+const tipUp = async (t, inp) => { const f = $('#ed'), cloud = f.elements.cloud.value.trim(), preset = f.elements.preset.value.trim(), file = inp.files[0], msg = x => $('#tmsg').textContent = x; inp.value = ''; if (!file) return;
+  if (!cloud || !preset) { $('#cldbox').open = true; msg('כדי להעלות תמונה צריך למלא קודם את הגדרות ההעלאה, בחלק של הגלריה.'); return; }
+  if (!file.type.startsWith('image/')) return msg('אפשר להעלות כאן רק תמונה.');
+  if (file.size > 10 * 1024 * 1024) return msg('התמונה גדולה מ-10MB. צריך תמונה קטנה יותר.');
+  const sv = f.querySelector('[type=submit]'); sv.disabled = true; msg('מעלה את התמונה…');
+  try { const j = await upload(file, cloud, preset, msg); tips[t.k] = j.secure_url.replace('/image/upload/', '/image/upload/f_auto,q_auto,w_1400/'); tdraw(); msg('התמונה הוחלפה. אל תשכח ללחוץ "שמירה".'); }
+  catch (err) { msg(`ההעלאה לא הצליחה (${err.message}). בדוק את הגדרות ההעלאה ונסה שוב.`); }
+  sv.disabled = false; };
 let edReady = false;
 const edLoad = async () => {
   if (edReady) return; const f = $('#ed'); $('#edmsg').textContent = 'טוען…';
@@ -114,6 +135,7 @@ const edLoad = async () => {
     doc.querySelectorAll('a[href]').forEach(a => { const k = linkKey(a.getAttribute('href')); if (k && !def[k]) def[k] = k === 'phone' ? a.textContent.trim() : a.getAttribute('href'); });
     KEYS.forEach(k => f.elements[k].value = S[k] || def[k] || ''); CLD.forEach(k => f.elements[k].value = S[k] || ''); if (!S.cloud) $('#cldbox').open = true;
     await gload(html);
+    tips = { ...(S.tips || {}) }; tipList = [...doc.querySelectorAll('a.tip')].map(a => ({ k: (a.getAttribute('href').match(/tip-(\w+)/) || [])[1], title: a.querySelector('h3').textContent.trim(), src: a.querySelector('img').getAttribute('src') })).filter(t => t.k); tdraw();
     const dl = [...doc.querySelectorAll('#hours > *')], rows = []; for (let i = 0; i < dl.length; i += 2) rows.push(dl[i].textContent + ' | ' + (dl[i + 1]?.textContent || ''));
     f.elements.hours.value = S.hours || rows.join('\n');
     const T = S.texts || {};
@@ -130,7 +152,7 @@ $('#ed').onsubmit = async e => {
   if (v.phone && v.phone.replace(/\D/g, '').length < 9) bad.push('phone');
   if (bad.length) { $('#edmsg').textContent = 'יש קישור או מספר לא תקין. בדוק את השדות המסומנים.'; bad.forEach(k => f.elements[k].setAttribute('aria-invalid', 'true')); f.elements[bad[0]].focus(); return; }
   KEYS.forEach(k => f.elements[k].removeAttribute('aria-invalid'));
-  CLD.forEach(k => { v[k] = f.elements[k].value.trim(); }); v.hours = f.elements.hours.value.trim(); v.texts = {};
+  CLD.forEach(k => { v[k] = f.elements[k].value.trim(); }); v.hours = f.elements.hours.value.trim(); v.tips = { ...tips }; v.texts = {};
   f.querySelectorAll('#texts textarea').forEach(t => { const x = t.value.trim(); if (x && x !== t.dataset.def) v.texts[t.name.slice(2)] = x; });
   const b = f.querySelector('[type=submit]'); b.disabled = true; $('#edmsg').textContent = 'שומר…';
   try { await Reviews.saveSettings(v); await Reviews.saveGallery(gal.map(g => [g[0], (g[1] || '').trim(), g[2] ? 1 : 0])); $('#edmsg').textContent = 'נשמר. השינויים יופיעו באתר בטעינה הבאה.'; } catch { $('#edmsg').textContent = 'השמירה לא הצליחה. נסה שוב.'; }
@@ -138,7 +160,7 @@ $('#ed').onsubmit = async e => {
 };
 
 // תצוגה מקדימה: האתר נטען במסגרת ומקבל את הטיוטה מהטופס, בלי לשמור כלום
-const draft = () => { const f = $('#ed'), v = {}; KEYS.forEach(k => v[k] = f.elements[k].value.trim()); v.hours = f.elements.hours.value.trim(); v.texts = {};
+const draft = () => { const f = $('#ed'), v = {}; KEYS.forEach(k => v[k] = f.elements[k].value.trim()); v.hours = f.elements.hours.value.trim(); v.tips = { ...tips }; v.texts = {};
   f.querySelectorAll('#texts textarea').forEach(t => { const x = t.value.trim(); if (x) v.texts[t.name.slice(2)] = x; }); return v; };
 let devW = 390;
 const fit = () => { const st = $('#stage'), fr = $('#pvf'), h = devW === 390 ? 844 : devW === 820 ? 1180 : 800;
