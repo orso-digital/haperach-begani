@@ -354,6 +354,12 @@ fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-direction:row-rever
 @media (prefers-reduced-motion:reduce){#lb[open] #lbm>*{animation:none}.item img,.grow img{transition:none}}
 </style>
 <dialog id="lb" aria-label="תצוגה מוגדלת"><button id="lbx" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="lbm"></div></dialog>
+<style>
+#tv{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}#tv::backdrop{background:transparent}
+#tvs{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;background:#fff;outline:none}
+#tv .fly{position:fixed;display:block;margin:0;max-width:none;object-fit:cover;object-position:center;pointer-events:none;will-change:left,top,width,height}
+</style>
+<dialog id="tv" aria-label="טיפ מהחנות"><div id="tvs" tabindex="-1"></div></dialog>
 <dialog id="doc" aria-labelledby="docTitle"><div class="top"><div><button class="btn light" type="button" id="docClose">חזרה לאתר</button></div></div><div id="docBody"></div></dialog>
 
 <script src="a11y.js"></script>
@@ -555,7 +561,55 @@ document.addEventListener('click', async e => {
   const acc = $('#a11y'); if (acc) doc.append(acc); doc.showModal(); doc.scrollTop = 0;
 });
 $('#docClose').onclick = () => doc.close();
-doc.addEventListener('close', () => { const acc = $('#a11y'); if (acc) document.body.append(acc); root.style.overflow = ''; document.body.style.paddingInlineEnd = ''; });
+doc.addEventListener('close', () => { const acc = $('#a11y'), tp = $('#tv'); if (tp.open) { if (acc) tp.append(acc); return; } if (acc) document.body.append(acc); root.style.overflow = ''; document.body.style.paddingInlineEnd = ''; });
+
+// ---------- טיפים: נפתחים מעל האתר. התמונה גדלה מהכרטיס, ובחזרה קטנה אליו, בלי טעינה מחדש ----------
+{
+const tv = $('#tv'), sheet = $('#tvs'), sh = sheet.attachShadow({ mode: 'open' }), pageTitle = document.title, tipDoc = {}; let tipCss, card = null, cardImg = null, keepY = null, busy = false, now = '';
+const getTip = u => tipDoc[u] ||= fetch(u).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => new DOMParser().parseFromString(t, 'text/html')).catch(e => { delete tipDoc[u]; throw e; });
+const getCss = () => tipCss ||= fetch('tip.css').then(r => { if (!r.ok) throw 0; return r.text(); }).catch(e => { tipCss = null; throw e; });
+const cards = [...document.querySelectorAll('a.tip')], isTip = u => cards.some(c => c.getAttribute('href') === u), cardOf = u => cards.find(c => c.getAttribute('href') === u);
+const warm = () => { getCss().catch(() => {}); cards.forEach(c => getTip(c.getAttribute('href')).catch(() => {})); };
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); warm(); } }, { rootMargin: '1200px' }).observe($('#tips'));
+const mirror = () => { const p = sh.querySelector('.pg'); if (p) for (const k of ['a-hc', 'a-still', 'a-links']) p.classList.toggle(k, root.classList.contains(k)); };
+addEventListener('a11y', mirror);
+const fill = async u => { const [d, css] = await Promise.all([getTip(u), getCss()]), c = cardOf(u).querySelector('img'), p = document.createElement('div'), st = document.createElement('style'), ac = [...document.head.querySelectorAll('style')].find(s => s.textContent.includes('.a-links'));
+  st.textContent = css + '.pg{min-height:100%;background:#fff;color:#2b2f1c;font:calc(18px*var(--fs,1))/1.7 Assistant,Arial,sans-serif;overflow-wrap:anywhere}' + (ac ? ac.textContent : '');
+  p.className = 'pg'; p.append(...[...d.body.children].filter(e => e.tagName !== 'SCRIPT').map(e => document.importNode(e, true)));
+  const h = p.querySelector('.hero img'); h.removeAttribute('style'); h.alt = c.alt || cardOf(u).querySelector('h3').textContent; h.src = c.currentSrc || c.src;
+  sh.replaceChildren(st, p); mirror(); applySite(SITESET, p); now = u; document.title = d.title; tv.setAttribute('aria-label', p.querySelector('h1').textContent); };
+const hero = () => sh.querySelector('.hero img');
+const showCard = () => { if (cardImg) cardImg.style.visibility = ''; };
+const inView = b => b.bottom > 40 && b.top < innerHeight - 40;
+// תמונה שטסה בין הכרטיס לראש המאמר
+const fly = (a, b, ra, rb, ms) => { const f = cardImg.cloneNode(); f.removeAttribute('style'); f.className = 'fly'; f.alt = ''; tv.append(f);
+  const box = (r, br) => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: br });
+  Object.assign(f.style, box(b, rb)); return { el: f, done: f.animate([box(a, ra), box(b, rb)], { duration: ms, easing: 'cubic-bezier(.32,.72,.2,1)' }).finished.catch(() => {}) }; };
+const lock = on => { document.body.style.paddingInlineEnd = on ? innerWidth - root.clientWidth + 'px' : ''; root.style.overflow = on ? 'hidden' : ''; };
+const pin = () => { if (keepY !== null && Math.abs(scrollY - keepY) > 1) scrollTo({ top: keepY, behavior: 'instant' }); };
+const openTip = async (u, push) => { if (busy) return; busy = true;
+  try { await Promise.race([fill(u), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 2500))]); } catch { busy = false; location.href = u; return; }
+  card = cardOf(u); cardImg = card.querySelector('img'); keepY = scrollY; const from = card.querySelector('.im').getBoundingClientRect();
+  if (push) try { history.pushState({ tip: u }, '', u); } catch {}
+  lock(true); const acc = $('#a11y'); if (acc) tv.append(acc); tv.showModal(); sheet.focus({ preventScroll: true }); sheet.scrollTop = 0;
+  if (!calm.matches && inView(from)) { const h = hero(); h.style.visibility = 'hidden'; cardImg.style.visibility = 'hidden';
+    sheet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    const f = fly(from, h.getBoundingClientRect(), '18px', '0 0 24px 24px', 440); await Promise.all([f.done, h.decode?.().catch(() => {})]); h.style.visibility = ''; requestAnimationFrame(() => requestAnimationFrame(() => f.el.remove())); }
+  busy = false; };
+const shut = async (fast, toTop) => { if (!tv.open || busy) return; busy = true; if (toTop) { keepY = 0; showCard(); } pin();
+  const h = hero(), a = h.getBoundingClientRect(), b = card.querySelector('.im').getBoundingClientRect();
+  if (!fast && !calm.matches) { const out = sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in-out', fill: 'forwards' });
+    if (a.bottom > 90 && inView(b)) { cardImg.style.visibility = 'hidden'; h.style.visibility = 'hidden'; const f = fly(a, b, '0 0 24px 24px', '18px', 440); await f.done; showCard(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); f.el.remove(); } else { showCard(); await out.finished.catch(() => {}); }
+    tv.close(); out.cancel(); } else { showCard(); tv.close(); }
+  const acc = $('#a11y'); if (acc) document.body.append(acc); lock(false); pin(); document.title = pageTitle; sh.replaceChildren(); now = ''; busy = false; setTimeout(() => { if (!tv.open) keepY = null; }, 300); };
+const leave = toTop => { if (busy) return; const back = history.state && history.state.tip; shut(false, toTop); if (back) history.back(); };
+cards.forEach(c => c.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); openTip(c.getAttribute('href'), true); }));
+sh.addEventListener('click', async e => { const a = e.target.closest('a'), u = a && a.getAttribute('href'); if (!u || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (u === 'index.html#tips') { e.preventDefault(); leave(false); } else if (u === 'index.html') { e.preventDefault(); leave(true); }
+  else if (isTip(u)) { e.preventDefault(); if (busy) return; busy = true; try { await fill(u); showCard(); card = cardOf(u); cardImg = card.querySelector('img'); sheet.scrollTop = 0; if (!calm.matches) sh.querySelector('.pg').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }); if (history.state && history.state.tip) history.replaceState({ tip: u }, '', u); } catch { location.href = u; } busy = false; } });
+tv.addEventListener('cancel', e => { if (e.target !== tv) return; e.preventDefault(); leave(false); });
+addEventListener('popstate', e => { const u = e.state && e.state.tip; if (u && isTip(u)) { if (!tv.open) openTip(u, false); return; } if (tv.open) { if (busy) { requestAnimationFrame(pin); return; } shut(e.hasUAVisualTransition); } else requestAnimationFrame(pin); });
+}
 
 // ---------- ביקורות ----------
 const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.6 7L12 17.6l-6.4 3.6 1.6-7L1.8 9.4 9 8.6z"/></svg>';
@@ -605,7 +659,7 @@ $('#form').addEventListener('submit', async e => { e.preventDefault();
 // חזרה מטיפ: מחזיקים את העמוד על חלק הטיפים עד שהכול נטען, אלא אם הגולש כבר נגע במסך
 (() => { const K = 'haperach-back-y', R = document.documentElement, tips = document.getElementById('tips');
   const top = () => tips.getBoundingClientRect().top + scrollY;
-  document.querySelectorAll('a.tip').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem(K, JSON.stringify([scrollY - top(), Date.now()])); } catch {} }));
+  document.querySelectorAll('a.tip').forEach(a => a.addEventListener('click', e => { if (e.defaultPrevented) return; try { sessionStorage.setItem(K, JSON.stringify([scrollY - top(), Date.now()])); } catch {} }));
   const take = () => { try { const v = JSON.parse(sessionStorage.getItem(K)); sessionStorage.removeItem(K); if (Array.isArray(v) && Date.now() - v[1] < 18e5) return +v[0] || 0; } catch {} return null; };
   let stop = () => {};
   const hold = off => { stop(); let on = true; const t0 = performance.now(), evs = ['touchstart', 'pointerdown', 'wheel', 'keydown'];
