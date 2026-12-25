@@ -16,6 +16,7 @@ h1,h2{font:400 40px/1.1 Bellefair,serif;margin:0}h3{font-size:19px;line-height:1
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-bottom:16px}
 .b{min-height:48px;padding:0 18px;border:1px solid var(--olive);border-radius:13px;background:#fff;font-weight:600}.b.yes{background:var(--olive);color:#fff;font-weight:700}.b.no{border-color:#9c3b2b;color:#8a2f20}.b:disabled{opacity:.45;cursor:default}
 .lnk{min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.see{display:inline-flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap;padding:0 14px;border-radius:22px;background:var(--sage)}.see svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8}.see:disabled{opacity:.5}
 .hint{color:var(--soft);font-size:16px;margin-bottom:14px}.msg:not(:empty){font-weight:600;padding:10px 14px;border-radius:12px;background:var(--sage);margin-bottom:14px}
 #login{min-height:70svh;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center}
 nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--olive);padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
@@ -47,11 +48,11 @@ input:not([type=file]),textarea,select{width:100%;min-height:50px;padding:11px 1
 <p id="msg" class="msg" role="status"></p>
 <div id="login" hidden><h1>ניהול האתר</h1><p>הפרח בגני</p><button id="in" class="b yes" type="button">כניסה עם חשבון Google</button></div>
 <div id="app" hidden>
-<section id="p-rev"><header><h2>ביקורות</h2><a class="lnk" href="./" target="_blank" rel="noopener" style="color:inherit;display:flex;align-items:center">לאתר</a></header><div class="seg" id="tabs"></div><div id="rows"></div></section>
-<section id="p-gal" hidden><header><h2>גלריה</h2><label class="b yes up">הוספה<input type="file" id="gfile" accept="image/*,video/*" multiple></label></header><p class="hint">לוחצים על תמונה כדי לשנות אותה, להזיז או למחוק.</p><p id="gmsg" class="msg" role="status"></p><div id="grid"></div></section>
-<section id="p-tips" hidden><header><h2>טיפים</h2></header><p class="hint">התמונה מתחלפת בעמוד הבית וגם בתוך המאמר. הכי טוב תמונה לרוחב.</p><p id="tmsg" class="msg" role="status"></p><div id="tlist"></div></section>
-<section id="p-txt" hidden><header><h2>טקסטים</h2><button class="lnk" type="button" data-pv>איך זה נראה</button></header><p class="hint">בוחרים חלק באתר ומשנים את המלל. הסדר כאן הוא כמו באתר.</p><div id="texts"></div></section>
-<section id="p-shop" hidden><header><h2>פרטי החנות</h2><button class="lnk" type="button" data-pv>איך זה נראה</button></header>
+<section id="p-rev"><header><h2>ביקורות</h2><button class="lnk see" type="button" data-pv="#reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>איך זה נראה</button></header><div class="seg" id="tabs"></div><div id="rows"></div></section>
+<section id="p-gal" hidden><header><h2>גלריה</h2><button class="lnk see" type="button" data-pv=".gal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>איך זה נראה</button></header><label class="b yes up" style="width:100%;margin-bottom:12px">הוספת תמונה או סרטון<input type="file" id="gfile" accept="image/*,video/*" multiple></label><p class="hint">לוחצים על תמונה כדי לשנות אותה, להזיז או למחוק.</p><p id="gmsg" class="msg" role="status"></p><div id="grid"></div></section>
+<section id="p-tips" hidden><header><h2>טיפים</h2><button class="lnk see" type="button" data-pv="#tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>איך זה נראה</button></header><p class="hint">התמונה מתחלפת בעמוד הבית וגם בתוך המאמר. הכי טוב תמונה לרוחב.</p><p id="tmsg" class="msg" role="status"></p><div id="tlist"></div></section>
+<section id="p-txt" hidden><header><h2>טקסטים</h2><button class="lnk see" type="button" data-pv="text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>איך זה נראה</button></header><p class="hint">בוחרים חלק באתר ומשנים את המלל. הסדר כאן הוא כמו באתר.</p><div id="texts"></div></section>
+<section id="p-shop" hidden><header><h2>פרטי החנות</h2><button class="lnk see" type="button" data-pv="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>איך זה נראה</button></header>
 <form id="ed" novalidate>
 <div class="box"><h3>שעות פתיחה</h3><div id="hours" style="display:grid;gap:8px"></div><button class="b" type="button" id="hadd">הוספת שורה</button></div>
 <div class="box"><h3>טלפון וקישורים</h3>
@@ -105,7 +106,7 @@ const draw = () => { const n = all.filter(r => r.status === 'pending').length; $
 // ---------- נתוני האתר: ברירות המחדל נקראות מהאתר עצמו, וההגדרות נשמרות ב-Firestore ----------
 const KEYS = ['wa', 'phone', 'ig', 'wolt', 'form'], CLD = ['cloud', 'preset'], F = $('#ed').elements;
 const linkKey = h => h.includes('wa.me/message/APTWRSOYKRQOG1') ? 'wa' : /instagram\.com\/(herzliya_flowers|haperach_begani_herzliya)/.test(h) ? 'ig' : h.includes('wolt.com') ? 'wolt' : h.includes('mishloach') ? 'form' : h.startsWith('tel:') ? 'phone' : '';
-let gal = [], tips = {}, tipList = [], textDefs = [], texts = {}, hours = [], html = '', doc, def = {}, S = {}, G = null, ready = false, loading = false, baseS = '', baseG = '';
+let gal = [], tips = {}, tipList = [], textDefs = [], texts = {}, hours = [], html = '', doc, def = {}, S = {}, G = null, ready = false, loading = null, baseS = '', baseG = '';
 const packG = () => gal.map(g => [g[0], (g[1] || '').trim(), g[2] ? 1 : 0]);
 const packS = () => { const v = {}; KEYS.concat(CLD).forEach(k => v[k] = F[k].value.trim()); v.hours = hours.filter(h => h[0].trim()).map(h => h[0].trim() + ' | ' + h[1].trim()).join('\n'); v.texts = {};
   textDefs.forEach(t => { const x = (texts[t.k] || '').trim(); if (x && x !== t.d) v.texts[t.k] = x; }); for (const k in tips) v.texts['tipimg_' + k] = tips[k]; return v; };
@@ -120,12 +121,12 @@ const fill = () => {
   const dl = [...doc.querySelectorAll('#hours > *')], rows = []; for (let i = 0; i < dl.length; i += 2) rows.push(dl[i].textContent + ' | ' + (dl[i + 1]?.textContent || ''));
   hours = (S.hours || rows.join('\n')).split('\n').map(l => l.split('|')).map(([a, ...b]) => [a.trim(), b.join('|').trim()]);
   gdraw(); tdraw(); xdraw(); hdraw(); ['#gmsg', '#tmsg'].forEach(q => $(q).textContent = ''); baseS = JSON.stringify(packS()); baseG = JSON.stringify(packG()); ready = true; check(); };
-const load = async () => { if (ready || loading) return; loading = true; say('טוען…');
+const load = () => ready ? Promise.resolve() : loading ||= (async () => { say('טוען…');
   try { [html, S, G] = await Promise.all([fetch('index.html', { cache: 'no-cache' }).then(r => r.text()), Reviews.getSettings(), Reviews.getGallery().catch(() => { throw new Error('gallery'); })]); S = S || {};
     doc = new DOMParser().parseFromString(html, 'text/html'); def = {}; doc.querySelectorAll('a[href]').forEach(a => { const k = linkKey(a.getAttribute('href')); if (k && !def[k]) def[k] = k === 'phone' ? a.textContent.trim() : a.getAttribute('href'); });
     tipList = [...doc.querySelectorAll('a.tip')].map(a => ({ k: (a.getAttribute('href').match(/tip-(\w+)/) || [])[1], title: a.querySelector('h3').textContent.trim(), src: a.querySelector('img').getAttribute('src') })).filter(t => t.k);
     fill(); say(''); } catch { say('לא הצלחתי לטעון את האתר. רענן את העמוד.'); }
-  loading = false; };
+  loading = null; })();
 
 // ---------- העלאת קבצים ----------
 const upload = (file, note) => new Promise((ok, no) => { const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', F.preset.value.trim());
@@ -173,8 +174,8 @@ const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2
 const xdraw = () => { const left = [...textDefs]; $('#texts').replaceChildren(...GROUPS.map(([name, re]) => { const mine = left.filter(t => re.test(t.k)); mine.forEach(t => left.splice(left.indexOf(t), 1)); if (!mine.length) return null;
   const small = el('small', { textContent: texts[mine[0].k] }), d = el('details'), s = el('summary', {}, el('span', {}, el('b', { textContent: name }), small)); s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>');
   d.append(s, el('div', { className: 'in' }, ...mine.map(t => { const a = el('textarea', { rows: 1, value: texts[t.k], id: 'x_' + t.k }), back = btn('חזרה למלל המקורי', 'lnk', () => { a.value = t.d; a.oninput(); }), lab = el('label', { textContent: t.l, htmlFor: 'x_' + t.k });
-    a.oninput = () => { texts[t.k] = a.value; back.hidden = a.value.trim() === t.d; if (t === mine[0]) small.textContent = a.value; grow(a); check(); }; back.hidden = texts[t.k].trim() === t.d; back.style.justifySelf = 'start'; return el('div', { className: 'f' }, lab, a, back); })));
-  d.ontoggle = () => { if (d.open) d.querySelectorAll('textarea').forEach(grow); }; return d; }).filter(Boolean)); };
+    a.onfocus = () => lastText = t.k; a.oninput = () => { texts[t.k] = a.value; back.hidden = a.value.trim() === t.d; if (t === mine[0]) small.textContent = a.value; grow(a); check(); }; back.hidden = texts[t.k].trim() === t.d; back.style.justifySelf = 'start'; return el('div', { className: 'f' }, lab, a, back); })));
+  d.ontoggle = () => { if (d.open) lastText = mine[0].k; if (d.open) d.querySelectorAll('textarea').forEach(grow); }; return d; }).filter(Boolean)); };
 
 // ---------- שעות פתיחה ----------
 const hdraw = () => $('#hours').replaceChildren(...hours.map((h, i) => { const mk = (j, ph, lb) => { const x = el('input', { value: h[j], placeholder: ph, oninput: () => { h[j] = x.value; check(); } }); x.setAttribute('aria-label', `${lb}, שורה ${i + 1}`); return x; }, del = btn('×', '', () => { hours.splice(i, 1); hdraw(); check(); }); del.setAttribute('aria-label', `מחיקת שורה ${i + 1}`);
@@ -196,8 +197,12 @@ $('#dosave').onclick = async () => { const v = packS(), g = packG(), bad = [];
 let devW = 390;
 const fit = () => { const st = $('#stage'), fr = $('#pvf'), h = devW === 390 ? 844 : devW === 820 ? 1180 : 800, k = Math.min(1, st.clientWidth / devW, st.clientHeight / h); fr.style.width = devW + 'px'; fr.style.height = h + 'px'; fr.style.transform = `scale(${k})`; };
 const post = () => { const v = packS(); textDefs.forEach(t => v.texts[t.k] ||= t.d); $('#pvf').contentWindow?.postMessage({ type: 'site-preview', settings: v, gallery: packG() }, location.origin); };
-addEventListener('message', e => { if (e.origin === location.origin && e.data?.type === 'preview-ready') post(); });
-document.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { if (!ready) return; $('#pvd').showModal(); fit(); $('#pvf').src = 'index.html?preview=1&t=' + Date.now(); });
+// התצוגה נפתחת ישר על החלק שעורכים, ונשארת עליו בזמן שהאתר נטען
+let spot = '', lastText = '';
+const aim = () => { const w = $('#pvf').contentWindow; let on = true, n = 0; ['touchstart', 'wheel', 'pointerdown'].forEach(t => w.addEventListener(t, () => on = false, { once: true, passive: true }));
+  const put = () => { if (!on || !$('#pvd').open || n++ > 12) return; try { const t = w.document.querySelector(spot); if (t) w.scrollTo({ top: spot.startsWith('[') ? t.getBoundingClientRect().top + w.scrollY - 160 : t.getBoundingClientRect().top + w.scrollY, behavior: 'instant' }); } catch {} setTimeout(put, 150); }; put(); };
+addEventListener('message', e => { if (e.origin === location.origin && e.data?.type === 'preview-ready') { post(); aim(); } });
+document.querySelectorAll('[data-pv]').forEach(b => b.onclick = async () => { b.disabled = true; await load(); b.disabled = false; if (!ready) return; spot = b.dataset.pv === 'text' ? (lastText ? `[data-e="${lastText}"]` : 'body') : b.dataset.pv; $('#pvd').showModal(); fit(); $('#pvf').src = 'index.html?preview=1&t=' + Date.now(); });
 $('#pvx').onclick = () => $('#pvd').close(); $('#dev').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; devW = +b.dataset.w; $('#dev').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit(); };
 addEventListener('resize', () => { if ($('#pvd').open) fit(); });
 
