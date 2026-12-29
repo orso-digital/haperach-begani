@@ -173,10 +173,10 @@ html.mopen,html.mopen body{overflow:hidden}
 .order{background:var(--sage);padding:clamp(70px,8vw,110px) 0}
 .steps{position:relative;list-style:none;margin:40px 0 0;padding:0 56px 0 0;max-width:760px;--p:0}
 .steps::before,.steps::after{content:"";position:absolute;right:19px;top:8px;bottom:8px;width:2px;background:#c3c9a5}
-.steps::after{background:var(--olive);bottom:auto;height:calc((100% - 16px)*var(--p))}
+.steps::after{background:var(--olive);transform-origin:top;transform:scaleY(var(--p));will-change:transform}
 .steps li{position:relative;padding-bottom:36px}.steps li:last-child{padding-bottom:0}
 .steps i{position:absolute;z-index:1;right:-56px;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 17px Arial,sans-serif;font-style:normal;background:#fff;color:var(--olive);border:2px solid #c3c9a5;transition:background .3s,color .3s,border-color .3s}
-.steps li.on i{background:var(--olive);color:#fff;border-color:var(--olive);box-shadow:0 0 0 6px rgba(63,74,34,.12)}.steps li.cur i{box-shadow:0 0 0 7px rgba(63,74,34,.16),0 0 26px 8px rgba(111,127,46,.45);animation:sglow 2.4s ease-in-out infinite}@keyframes sglow{50%{box-shadow:0 0 0 10px rgba(63,74,34,.1),0 0 34px 12px rgba(111,127,46,.32)}}.steps li{transition:opacity .4s}.steps li:not(.on) h3,.steps li:not(.on) p{opacity:.55;transition:opacity .4s}.steps li.on h3,.steps li.on p{opacity:1}.steps .sdot{position:absolute;z-index:2;right:14px;top:calc(8px + (100% - 16px) * var(--p));width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--olive);box-shadow:0 0 0 4px rgba(63,74,34,.18),0 0 18px 6px rgba(111,127,46,.55);opacity:calc(var(--p) * 20);pointer-events:none}@media (prefers-reduced-motion:reduce){.steps li.cur i{animation:none}}
+.steps li.on i{background:var(--olive);color:#fff;border-color:var(--olive);box-shadow:0 0 0 6px rgba(63,74,34,.12)}.steps li.cur i{box-shadow:0 0 0 7px rgba(63,74,34,.16),0 0 26px 8px rgba(111,127,46,.45);animation:sglow 2.4s ease-in-out infinite}@keyframes sglow{50%{box-shadow:0 0 0 10px rgba(63,74,34,.1),0 0 34px 12px rgba(111,127,46,.32)}}.steps li{transition:opacity .4s}.steps li:not(.on) h3,.steps li:not(.on) p{opacity:.55;transition:opacity .4s}.steps li.on h3,.steps li.on p{opacity:1}.steps .sdot{position:absolute;z-index:2;right:14px;top:8px;width:12px;height:12px;margin-top:-6px;transform:translate3d(0,calc(var(--h,0px) * var(--p)),0);will-change:transform,opacity;border-radius:50%;background:var(--olive);box-shadow:0 0 0 4px rgba(63,74,34,.18),0 0 18px 6px rgba(111,127,46,.55);opacity:calc(var(--p) * 20);pointer-events:none}@media (prefers-reduced-motion:reduce){.steps li.cur i{animation:none}}
 .steps h3{margin:4px 0 6px}.steps p{font-size:calc(19px*var(--fs,1));line-height:1.5}
 @view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}.tips{padding:clamp(70px,8vw,110px) 0}
 .tips .sub{margin-top:10px;font-size:calc(20px*var(--fs,1))}
@@ -640,8 +640,16 @@ $('#form').addEventListener('submit', async e => { e.preventDefault();
   const run = el => { const to = +el.dataset.v; if (calm || to === 0) { el.textContent = to; return; } const t0 = performance.now(), d = 1400; const f = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(f); }; el.textContent = 0; requestAnimationFrame(f); };
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .6 }); document.querySelectorAll('.cnt').forEach(el => io.observe(el)); }
   const st = document.getElementById('steps'); if (!st) return; const lis = [...st.querySelectorAll('li')];
-  const upd = () => { const r = st.getBoundingClientRect(), H = innerHeight, mid = H * .6; const p = Math.max(0, Math.min(1, (mid - r.top) / r.height)); st.style.setProperty('--p', p.toFixed(3)); let last = -1; lis.forEach((li, k) => { const on = li.getBoundingClientRect().top < mid; li.classList.toggle('on', on); if (on) last = k; }); lis.forEach((li, k) => li.classList.toggle('cur', k === last)); };
-  addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); upd();
+  // הפס והעיגול זזים עם transform בלבד, ומחליקים לעבר המיקום בכל פריים, כדי שהתנועה תהיה רציפה גם בגלילה מהירה
+  let top = 0, hgt = 1, tops = [], goal = 0, cur = 0, raf = 0, lastOn = -2;
+  const measure = () => { const y = scrollY, r = st.getBoundingClientRect(); top = r.top + y; hgt = r.height || 1; tops = lis.map(li => li.getBoundingClientRect().top + y); st.style.setProperty('--h', Math.max(0, hgt - 16) + 'px'); };
+  const target = () => { const mid = scrollY + innerHeight * .6; goal = Math.max(0, Math.min(1, (mid - top) / hgt)); let last = -1; tops.forEach((t, k) => { if (t < mid) last = k; });
+    if (last !== lastOn) { lastOn = last; lis.forEach((li, k) => { li.classList.toggle('on', k <= last); li.classList.toggle('cur', k === last); }); } };
+  const frame = () => { raf = 0; const d = goal - cur; cur = Math.abs(d) < .0008 ? goal : cur + d * (calm ? 1 : .28); st.style.setProperty('--p', cur.toFixed(4)); if (cur !== goal) raf = requestAnimationFrame(frame); };
+  const kick = () => { target(); if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', () => { measure(); kick(); }); addEventListener('load', () => { measure(); kick(); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); kick(); }).observe(document.body);
+  measure(); target(); cur = goal; frame();
 })();
 </script>
 <script>
