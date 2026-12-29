@@ -259,8 +259,14 @@ const scan = () => { const w = $('#pvf').contentWindow, d = w?.document; if (!d?
 const post = () => { const v = packS(); textDefs.forEach(t => v.texts[t.k] ||= t.d); $('#pvf').contentWindow?.postMessage({ type: 'site-preview', settings: v, gallery: packG() }, location.origin); setTimeout(scan, 500); setTimeout(scan, 1500); };
 // התצוגה נפתחת ישר על החלק שעורכים, ונשארת עליו בזמן שהאתר נטען
 let spot = '', lastText = '';
-const aim = () => { const w = $('#pvf').contentWindow; let on = true, n = 0; ['touchstart', 'wheel', 'pointerdown'].forEach(t => w.addEventListener(t, () => on = false, { once: true, passive: true }));
-  const put = () => { if (!on || !$('#pvd').open || n++ > 12) return; try { const t = w.document.querySelector(spot); if (t) w.scrollTo({ top: spot.startsWith('[') ? t.getBoundingClientRect().top + w.scrollY - 160 : t.getBoundingClientRect().top + w.scrollY, behavior: 'instant' }); } catch {} setTimeout(put, 150); }; put(); };
+const aim = () => { const w = $('#pvf').contentWindow; let on = true, n = 0, set = null, same = 0; const stop = () => on = false;
+  ['touchstart', 'touchmove', 'wheel', 'pointerdown', 'keydown'].forEach(t => { try { w.addEventListener(t, stop, { passive: true, capture: true }); w.document.addEventListener(t, stop, { passive: true, capture: true }); } catch {} });
+  const put = () => { if (!on || !$('#pvd').open || n++ > 8) return; try {
+      if (set !== null && Math.abs(w.scrollY - set) > 4) return stop(); // הגולש גלל בעצמו: לא מחזירים אותו
+      const t = w.document.querySelector(spot); if (!t) return setTimeout(put, 200);
+      const y = Math.max(0, Math.round(spot.startsWith('[') ? t.getBoundingClientRect().top + w.scrollY - 160 : t.getBoundingClientRect().top + w.scrollY));
+      if (Math.abs(y - w.scrollY) <= 2) { if (++same >= 2) return stop(); } else { same = 0; w.scrollTo({ top: y, behavior: 'instant' }); }
+      set = w.scrollY; } catch { return; } setTimeout(put, 200); }; put(); };
 addEventListener('message', e => { if (e.origin === location.origin && e.data?.type === 'preview-ready') { post(); aim(); } });
 document.querySelectorAll('[data-pv]').forEach(b => b.onclick = async () => { b.disabled = true; await load(); b.disabled = false; if (!ready) return; spot = b.dataset.pv === 'text' ? (lastText ? `[data-e="${lastText}"]` : 'body') : b.dataset.pv; $('#pvw').hidden = true; $('#pvd').showModal(); fit(); $('#pvf').src = 'index.html?preview=1&t=' + Date.now(); });
 $('#pvsave').onclick = () => document.querySelector('section:not([hidden]) [data-pv]')?.click();

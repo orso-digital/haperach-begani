@@ -2,7 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>(()=>{const K='haperach-back-y',R=document.documentElement,has=()=>{try{const v=JSON.parse(sessionStorage.getItem(K));return !!v&&Date.now()-v[1]<18e5}catch(e){return false}},had=has();let first=true;
+<script>(()=>{try{const n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='reload'||/[?&]preview/.test(location.search))return;history.scrollRestoration='manual';sessionStorage.removeItem('haperach-back-y');if(location.hash)history.replaceState(null,'',location.pathname+location.search);const R=document.documentElement,up=()=>{R.style.scrollBehavior='auto';scrollTo(0,0);R.style.scrollBehavior=''};up();addEventListener('DOMContentLoaded',up);addEventListener('load',()=>{up();setTimeout(up,50)})}catch(e){}})()</script>
+<script>(()=>{if(/[?&]preview/.test(location.search))return;const K='haperach-back-y',R=document.documentElement,has=()=>{try{const v=JSON.parse(sessionStorage.getItem(K));return !!v&&Date.now()-v[1]<18e5}catch(e){return false}},had=has();let first=true;
 addEventListener('pagereveal',e=>{const t=e.viewTransition;if(t&&((first&&had)||has())){t.ready.catch(()=>{});t.finished.catch(()=>{});t.skipTransition()}first=false});
 if(had||location.hash==='#tips'){history.scrollRestoration='manual';R.style.scrollBehavior='auto';R.classList.add('rst');setTimeout(()=>R.classList.remove('rst'),1200)}})()</script><style>html.rst{background:#fff}html.rst body{visibility:hidden}</style>
 
@@ -657,7 +658,7 @@ $('#form').addEventListener('submit', async e => { e.preventDefault();
 </script>
 <script>
 // חזרה מטיפ: מחזיקים את העמוד על חלק הטיפים עד שהכול נטען, אלא אם הגולש כבר נגע במסך
-(() => { const K = 'haperach-back-y', R = document.documentElement, tips = document.getElementById('tips');
+(() => { if (/[?&]preview/.test(location.search)) return; const K = 'haperach-back-y', R = document.documentElement, tips = document.getElementById('tips');
   const top = () => tips.getBoundingClientRect().top + scrollY;
   document.querySelectorAll('a.tip').forEach(a => a.addEventListener('click', e => { if (e.defaultPrevented) return; try { sessionStorage.setItem(K, JSON.stringify([scrollY - top(), Date.now()])); } catch {} }));
   const take = () => { try { const v = JSON.parse(sessionStorage.getItem(K)); sessionStorage.removeItem(K); if (Array.isArray(v) && Date.now() - v[1] < 18e5) return +v[0] || 0; } catch {} return null; };
