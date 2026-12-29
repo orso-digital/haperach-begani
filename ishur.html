@@ -20,7 +20,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;mi
 .hint{color:var(--soft);font-size:16px;margin-bottom:14px}.msg:not(:empty){font-weight:600;padding:10px 14px;border-radius:12px;background:var(--sage);margin-bottom:14px}
 #login{min-height:70svh;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center}
 nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--olive);padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
-nav>div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+nav>div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
 nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:0;border:0;border-radius:14px;background:none;color:#fff;font-size:14px;font-weight:600;line-height:1.2}
 nav button[aria-current=page]{background:#fff;color:var(--ink);font-weight:700}nav svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav button:focus-visible{outline-color:#fff}
 nav i{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#d9f07a;color:#1f2414;font:700 13px/20px Assistant,Arial,sans-serif}
@@ -53,6 +53,10 @@ input:not([type=file]),textarea,select{width:100%;min-height:50px;padding:11px 1
 .pvl{display:inline-flex;align-items:center;gap:6px}.pvl svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8}.xrow{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 @media(max-width:480px){#save>div{gap:8px}#save span{font-size:15px}#save .yes{min-width:0;padding:0 16px}#pvsave{padding:0 10px}}
 .lw{color:#8a2f20!important;font-weight:600!important}#pvw{margin:8px auto 0;max-width:640px;padding:10px 14px;border-radius:12px;background:#fbe3dc;color:#8a2f20;font-weight:600;text-align:center;font-size:15px}
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fonts button,.pals button{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px;text-align:right;display:grid;gap:2px;min-height:64px}.fonts button[aria-pressed=true],.pals button[aria-pressed=true]{border:2px solid var(--olive);box-shadow:0 0 0 3px var(--sage)}
+.fonts b{font-size:24px;font-weight:400;line-height:1.15}.fonts small{font-size:14px;color:var(--soft)}
+.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pals button{text-align:center;justify-items:center;font-weight:600;font-size:15px}.pals i{display:flex;gap:4px}.pals i span{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.cols{display:grid;gap:10px}.cols label{display:flex;align-items:center;gap:12px;font-weight:600;min-height:52px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}.cols label span{flex:1}.cols input[type=color]{width:52px;height:40px;min-height:0;padding:0;border:1px solid #bbb;border-radius:10px;background:none;-webkit-appearance:none;appearance:none}.cols input[type=color]::-webkit-color-swatch-wrapper{padding:3px}.cols input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}.cols code{direction:ltr;font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -64,6 +68,11 @@ input:not([type=file]),textarea,select{width:100%;min-height:50px;padding:11px 1
 <section id="p-gal" hidden><header><h2>גלריה</h2><button class="lnk see" type="button" data-pv=".gal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>איך זה נראה</button></header><label class="b yes up" style="width:100%;margin-bottom:12px">הוספת תמונה או סרטון<input type="file" id="gfile" accept="image/*,video/*" multiple></label><p class="hint">לוחצים על תמונה כדי לשנות אותה, להזיז או למחוק.</p><p id="gmsg" class="msg" role="status"></p><div id="grid"></div></section>
 <section id="p-tips" hidden><header><h2>טיפים</h2><button class="lnk see" type="button" data-pv="#tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>איך זה נראה</button></header><p class="hint">התמונה מתחלפת בעמוד הבית וגם בתוך המאמר. הכי טוב תמונה לרוחב.</p><p id="tmsg" class="msg" role="status"></p><div id="tlist"></div></section>
 <section id="p-txt" hidden><header><h2>טקסטים</h2><button class="lnk see" type="button" data-pv="text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>איך זה נראה</button></header><p class="hint">בוחרים חלק באתר ומשנים את המלל. הסדר כאן הוא כמו באתר.</p><div id="texts"></div></section>
+<section id="p-des" hidden><header><h2>עיצוב</h2><button class="lnk see" type="button" data-pv="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>איך זה נראה</button></header><p class="hint">בוחרים גופן וצבעים, ורואים בתצוגה המקדימה לפני ששומרים.</p>
+<div class="box"><h3 style="margin:0">גופנים</h3><div class="fonts" id="fonts"></div></div>
+<div class="box"><h3 style="margin:0">ערכות צבעים</h3><p class="hint" style="margin:0">בוחרים ערכה, ואפשר לשנות כל צבע בה למטה.</p><div class="pals" id="pals"></div>
+<div class="cols" id="cols"></div><p class="msg" id="cwarn" role="status" style="margin:0;background:#fbe3dc;color:#8a2f20"></p></div>
+<button class="b" type="button" id="desreset" style="width:100%">חזרה לעיצוב המקורי</button></section>
 <section id="p-shop" hidden><header><h2>פרטי החנות</h2><button class="lnk see" type="button" data-pv="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>איך זה נראה</button></header>
 <form id="ed" novalidate>
 <div class="box"><h3>שעות פתיחה</h3><div id="hours" style="display:grid;gap:8px"></div><button class="b" type="button" id="hadd">הוספת שורה</button></div>
@@ -84,6 +93,7 @@ input:not([type=file]),textarea,select{width:100%;min-height:50px;padding:11px 1
 <button type="button" data-p="gal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M4 17l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="8.500" r="1.400"/></svg>גלריה</button>
 <button type="button" data-p="tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-5-2-8-1.500v14c3-.5 6-.1 8 1.500 2-1.600 5-2 8-1.500v-14c-3-.5-6-.1-8 1.500zM12 6v14"/></svg>טיפים</button>
 <button type="button" data-p="txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></svg>טקסטים</button>
+<button type="button" data-p="des"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.400 0 2-1 2-2 0-1.400-1.200-1.600-1.200-2.800 0-1 .8-1.700 1.800-1.700H17a4 4 0 0 0 4-4c0-4-4-7.500-9-7.500z"/><circle cx="7.500" cy="11" r="1.300"/><circle cx="10" cy="7" r="1.300"/><circle cx="15" cy="7" r="1.300"/></svg>עיצוב</button>
 <button type="button" data-p="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/></svg>החנות</button>
 </div></nav>
 <dialog id="ied" aria-label="עריכת תמונה"><div class="ie-top"><button type="button" data-a="no">ביטול</button><b id="iet">עריכת תמונה</b><button type="button" class="ok" data-a="ok">אישור</button></div>
@@ -103,8 +113,8 @@ const say = t => $('#msg').textContent = t;
 const sure = (t, ask, cls, fn) => btn(t, cls, e => { const b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = ask; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = t; } }, 4000); return; } fn(b); });
 
 // ---------- מעבר בין מסכים ----------
-const pages = ['rev', 'gal', 'tips', 'txt', 'shop'];
-const go = p => { pages.forEach(x => $('#p-' + x).hidden = x !== p); $('#nav').querySelectorAll('button').forEach(b => b.dataset.p === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); say(''); scrollTo(0, 0); if (p !== 'rev') load(); if (p === 'txt') $('#texts').querySelectorAll('[open] textarea').forEach(grow); };
+const pages = ['rev', 'gal', 'tips', 'txt', 'des', 'shop'];
+const go = p => { if (p === 'des') setTimeout(() => ready && ddraw()); pages.forEach(x => $('#p-' + x).hidden = x !== p); $('#nav').querySelectorAll('button').forEach(b => b.dataset.p === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); say(''); scrollTo(0, 0); if (p !== 'rev') load(); if (p === 'txt') $('#texts').querySelectorAll('[open] textarea').forEach(grow); };
 $('#nav').onclick = e => { const b = e.target.closest('[data-p]'); if (b) go(b.dataset.p); };
 
 // ---------- ביקורות ----------
@@ -122,21 +132,21 @@ const draw = () => { const n = all.filter(r => r.status === 'pending').length; $
 // ---------- נתוני האתר: ברירות המחדל נקראות מהאתר עצמו, וההגדרות נשמרות ב-Firestore ----------
 const KEYS = ['wa', 'phone', 'ig', 'wolt', 'form'], CLD = ['cloud', 'preset'], F = $('#ed').elements;
 const linkKey = h => h.includes('wa.me/message/APTWRSOYKRQOG1') ? 'wa' : /instagram\.com\/(herzliya_flowers|haperach_begani_herzliya)/.test(h) ? 'ig' : h.includes('wolt.com') ? 'wolt' : h.includes('mishloach') ? 'form' : h.startsWith('tel:') ? 'phone' : '';
-let gal = [], tips = {}, tipList = [], textDefs = [], texts = {}, hours = [], html = '', doc, def = {}, S = {}, G = null, ready = false, loading = null, baseS = '', baseG = '';
+let theme = {}, gal = [], tips = {}, tipList = [], textDefs = [], texts = {}, hours = [], html = '', doc, def = {}, S = {}, G = null, ready = false, loading = null, baseS = '', baseG = '';
 const packG = () => gal.map(g => [g[0], (g[1] || '').trim(), g[2] ? 1 : 0]);
 const packS = () => { const v = {}; KEYS.concat(CLD).forEach(k => v[k] = F[k].value.trim()); v.hours = hours.filter(h => h[0].trim()).map(h => h[0].trim() + ' | ' + h[1].trim()).join('\n'); v.texts = {};
-  textDefs.forEach(t => { const x = (texts[t.k] || '').trim(); if (x && x !== t.d) v.texts[t.k] = x; }); for (const k in tips) v.texts['tipimg_' + k] = tips[k]; return v; };
+  textDefs.forEach(t => { const x = (texts[t.k] || '').trim(); if (x && x !== t.d) v.texts[t.k] = x; }); for (const k in tips) v.texts['tipimg_' + k] = tips[k]; if (theme.font && theme.font !== 'classic') v.texts.theme_font = theme.font; if (['c1', 'c2', 'c3'].some(k => theme[k] !== TDEF[k])) ['c1', 'c2', 'c3'].forEach(k => v.texts['theme_' + k] = theme[k]); return v; };
 const dirty = () => ready && (JSON.stringify(packS()) !== baseS || JSON.stringify(packG()) !== baseG);
 const check = () => { const d = dirty(); $('#save').hidden = !d; if (d) $('#smsg').textContent = 'יש שינויים שלא נשמרו'; };
 addEventListener('beforeunload', e => { if (dirty()) e.preventDefault(); });
 const fill = () => {
   KEYS.forEach(k => { F[k].value = S[k] || def[k] || ''; F[k].removeAttribute('aria-invalid'); }); CLD.forEach(k => F[k].value = S[k] || '');
   gal = (G && G.length ? G : (m => m ? [...m[1].matchAll(/\['([^']+)',\s*'([^']*)'(,\s*1)?\]/g)].map(x => [x[1], x[2], x[3] ? 1 : 0]) : [])(html.match(/const media = \[([\s\S]*?)\n\];/))).map(g => [...g]);
-  const T = S.texts || {}; tips = {}; for (const k in T) if (k.startsWith('tipimg_') && T[k]) tips[k.slice(7)] = T[k];
+  const T = S.texts || {}; theme = { font: T.theme_font || 'classic', c1: T.theme_c1 || TDEF.c1, c2: T.theme_c2 || TDEF.c2, c3: T.theme_c3 || TDEF.c3 }; tips = {}; for (const k in T) if (k.startsWith('tipimg_') && T[k]) tips[k.slice(7)] = T[k];
   textDefs = [...doc.querySelectorAll('[data-e]')].map(e => ({ k: e.dataset.e, l: e.dataset.l, d: e.textContent.trim() })); texts = {}; textDefs.forEach(t => texts[t.k] = T[t.k] || t.d);
   const dl = [...doc.querySelectorAll('#hours > *')], rows = []; for (let i = 0; i < dl.length; i += 2) rows.push(dl[i].textContent + ' | ' + (dl[i + 1]?.textContent || ''));
   hours = (S.hours || rows.join('\n')).split('\n').map(l => l.split('|')).map(([a, ...b]) => [a.trim(), b.join('|').trim()]);
-  gdraw(); tdraw(); xdraw(); hdraw(); ['#gmsg', '#tmsg'].forEach(q => $(q).textContent = ''); baseS = JSON.stringify(packS()); baseG = JSON.stringify(packG()); ready = true; check(); };
+  gdraw(); tdraw(); xdraw(); hdraw(); ddraw(); ['#gmsg', '#tmsg'].forEach(q => $(q).textContent = ''); baseS = JSON.stringify(packS()); baseG = JSON.stringify(packG()); ready = true; check(); };
 const load = () => ready ? Promise.resolve() : loading ||= (async () => { say('טוען…');
   try { [html, S, G] = await Promise.all([fetch('index.html', { cache: 'no-cache' }).then(r => r.text()), Reviews.getSettings(), Reviews.getGallery().catch(() => { throw new Error('gallery'); })]); S = S || {};
     doc = new DOMParser().parseFromString(html, 'text/html'); def = {}; doc.querySelectorAll('a[href]').forEach(a => { const k = linkKey(a.getAttribute('href')); if (k && !def[k]) def[k] = k === 'phone' ? a.textContent.trim() : a.getAttribute('href'); });
@@ -214,6 +224,23 @@ $('#sheet').onclick = e => { if (e.target === $('#sheet')) { const r = $('#sheet
 $('#gfile').onchange = async e => { const files = [...e.target.files]; e.target.value = ''; if (!ready) return; let n = 0, skip = 0; for (const f of files) { const r = await send(f, t => gnote(files.length > 1 ? `${files.indexOf(f) + 1} מתוך ${files.length}. ${t}` : t), false, 3 / 4, files.length > 1 ? `תמונה ${files.indexOf(f) + 1} מתוך ${files.length}` : ''); if (r === false) { skip++; continue; } if (!r) break; gal.push(r); n++; gdraw(); }
   if (n === files.length - skip && n) { gnote(n === 1 ? 'התוספת נמצאת בסוף הגלריה. אל תשכח לשמור.' : `נוספו ${n} פריטים לסוף הגלריה. אל תשכח לשמור.`); if (n === 1) sheet(gal.length - 1); } };
 
+// ---------- עיצוב: גופנים וצבעים ----------
+const TDEF = { c1: '#3f4a22', c2: '#e6e9d6', c3: '#2b2f1c' };
+const FONTS = [['classic', 'קלאסי', 'Bellefair', 'Assistant'], ['elegant', 'אלגנטי', 'Frank Ruhl Libre', 'Heebo'], ['modern', 'מודרני', 'Rubik', 'Rubik'], ['festive', 'חגיגי', 'Suez One', 'Assistant'], ['soft', 'רך ועגול', 'Varela Round', 'Varela Round'], ['hand', 'כתב יד', 'Amatic SC', 'Heebo']];
+const PALS = [['זית', '#3f4a22', '#e6e9d6', '#2b2f1c'], ['ורד עתיק', '#7a3b4f', '#f4e6ea', '#3a1f28'], ['כחול לילה', '#23395b', '#e4ebf3', '#16233a'], ['אדמה', '#6b4a2f', '#efe6da', '#33251a'], ['שחור וזהב', '#1d1c19', '#f3ecd9', '#111111'], ['מרווה', '#4f6b5a', '#e3ece6', '#22302a']];
+const COLS = [['c1', 'צבע ראשי', 'כפתורים, פסים ורקעים כהים'], ['c2', 'רקע בהיר', 'רקע של חלקים באתר'], ['c3', 'צבע הטקסט', 'כותרות וטקסט']];
+let fontsOn = false;
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const ddraw = () => { if (!fontsOn && !$('#p-des').hidden) { fontsOn = true; document.head.append(el('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400&family=Heebo:wght@400&family=Rubik:wght@400&family=Suez+One&family=Varela+Round&family=Amatic+SC:wght@700&display=swap' })); }
+  $('#fonts').replaceChildren(...FONTS.map(([k, n, h, b]) => { const x = btn('', '', () => { theme.font = k; ddraw(); check(); }); x.setAttribute('aria-pressed', theme.font === k); x.append(el('b', { textContent: n, style: `font-family:'${h}',serif` }), el('small', { textContent: 'זרים, עציצים ואירועים', style: `font-family:'${b}',sans-serif` })); return x; }));
+  $('#pals').replaceChildren(...PALS.map(([n, a, b, c]) => { const x = btn('', '', () => { Object.assign(theme, { c1: a, c2: b, c3: c }); ddraw(); check(); }); x.setAttribute('aria-pressed', theme.c1 === a && theme.c2 === b && theme.c3 === c); const sw = el('i'); [a, b, c].forEach(v => sw.append(el('span', { style: 'background:' + v }))); x.append(sw, n); return x; }));
+  $('#cols').replaceChildren(...COLS.map(([k, n, d]) => { const inp = el('input', { type: 'color', value: theme[k] }), code = el('code', { textContent: theme[k] }); inp.setAttribute('aria-label', n);
+    inp.oninput = () => { theme[k] = inp.value; code.textContent = inp.value; warn(); $('#pals').querySelectorAll('button').forEach((b, i) => { const p = PALS[i]; b.setAttribute('aria-pressed', theme.c1 === p[1] && theme.c2 === p[2] && theme.c3 === p[3]); }); check(); };
+    return el('label', {}, el('span', {}, n, el('small', { textContent: ' ' + d, style: 'display:block;font-weight:400;color:var(--soft);font-size:14px' })), code, inp); }));
+  warn(); };
+const warn = () => { const w = []; if (ratio('#ffffff', theme.c1) < 4.5) w.push('הצבע הראשי בהיר מדי: טקסט לבן עליו יהיה קשה לקריאה.'); if (ratio(theme.c3, theme.c2) < 4.5) w.push('צבע הטקסט קרוב מדי לרקע הבהיר: קשה לקרוא אותו.'); if (ratio(theme.c3, '#ffffff') < 4.5) w.push('צבע הטקסט בהיר מדי על רקע לבן.'); $('#cwarn').textContent = w.join(' '); };
+$('#desreset').onclick = () => { theme = { font: 'classic', ...TDEF }; ddraw(); check(); };
 // ---------- תמונות הטיפים ----------
 const tnote = t => $('#tmsg').textContent = t;
 const tdraw = () => { $('#tlist').replaceChildren(...tipList.map(t => { const i = el('input', { type: 'file', accept: 'image/*' }), row = el('div', { className: 'row' }, el('label', { className: 'b yes up' }, 'החלפת תמונה', i));
