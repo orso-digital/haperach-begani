@@ -5,16 +5,16 @@ let st = { fs: 0, hc: false, still: false, links: false, x: null, y: null };
 try { st = { ...st, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const css = document.createElement('style');
 css.textContent = `
-#a11y{position:fixed;z-index:25;width:${S}px;height:${S}px;direction:rtl;font:18px/1.4 Assistant,Arial,sans-serif}
-#a11yBtn{width:100%;height:100%;padding:0;border:2px solid #e6e9d6;border-radius:50%;background:#3f4a22;color:#fff;display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#a11y{position:fixed;z-index:25;width:${S}px;height:${S}px;direction:rtl;font:18px/1.4 var(--fb,Assistant),Arial,sans-serif}
+#a11yBtn{width:100%;height:100%;padding:0;border:2px solid var(--sage,#e6e9d6);border-radius:50%;background:var(--olive,#3f4a22);color:#fff;display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #a11yBtn.drag{cursor:grabbing}#a11yBtn svg{width:28px;height:28px;pointer-events:none}
 #a11y :focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 6px #fff}
-#a11yBox{position:fixed;width:min(300px,calc(100vw - 16px));overflow-y:auto;padding:18px;background:#fff;color:#111;border:2px solid #3f4a22;border-radius:6px}
+#a11yBox{position:fixed;width:min(300px,calc(100vw - 16px));overflow-y:auto;padding:18px;background:#fff;color:#111;border:2px solid var(--olive,#3f4a22);border-radius:6px}
 #a11yBox[hidden]{display:none}#a11yBox strong{display:block;font-size:20px;margin-bottom:10px}
-#a11yBox button{width:100%;min-height:46px;margin-top:8px;padding:6px 14px;border:1px solid #3f4a22;border-radius:4px;background:#fff;color:#111;font:600 17px Assistant,Arial,sans-serif;text-align:right;cursor:pointer}
-#a11yBox button[aria-pressed=true]{background:#3f4a22;color:#fff}#a11yBox button:disabled{border-color:#777;color:#595959;cursor:default}
+#a11yBox button{width:100%;min-height:46px;margin-top:8px;padding:6px 14px;border:1px solid var(--olive,#3f4a22);border-radius:4px;background:#fff;color:#111;font:600 17px var(--fb,Assistant),Arial,sans-serif;text-align:right;cursor:pointer}
+#a11yBox button[aria-pressed=true]{background:var(--olive,#3f4a22);color:#fff}#a11yBox button:disabled{border-color:#777;color:#595959;cursor:default}
 #a11yBox .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#a11yBox .two button{text-align:center}
-#a11yBox a{display:inline-block;margin-top:10px;padding:8px 0;color:#3f4a22}#a11yBox small{display:block;font-size:15px;margin-top:8px}
+#a11yBox a{display:inline-block;margin-top:10px;padding:8px 0;color:var(--olive,#3f4a22)}#a11yBox small{display:block;font-size:15px;margin-top:8px}
 .a-links a{text-decoration:underline!important;background:#ffeb3b!important;color:#000!important;outline:2px solid #000}
 .a-still *,.a-still *::before,.a-still *::after{animation:none!important;transition:none!important}.a-still{scroll-behavior:auto!important}
 .a-hc{--olive:#000!important;--deep:#000!important;--sage:#fff!important;--line:#000!important;--star:#000!important}
