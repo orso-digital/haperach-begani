@@ -41,6 +41,18 @@ input:not([type=file]),textarea,select{width:100%;min-height:50px;padding:11px 1
 #sheet .pic{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}#sheet img{width:96px;height:128px;object-fit:cover;border-radius:12px;background:#2f3819}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #pvd{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;border:0;background:var(--sage)}#stage{height:calc(100dvh - 130px);overflow:hidden;display:flex;justify-content:center;align-items:flex-start;margin-top:10px}#pvf{border:1px solid var(--line);background:#fff;transform-origin:top center;flex:none}.pvbar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.pvbar .seg{margin:0;background:#cfd6b0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#ied{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1f2414;color:#fff;overscroll-behavior:contain}#ied[open]{display:flex;flex-direction:column}#ied::backdrop{background:#1f2414}
+.ie-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}.ie-top b{font-size:17px}.ie-top button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:#fff;font-weight:600}.ie-top .ok{background:#d9f07a;color:#1f2414;font-weight:700}
+.ie-stage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}.ie-stage:active{cursor:grabbing}.ie-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.ie-hint{text-align:center;color:#c9cdb4;font-size:15px;padding:6px 14px 0}
+.ie-bot{display:grid;gap:12px;width:100%;max-width:640px;margin:0 auto;box-sizing:border-box;padding:12px 16px calc(14px + env(safe-area-inset-bottom))}.ie-row{display:flex;align-items:center;gap:12px}.ie-row>span{font-size:22px;color:#c9cdb4;width:14px;text-align:center}.ie-stage:focus{outline:none}.ie-row input[type=range]{flex:1;min-height:0;padding:0;border:0;background:none;accent-color:#d9f07a}
+.ie-row button,.ie-rat button{min-height:44px;padding:0 12px;border:1px solid #6b7448;border-radius:12px;background:none;color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:6px}.ie-row svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ie-rat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ie-rat button{justify-content:center;padding:0 4px;font-size:15px}.ie-rat [aria-pressed=true]{background:#fff;color:#1f2414;border-color:#fff}
+#pvsave{display:inline-flex;align-items:center;gap:6px;padding:0 12px}#pvsave svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.pvl{display:inline-flex;align-items:center;gap:6px}.pvl svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8}.xrow{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+@media(max-width:480px){#save>div{gap:8px}#save span{font-size:15px}#save .yes{min-width:0;padding:0 16px}#pvsave{padding:0 10px}}
+.lw{color:#8a2f20!important;font-weight:600!important}#pvw{margin:8px auto 0;max-width:640px;padding:10px 14px;border-radius:12px;background:#fbe3dc;color:#8a2f20;font-weight:600;text-align:center;font-size:15px}
 </style>
 </head>
 <body>
@@ -66,7 +78,7 @@ input:not([type=file]),textarea,select{width:100%;min-height:50px;padding:11px 1
 <button id="out" class="b" type="button" hidden style="width:100%;margin-top:14px">יציאה מהחשבון</button></section>
 </div>
 </main>
-<div id="save" role="region" aria-label="שמירה" hidden><div><span id="smsg" role="status">יש שינויים שלא נשמרו</span><button class="lnk" type="button" id="undo">ביטול</button><button class="b yes" type="button" id="dosave">שמירה</button></div></div>
+<div id="save" role="region" aria-label="שמירה" hidden><div><span id="smsg" role="status">יש שינויים שלא נשמרו</span><button class="lnk" type="button" id="undo">ביטול</button><button class="b" type="button" id="pvsave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>תצוגה</button><button class="b yes" type="button" id="dosave">שמירה</button></div></div>
 <nav id="nav" aria-label="תפריט" hidden><div>
 <button type="button" data-p="rev" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 6 6.300.7-4.700 4.200 1.400 6.300L12 17l-5.700 3.200 1.400-6.300L3 9.700 9.300 9z"/></svg>ביקורות<i id="badge" hidden></i></button>
 <button type="button" data-p="gal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M4 17l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="8.500" r="1.400"/></svg>גלריה</button>
@@ -74,14 +86,18 @@ input:not([type=file]),textarea,select{width:100%;min-height:50px;padding:11px 1
 <button type="button" data-p="txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></svg>טקסטים</button>
 <button type="button" data-p="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/></svg>החנות</button>
 </div></nav>
+<dialog id="ied" aria-label="עריכת תמונה"><div class="ie-top"><button type="button" data-a="no">ביטול</button><b id="iet">עריכת תמונה</b><button type="button" class="ok" data-a="ok">אישור</button></div>
+<div class="ie-stage" id="ies"><canvas id="iec"></canvas></div><p class="ie-hint">גוררים להזזה, צובטים או מזיזים את הפס להגדלה</p>
+<div class="ie-bot"><div class="ie-rat" id="ier"></div><div class="ie-row"><button type="button" data-a="rot" aria-label="סיבוב"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>סיבוב</button><span aria-hidden="true">+</span><input type="range" id="iez" dir="ltr" min="1" max="4" step="0.01" value="1" aria-label="הגדלה"><span aria-hidden="true">−</span><button type="button" data-a="as">בלי עריכה</button></div></div></dialog>
 <dialog id="sheet" aria-label="עריכת פריט בגלריה"></dialog>
-<dialog id="pvd" aria-label="תצוגה מקדימה"><div class="pvbar"><div class="seg" id="dev"><button type="button" data-w="390" aria-pressed="true">טלפון</button><button type="button" data-w="820" aria-pressed="false">טאבלט</button><button type="button" data-w="1280" aria-pressed="false">מחשב</button></div><button class="b" type="button" id="pvx">סגירה</button></div><div id="stage"><iframe id="pvf" title="תצוגה מקדימה של האתר"></iframe></div><p style="text-align:center;margin-top:8px;font-size:15px">תצוגה בלבד. השינויים עולים לאתר רק אחרי שמירה.</p></dialog>
+<dialog id="pvd" aria-label="תצוגה מקדימה"><div class="pvbar"><div class="seg" id="dev"><button type="button" data-w="390" aria-pressed="true">טלפון</button><button type="button" data-w="820" aria-pressed="false">טאבלט</button><button type="button" data-w="1280" aria-pressed="false">מחשב</button></div><button class="b" type="button" id="pvx">סגירה</button></div><p id="pvw" role="status" hidden></p><div id="stage"><iframe id="pvf" title="תצוגה מקדימה של האתר"></iframe></div><p style="text-align:center;margin-top:8px;font-size:15px">תצוגה בלבד. השינויים עולים לאתר רק אחרי שמירה.</p></dialog>
 <script src="config.js"></script>
 <script src="reviews.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s), el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
 const btn = (t, cls, fn) => el('button', { type: 'button', className: cls, textContent: t, onclick: fn });
+const pvb = q => { const b = btn('תצוגה מקדימה', 'lnk pvl', () => document.querySelector(q + ' [data-pv]').click()); b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'); return b; };
 const say = t => $('#msg').textContent = t;
 // כפתור שמבקש אישור בלחיצה שנייה
 const sure = (t, ask, cls, fn) => btn(t, cls, e => { const b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = ask; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = t; } }, 4000); return; } fn(b); });
@@ -133,11 +149,48 @@ const upload = (file, note) => new Promise((ok, no) => { const fd = new FormData
   const x = new XMLHttpRequest(); x.open('POST', `https://api.cloudinary.com/v1_1/${encodeURIComponent(F.cloud.value.trim())}/auto/upload`);
   x.upload.onprogress = e => { if (e.lengthComputable) note(`מעלה: ${Math.round(e.loaded / e.total * 100)}%`); };
   x.onload = () => { try { const j = JSON.parse(x.responseText); if (x.status === 200 && j.secure_url) ok(j); else no(new Error(j.error?.message || 'upload')); } catch (e) { no(e); } }; x.onerror = () => no(new Error('network')); x.send(fd); });
+// ---------- עריכת תמונה לפני העלאה: חיתוך, הזזה, הגדלה וסיבוב ----------
+const RATS = [['לאורך', 3 / 4], ['ריבוע', 1], ['לרוחב', 16 / 9], ['מקורי', 0]];
+const editImg = (file, ratio, title) => new Promise(async done => {
+  const d = $('#ied'), cv = $('#iec'), st = $('#ies'), z = $('#iez'), url = URL.createObjectURL(file), img = new Image(); img.src = url;
+  try { await img.decode(); } catch { URL.revokeObjectURL(url); return done(file); }
+  let rat = ratio, rot = 0, s = 1, min = 1, tx = 0, ty = 0, fw = 0, fh = 0, W = 0, H = 0; const P = new Map(); let last = null;
+  $('#iet').textContent = title || 'עריכת תמונה';
+  const dims = () => rot % 180 ? [img.naturalHeight, img.naturalWidth] : [img.naturalWidth, img.naturalHeight];
+  const frame = () => { const r = st.getBoundingClientRect(); W = r.width; H = r.height; const [iw, ih] = dims(), a = rat || iw / ih, mw = W - 32, mh = H - 32; if (mw / mh > a) { fh = mh; fw = mh * a; } else { fw = mw; fh = mw / a; }
+    min = Math.max(fw / iw, fh / ih); };
+  const clamp = () => { s = Math.min(Math.max(s, min), min * 4); const [iw, ih] = dims(), ex = Math.max(0, (iw * s - fw) / 2), ey = Math.max(0, (ih * s - fh) / 2); tx = Math.min(ex, Math.max(-ex, tx)); ty = Math.min(ey, Math.max(-ey, ty)); z.value = s / min; };
+  const paint = () => { const k = devicePixelRatio || 1; cv.width = W * k; cv.height = H * k; const c = cv.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H);
+    c.save(); c.translate(W / 2 + tx, H / 2 + ty); c.rotate(rot * Math.PI / 180); c.scale(s, s); c.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2); c.restore();
+    const x = (W - fw) / 2, y = (H - fh) / 2; c.fillStyle = 'rgba(20,24,12,.72)'; c.beginPath(); c.rect(0, 0, W, H); c.rect(x, y, fw, fh); c.fill('evenodd');
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1; c.beginPath(); for (let i = 1; i < 3; i++) { c.moveTo(x + fw * i / 3, y); c.lineTo(x + fw * i / 3, y + fh); c.moveTo(x, y + fh * i / 3); c.lineTo(x + fw, y + fh * i / 3); } c.stroke();
+    c.strokeStyle = '#fff'; c.lineWidth = 2; c.strokeRect(x, y, fw, fh); };
+  const reset = () => { frame(); s = min; tx = ty = 0; clamp(); paint(); };
+  const zoomAt = (ns, cx, cy) => { const ox = cx - W / 2, oy = cy - H / 2, f = Math.min(Math.max(ns, min), min * 4) / s; tx = ox - (ox - tx) * f; ty = oy - (oy - ty) * f; s *= f; clamp(); paint(); };
+  const rats = () => $('#ier').replaceChildren(...RATS.map(([l, a]) => { const b = btn(l, '', () => { rat = a; rats(); reset(); }); b.type = 'button'; b.setAttribute('aria-pressed', a === rat); return b; }));
+  const pt = e => { const r = st.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  st.onpointerdown = e => { st.setPointerCapture(e.pointerId); P.set(e.pointerId, pt(e)); last = null; };
+  st.onpointermove = e => { if (!P.has(e.pointerId)) return; const prev = P.get(e.pointerId), cur = pt(e); P.set(e.pointerId, cur);
+    if (P.size === 1) { tx += cur[0] - prev[0]; ty += cur[1] - prev[1]; clamp(); paint(); }
+    else { const [a, b] = [...P.values()], dist = Math.hypot(a[0] - b[0], a[1] - b[1]), mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (last) { tx += mid[0] - last.m[0]; ty += mid[1] - last.m[1]; zoomAt(s * dist / last.d, mid[0], mid[1]); } last = { d: dist, m: mid }; } };
+  st.onpointerup = st.onpointercancel = e => { P.delete(e.pointerId); last = null; };
+  st.onwheel = e => { e.preventDefault(); const [x, y] = pt(e); zoomAt(s * Math.exp(-e.deltaY / 400), x, y); };
+  z.oninput = () => zoomAt(min * +z.value, W / 2, H / 2);
+  const onrs = () => { const k = s / min; frame(); s = min * k; clamp(); paint(); }; addEventListener('resize', onrs);
+  const end = v => { removeEventListener('resize', onrs); d.onclick = d.oncancel = null; d.close(); URL.revokeObjectURL(url); done(v); };
+  d.oncancel = e => { e.preventDefault(); end(null); };
+  d.onclick = e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    if (a === 'no') end(null); else if (a === 'as') end(file); else if (a === 'rot') { rot = (rot + 90) % 360; const k = s / min; frame(); s = min * k; clamp(); paint(); }
+    else if (a === 'ok') { const [iw, ih] = dims(), sw = fw / s, sh = fh / s, k = Math.min(1, 2000 / Math.max(sw, sh)), ow = Math.round(sw * k), oh = Math.round(sh * k), o = ow / fw, c = document.createElement('canvas'); c.width = ow; c.height = oh;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, ow, oh); x.translate(ow / 2 + tx * o, oh / 2 + ty * o); x.rotate(rot * Math.PI / 180); x.scale(s * o, s * o); x.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+      c.toBlob(b => end(b ? new File([b], (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : file), 'image/jpeg', .9); } };
+  rats(); d.showModal(); st.tabIndex = -1; st.focus({ preventScroll: true }); requestAnimationFrame(reset); });
 let ups = 0; const lockSave = d => { ups += d; $('#dosave').disabled = ups > 0; };
 // מחזיר [קישור, תיאור, צר-וגבוה] או null אם לא הצליח
-const send = async (file, note, onlyImg) => { const MB = 1048576, vid = file.type.startsWith('video/');
+const send = async (file, note, onlyImg, ratio = 3 / 4, title) => { const MB = 1048576, vid = file.type.startsWith('video/');
   if (!F.cloud.value.trim() || !F.preset.value.trim()) { note('כדי להעלות קבצים צריך למלא קודם את "הגדרות העלאה" במסך החנות.'); $('#cldbox').open = true; return null; }
   if (onlyImg && !file.type.startsWith('image/')) { note('אפשר להעלות כאן רק תמונה.'); return null; }
+  if (!vid && file.type.startsWith('image/') && !/gif|svg/.test(file.type)) { const e = await editImg(file, ratio, title); if (!e) { note(''); return false; } file = e; }
   if (file.size > (vid ? 100 : 10) * MB) { note(vid ? 'הסרטון גדול מ-100MB. צריך סרטון קצר יותר.' : 'התמונה גדולה מ-10MB. צריך תמונה קטנה יותר.'); return null; }
   lockSave(1); note('מעלה…');
   try { const j = await upload(file, note), v = j.resource_type === 'video'; return [v && file.size > 40 * MB ? j.secure_url : j.secure_url.replace(`/${j.resource_type}/upload/`, `/${j.resource_type}/upload/${v ? 'q_auto,w_900' : 'f_auto,q_auto,w_1400'}/`), '', !v && j.height > j.width * 1.25 ? 1 : 0]; }
@@ -154,18 +207,18 @@ const sheet = i => { const g = gal[i], d = $('#sheet'), note = el('p', { classNa
   const move = to => { gal.splice(to, 0, gal.splice(i, 1)[0]); gdraw(); sheet(to); }; pos.onchange = () => move(+pos.value);
   const inp = el('input', { type: 'file', accept: 'image/*,video/*' }), rep = el('label', { className: 'b up' }, 'החלפה', inp);
   inp.onchange = async () => { const f = inp.files[0]; if (!f) return; const r = await send(f, t => note.textContent = t); if (!r) return; r[1] = g[1]; const at = gal.indexOf(g); if (at < 0) return; gal[at] = r; gdraw(); if (d.open) sheet(at); };
-  d.replaceChildren(el('div', { className: 'pic', tabIndex: -1, autofocus: true, style: 'outline:none' }, el('img', { src: gthumb(g[0]), alt: '' }), el('label', { className: 'f' }, gvid(g[0]) ? 'תיאור הסרטון' : 'תיאור התמונה', alt)), el('label', { className: 'f' }, 'מיקום בגלריה', pos), note,
+  d.replaceChildren(el('div', { className: 'pic', tabIndex: -1, autofocus: true, style: 'outline:none' }, el('img', { src: gthumb(g[0]), alt: '' }), el('label', { className: 'f' }, gvid(g[0]) ? 'תיאור הסרטון' : 'תיאור התמונה', alt)), el('label', { className: 'f' }, 'מיקום בגלריה', pos), pvb('#p-gal'), note,
     el('div', { className: 'two' }, rep, sure('מחיקה', 'בטוח? למחוק', 'b no', () => { gal.splice(gal.indexOf(g), 1); d.close(); gdraw(); })), btn('סיום', 'b yes', () => d.close()));
   if (!d.open) d.showModal(); };
 $('#sheet').onclick = e => { if (e.target === $('#sheet')) { const r = $('#sheet').getBoundingClientRect(); if (e.clientY < r.top) $('#sheet').close(); } };
-$('#gfile').onchange = async e => { const files = [...e.target.files]; e.target.value = ''; if (!ready) return; let n = 0; for (const f of files) { const r = await send(f, t => gnote(files.length > 1 ? `${files.indexOf(f) + 1} מתוך ${files.length}. ${t}` : t)); if (!r) break; gal.push(r); n++; gdraw(); }
-  if (n === files.length && n) { gnote(n === 1 ? 'התוספת נמצאת בסוף הגלריה. אל תשכח לשמור.' : `נוספו ${n} פריטים לסוף הגלריה. אל תשכח לשמור.`); if (n === 1) sheet(gal.length - 1); } };
+$('#gfile').onchange = async e => { const files = [...e.target.files]; e.target.value = ''; if (!ready) return; let n = 0, skip = 0; for (const f of files) { const r = await send(f, t => gnote(files.length > 1 ? `${files.indexOf(f) + 1} מתוך ${files.length}. ${t}` : t), false, 3 / 4, files.length > 1 ? `תמונה ${files.indexOf(f) + 1} מתוך ${files.length}` : ''); if (r === false) { skip++; continue; } if (!r) break; gal.push(r); n++; gdraw(); }
+  if (n === files.length - skip && n) { gnote(n === 1 ? 'התוספת נמצאת בסוף הגלריה. אל תשכח לשמור.' : `נוספו ${n} פריטים לסוף הגלריה. אל תשכח לשמור.`); if (n === 1) sheet(gal.length - 1); } };
 
 // ---------- תמונות הטיפים ----------
 const tnote = t => $('#tmsg').textContent = t;
 const tdraw = () => { $('#tlist').replaceChildren(...tipList.map(t => { const i = el('input', { type: 'file', accept: 'image/*' }), row = el('div', { className: 'row' }, el('label', { className: 'b yes up' }, 'החלפת תמונה', i));
-  i.setAttribute('aria-label', 'החלפת תמונה: ' + t.title); i.onchange = async () => { const f = i.files[0]; if (!f) return; tnote(''); const lab = i.parentElement.firstChild; const r = await send(f, x => { lab.data = /^מעלה/.test(x) ? x : 'החלפת תמונה'; if (!/^מעלה/.test(x)) tnote(x); }, true); if (!r) { i.value = ''; return; } tips[t.k] = r[0]; tdraw(); };
-  if (tips[t.k]) row.append(btn('חזרה לתמונה המקורית', 'lnk', () => { delete tips[t.k]; tdraw(); }));
+  i.setAttribute('aria-label', 'החלפת תמונה: ' + t.title); i.onchange = async () => { const f = i.files[0]; if (!f) return; tnote(''); const lab = i.parentElement.firstChild; const r = await send(f, x => { lab.data = /^מעלה/.test(x) ? x : 'החלפת תמונה'; if (!/^מעלה/.test(x)) tnote(x); }, true, 16 / 9); if (!r) { i.value = ''; return; } tips[t.k] = r[0]; tdraw(); };
+  if (tips[t.k]) row.append(btn('חזרה לתמונה המקורית', 'lnk', () => { delete tips[t.k]; tdraw(); }), pvb('#p-tips'));
   return el('article', { className: 'tip' }, el('img', { src: tips[t.k] || t.src, alt: '' }), el('div', {}, el('h3', { textContent: t.title }), row)); })); check(); };
 
 // ---------- טקסטים, מחולקים לפי חלקי האתר ----------
@@ -174,7 +227,7 @@ const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2
 const xdraw = () => { const left = [...textDefs]; $('#texts').replaceChildren(...GROUPS.map(([name, re]) => { const mine = left.filter(t => re.test(t.k)); mine.forEach(t => left.splice(left.indexOf(t), 1)); if (!mine.length) return null;
   const small = el('small', { textContent: texts[mine[0].k] }), d = el('details'), s = el('summary', {}, el('span', {}, el('b', { textContent: name }), small)); s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>');
   d.append(s, el('div', { className: 'in' }, ...mine.map(t => { const a = el('textarea', { rows: 1, value: texts[t.k], id: 'x_' + t.k }), back = btn('חזרה למלל המקורי', 'lnk', () => { a.value = t.d; a.oninput(); }), lab = el('label', { textContent: t.l, htmlFor: 'x_' + t.k });
-    a.onfocus = () => lastText = t.k; a.oninput = () => { texts[t.k] = a.value; back.hidden = a.value.trim() === t.d; if (t === mine[0]) small.textContent = a.value; grow(a); check(); }; back.hidden = texts[t.k].trim() === t.d; back.style.justifySelf = 'start'; return el('div', { className: 'f' }, lab, a, back); })));
+    a.onfocus = () => lastText = t.k; a.oninput = () => { texts[t.k] = a.value; back.hidden = a.value.trim() === t.d; if (t === mine[0]) small.textContent = a.value; grow(a); check(); }; const lim = Math.max(Math.ceil(t.d.length * 1.5), t.d.length + 15), warn = el('small', { className: 'lw', textContent: 'המלל ארוך יותר מהמקורי. כדאי לבדוק בתצוגה המקדימה שהוא לא חורג מהמקום שלו.' }); a.maxLength = lim; const pv = pvb('#p-txt'), pvo = pv.onclick; pv.onclick = () => { lastText = t.k; pvo(); }; const sync = () => { const ch = a.value.trim() !== t.d; back.hidden = !ch; pv.hidden = !ch; warn.hidden = a.value.trim().length <= t.d.length * 1.2 + 4; }; const oi = a.oninput; a.oninput = () => { oi(); sync(); }; sync(); return el('div', { className: 'f' }, lab, a, warn, el('div', { className: 'xrow' }, back, pv)); })));
   d.ontoggle = () => { if (d.open) lastText = mine[0].k; if (d.open) d.querySelectorAll('textarea').forEach(grow); }; return d; }).filter(Boolean)); };
 
 // ---------- שעות פתיחה ----------
@@ -196,14 +249,22 @@ $('#dosave').onclick = async () => { const v = packS(), g = packG(), bad = [];
 // ---------- תצוגה מקדימה: האתר נטען במסגרת ומקבל את הטיוטה, בלי לשמור ----------
 let devW = 390;
 const fit = () => { const st = $('#stage'), fr = $('#pvf'), h = devW === 390 ? 844 : devW === 820 ? 1180 : 800, k = Math.min(1, st.clientWidth / devW, st.clientHeight / h); fr.style.width = devW + 'px'; fr.style.height = h + 'px'; fr.style.transform = `scale(${k})`; };
-const post = () => { const v = packS(); textDefs.forEach(t => v.texts[t.k] ||= t.d); $('#pvf').contentWindow?.postMessage({ type: 'site-preview', settings: v, gallery: packG() }, location.origin); };
+const scan = () => { const w = $('#pvf').contentWindow, d = w?.document; if (!d?.body) return; const vw = d.documentElement.clientWidth, bad = new Set();
+  d.querySelectorAll('[data-pvbad]').forEach(e => { e.style.outline = ''; e.removeAttribute('data-pvbad'); });
+  d.querySelectorAll('[data-e]').forEach(e => { if (!e.getClientRects().length) return; const r = e.getBoundingClientRect(), box = e.closest('a,button') || e;
+    if (r.right > vw + 1 || r.left < -1 || box.scrollWidth > box.clientWidth + 2 || (getComputedStyle(box).overflow !== 'visible' && box.scrollHeight > box.clientHeight + 2)) bad.add(box);
+    else { const p = box.parentElement, pr = p?.getBoundingClientRect(); if (p && getComputedStyle(p).overflow !== 'visible' && (r.bottom > pr.bottom + 2 || r.right > pr.right + 2 || r.left < pr.left - 2)) bad.add(box); } });
+  bad.forEach(e => { e.style.outline = '3px solid #d0342c'; e.setAttribute('data-pvbad', 1); });
+  $('#pvw').hidden = !bad.size; $('#pvw').textContent = bad.size ? 'שים לב: מלל שמסומן באדום יוצא מהמקום שלו במסך הזה. כדאי לקצר אותו לפני שמירה.' : ''; };
+const post = () => { const v = packS(); textDefs.forEach(t => v.texts[t.k] ||= t.d); $('#pvf').contentWindow?.postMessage({ type: 'site-preview', settings: v, gallery: packG() }, location.origin); setTimeout(scan, 500); setTimeout(scan, 1500); };
 // התצוגה נפתחת ישר על החלק שעורכים, ונשארת עליו בזמן שהאתר נטען
 let spot = '', lastText = '';
 const aim = () => { const w = $('#pvf').contentWindow; let on = true, n = 0; ['touchstart', 'wheel', 'pointerdown'].forEach(t => w.addEventListener(t, () => on = false, { once: true, passive: true }));
   const put = () => { if (!on || !$('#pvd').open || n++ > 12) return; try { const t = w.document.querySelector(spot); if (t) w.scrollTo({ top: spot.startsWith('[') ? t.getBoundingClientRect().top + w.scrollY - 160 : t.getBoundingClientRect().top + w.scrollY, behavior: 'instant' }); } catch {} setTimeout(put, 150); }; put(); };
 addEventListener('message', e => { if (e.origin === location.origin && e.data?.type === 'preview-ready') { post(); aim(); } });
-document.querySelectorAll('[data-pv]').forEach(b => b.onclick = async () => { b.disabled = true; await load(); b.disabled = false; if (!ready) return; spot = b.dataset.pv === 'text' ? (lastText ? `[data-e="${lastText}"]` : 'body') : b.dataset.pv; $('#pvd').showModal(); fit(); $('#pvf').src = 'index.html?preview=1&t=' + Date.now(); });
-$('#pvx').onclick = () => $('#pvd').close(); $('#dev').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; devW = +b.dataset.w; $('#dev').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit(); };
+document.querySelectorAll('[data-pv]').forEach(b => b.onclick = async () => { b.disabled = true; await load(); b.disabled = false; if (!ready) return; spot = b.dataset.pv === 'text' ? (lastText ? `[data-e="${lastText}"]` : 'body') : b.dataset.pv; $('#pvw').hidden = true; $('#pvd').showModal(); fit(); $('#pvf').src = 'index.html?preview=1&t=' + Date.now(); });
+$('#pvsave').onclick = () => document.querySelector('section:not([hidden]) [data-pv]')?.click();
+$('#pvx').onclick = () => $('#pvd').close(); $('#dev').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; devW = +b.dataset.w; setTimeout(scan, 400); $('#dev').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit(); };
 addEventListener('resize', () => { if ($('#pvd').open) fit(); });
 
 // ---------- כניסה ----------

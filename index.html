@@ -268,10 +268,10 @@ fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-direction:row-rever
 
 <style>
 .faq{background:#fff;padding:clamp(70px,8vw,110px) 0}
-.faq .list{max-width:860px;margin-top:32px;border-bottom:1px solid var(--line)}
+.faq .list{max-width:none;margin-top:32px;border-bottom:1px solid var(--line)}
 .faq details{border-top:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:600;font-size:calc(20px*var(--fs,1))}
-.faq summary::-webkit-details-marker{display:none}
+.faq summary::-webkit-details-marker{display:none}.faq summary{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}.faq summary:focus{outline:none}.faq summary:focus-visible{outline:2px solid var(--olive);outline-offset:4px;border-radius:6px}
 .faq summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:22px;color:var(--olive);transition:transform .35s cubic-bezier(.4,0,.2,1),background .35s,color .35s}.faq details.op summary::after{transform:rotate(45deg);background:var(--olive);color:#fff;border-color:var(--olive)}
 
 .faq .ans{overflow:hidden}.faq details p{padding:0 0 22px;font-size:calc(19px*var(--fs,1));line-height:1.55;max-width:44em}
