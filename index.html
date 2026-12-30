@@ -316,6 +316,13 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero .k,.hero .tag,.hero .acts,.hero .bt,.hero img{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* live site additions */
+@supports (animation-timeline: scroll()){
+ .hero img{animation:hz linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+ .hero .c{animation:hc linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+ @keyframes hz{to{transform:scale(1.16)}}
+ @keyframes hc{0%,10%{opacity:1;transform:none}77%{opacity:0;transform:translateY(-38px)}100%{opacity:0;transform:translateY(-50px)}}
+}
+@media(prefers-reduced-motion:reduce){.hero img,.hero .c{animation:none!important}}
 .hero .c{padding-top:calc(70px + env(safe-area-inset-top));padding-bottom:calc(100lvh - 100svh + 120px)}
 .hero h1{font-size:clamp(48px,min(12.5vw,16svh),150px)!important;margin:min(10px,1.2svh) 0 min(16px,1.8svh)!important}
 .hero .tag{font-size:clamp(19px,min(4.4vw,3.6svh),30px)!important}
@@ -713,7 +720,7 @@ let lastBg='';const meta=document.querySelector('meta[name=theme-color]');
 let secs=[];const measureSecs=()=>{secs=$$('body > section,body > .tick').map(e=>({t:e.offsetTop,b:e.offsetTop+e.offsetHeight,c:getComputedStyle(e).backgroundColor}))};measureSecs();addEventListener('load',measureSecs);addEventListener('resize',measureSecs);setTimeout(measureSecs,1500);if('ResizeObserver' in window)new ResizeObserver(()=>measureSecs()).observe(document.body);
 const bgAt=yy=>{for(const q of secs)if(yy>=q.t&&yy<q.b)return q.c;return ''};
 let lastY=-1,still=0;
-let topH=64,endAbs=1e9;const geo=()=>{topH=top.offsetHeight||64;endAbs=endActs.getBoundingClientRect().top+scrollY};geo();addEventListener('load',geo);addEventListener('resize',geo);setTimeout(geo,1500);if('ResizeObserver' in window)new ResizeObserver(geo).observe(document.body);
+const SDA=CSS.supports&&CSS.supports('animation-timeline','scroll()');let topH=64,endAbs=1e9;const geo=()=>{topH=top.offsetHeight||64;endAbs=endActs.getBoundingClientRect().top+scrollY};geo();addEventListener('load',geo);addEventListener('resize',geo);setTimeout(geo,1500);if('ResizeObserver' in window)new ResizeObserver(geo).observe(document.body);
 function tick(){
   const y=scrollY,p=cl(y/VH());
   if(y===lastY&&still>150){requestAnimationFrame(tick);return}if(y===lastY)still++;else{still=0;lastY=y}
@@ -724,7 +731,7 @@ function tick(){
   fb.classList.toggle('off',y<VH()*.8||endAbs-y<VH()-20);
   if(!RMf()){
     const iq={top:intro.offsetTop-y,height:intro.offsetHeight};iq.bottom=iq.top+iq.height;if(iq.bottom>0&&iq.top<VH()){const c=(iq.top+iq.height/2-VH()/2)/VH();dzS.forEach((d,k)=>{const tgt=cl((VH()-(iq.top+iq.height*d.at))/(VH()*1.05));d.e+=(tgt-d.e)*.05;const ease=1-Math.pow(1-d.e,3),fx=(1-ease)*d.from;dz[k].style.transform=`translate(${fx}vw,${c*d.py}px) ${d.fl?'scaleX(-1) ':''}rotate(${d.rot+c*d.rr+(1-ease)*d.spin}deg)`;dz[k].style.opacity=(d.op*ease).toFixed(3)})}
-    himg.style.transform=`scale(${1+p*.16})`;hc.style.opacity=cl(1.15-p*1.5);hc.style.transform=`translateY(${p*-50}px)`;
+    if(!SDA&&y<VH()*1.2){himg.style.transform=`scale(${1+p*.16})`;hc.style.opacity=cl(1.15-p*1.5);hc.style.transform=`translateY(${p*-50}px)`}
     
     
   }
