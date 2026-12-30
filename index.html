@@ -316,6 +316,17 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero .k,.hero .tag,.hero .acts,.hero .bt,.hero img{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* live site additions */
+.hero .c{padding-top:calc(70px + env(safe-area-inset-top));padding-bottom:calc(100lvh - 100svh + 120px)}
+.hero h1{font-size:clamp(48px,min(12.5vw,16svh),150px)!important;margin:min(10px,1.2svh) 0 min(16px,1.8svh)!important}
+.hero .tag{font-size:clamp(19px,min(4.4vw,3.6svh),30px)!important}
+.hero .k{font-size:clamp(16px,2.6svh,22px)!important}
+.hero .acts{margin-top:min(34px,3.5svh)!important}
+.hero .tb{padding-block:min(14px,1.6svh)}
+@media(max-height:560px){.hero .bt::after{display:none}}
+.burger i{height:0;background:none;border-top:1px solid currentColor}
+.menu{justify-content:safe center;overflow-y:auto;padding:calc(76px + env(safe-area-inset-top)) 0 40px;gap:0}
+.menu a{font-size:clamp(24px,min(7vw,5.6svh),46px)!important;line-height:1.55!important}
+.menu .mf{margin-top:min(26px,2.5svh)}
 @media(min-width:900px){.gal{padding:clamp(60px,7vw,100px) 0 clamp(50px,6vw,80px)}.gal .hd{margin-bottom:24px}
  .gal figure{flex:0 0 min(36vw,calc((100svh - 300px)*.75),560px)}
  .gal .gbot{display:flex;justify-content:center;margin-top:22px}.gal .gbot .ctl{font-size:22px}.gal .gbot .ctl button{font-size:26px;padding:8px 14px}}
@@ -337,7 +348,7 @@ html,body{background-color:#232b25}
 .rev .qs{min-height:0;transition:height .5s}
 .rev blockquote.long p{font-size:clamp(22px,3.6vw,32px)}
 .rev blockquote.xl p{font-size:clamp(19px,2.8vw,25px);line-height:1.5}
-body{zoom:var(--fs,1)}
+html[style*="--fs"] body{zoom:var(--fs)}
 .rev .st{min-height:1.6em}
 .rev .empty{font:300 clamp(28px,5vw,48px)/1.35 var(--fh);letter-spacing:.03em;margin:22px auto 44px;max-width:18ch}
 .rev .racts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
@@ -635,11 +646,12 @@ const mask=()=>{const g=segs[0],o=ol.getBoundingClientRect(),w=wideQ.matches,L=w
  const m=`linear-gradient(${w?'to left':'to bottom'},${p.join(',')})`;g.style.webkitMaskImage=m;g.style.maskImage=m};
 const place2=()=>{const t=segs[0].style.transform,op=segs[0].style.opacity;place();segs[0].style.transform=t;segs[0].style.opacity=op};
 place2();addEventListener('resize',place2);addEventListener('load',place2);setTimeout(place2,1200);
-const olTick=()=>{const o=ol.getBoundingClientRect();if(o.bottom<-200||o.top>VH()+200){requestAnimationFrame(olTick);return}const z=sn[sn.length-1].getBoundingClientRect();let t;
+let OG=null;const ogm=()=>{const y0=scrollY,o=ol.getBoundingClientRect(),z=sn[sn.length-1].getBoundingClientRect();OG={top:o.top+y0,h:o.height,right:o.right,zl:z.left,zt:z.top+y0,zh:z.height,s:sn.map(x=>{const q=x.getBoundingClientRect();return{l:q.left,w:q.width,t:q.top+y0,h:q.height}})}};addEventListener('load',ogm);addEventListener('resize',ogm);setTimeout(ogm,1600);if('ResizeObserver' in window)new ResizeObserver(ogm).observe(ol);
+const olTick=()=>{if(!OG)ogm();const y0=scrollY,o={top:OG.top-y0,right:OG.right,bottom:OG.top-y0+OG.h};if(o.bottom<-200||o.top>VH()+200){requestAnimationFrame(olTick);return}const z={top:OG.zt-y0,left:OG.zl,height:OG.zh};let t;
  if(wideQ.matches)t=cl((VH()*.85-o.top)/(VH()*.45));else t=cl((VH()*.62-o.top)/((z.top-o.top+z.height/2)||1));
  lp+=(t-lp)*.14;if(Math.abs(t-lp)<.001)lp=t;const g=segs[0];g.style.transform=wideQ.matches?`scaleX(${lp.toFixed(4)})`:`scaleY(${lp.toFixed(4)})`;g.style.opacity=lp>0?1:0;
  const L=wideQ.matches?o.right-z.left:(z.top-o.top+z.height/2);
- sn.forEach(x=>{const q=x.getBoundingClientRect();const pos=wideQ.matches?(o.right-(q.left+q.width/2)):(q.top-o.top+q.height/2);x.classList.toggle('on',lp*L>=pos-4)});requestAnimationFrame(olTick)};
+ sn.forEach((x,k)=>{const g0=OG.s[k],q={left:g0.l,width:g0.w,top:g0.t-y0,height:g0.h};const pos=wideQ.matches?(o.right-(q.left+q.width/2)):(q.top-o.top+q.height/2);x.classList.toggle('on',lp*L>=pos-4)});requestAnimationFrame(olTick)};
 if(RMf()){segs.forEach(g=>g.style.transform='none');sn.forEach(x=>x.classList.add('on'))}else requestAnimationFrame(olTick);
 // video: preload early, play when visible, sound toggle
 const vd=$('.film video'),snd=$('.film .snd');if(vd){
@@ -701,16 +713,17 @@ let lastBg='';const meta=document.querySelector('meta[name=theme-color]');
 let secs=[];const measureSecs=()=>{secs=$$('body > section,body > .tick').map(e=>({t:e.offsetTop,b:e.offsetTop+e.offsetHeight,c:getComputedStyle(e).backgroundColor}))};measureSecs();addEventListener('load',measureSecs);addEventListener('resize',measureSecs);setTimeout(measureSecs,1500);if('ResizeObserver' in window)new ResizeObserver(()=>measureSecs()).observe(document.body);
 const bgAt=yy=>{for(const q of secs)if(yy>=q.t&&yy<q.b)return q.c;return ''};
 let lastY=-1,still=0;
+let topH=64,endAbs=1e9;const geo=()=>{topH=top.offsetHeight||64;endAbs=endActs.getBoundingClientRect().top+scrollY};geo();addEventListener('load',geo);addEventListener('resize',geo);setTimeout(geo,1500);if('ResizeObserver' in window)new ResizeObserver(geo).observe(document.body);
 function tick(){
   const y=scrollY,p=cl(y/VH());
   if(y===lastY&&still>150){requestAnimationFrame(tick);return}if(y===lastY)still++;else{still=0;lastY=y}
   top.classList.toggle('at0',y<4);
   {const c=(y<VH()*.6?'rgb(35, 43, 37)':bgAt(y+60))||'rgb(243, 241, 236)';if(c&&c!==lastBg){lastBg=c;document.documentElement.style.backgroundColor=c;document.body.style.backgroundColor=c;meta&&meta.setAttribute('content',c)}}
   top.classList.toggle('solid',y>VH()*.85);
-  const hb=top.offsetHeight/2;top.classList.toggle('dk',y>VH()*.85&&/rgb\((46, 56, 48|35, 43, 37)\)/.test(bgAt(y+hb)||''));
-  fb.classList.toggle('off',y<VH()*.8||endActs.getBoundingClientRect().top<VH()-20);
+  const hb=topH/2;top.classList.toggle('dk',y>VH()*.85&&/rgb\((46, 56, 48|35, 43, 37)\)/.test(bgAt(y+hb)||''));
+  fb.classList.toggle('off',y<VH()*.8||endAbs-y<VH()-20);
   if(!RMf()){
-    const iq=intro.getBoundingClientRect();if(iq.bottom>0&&iq.top<VH()){const c=(iq.top+iq.height/2-VH()/2)/VH();dzS.forEach((d,k)=>{const tgt=cl((VH()-(iq.top+iq.height*d.at))/(VH()*1.05));d.e+=(tgt-d.e)*.05;const ease=1-Math.pow(1-d.e,3),fx=(1-ease)*d.from;dz[k].style.transform=`translate(${fx}vw,${c*d.py}px) ${d.fl?'scaleX(-1) ':''}rotate(${d.rot+c*d.rr+(1-ease)*d.spin}deg)`;dz[k].style.opacity=(d.op*ease).toFixed(3)})}
+    const iq={top:intro.offsetTop-y,height:intro.offsetHeight};iq.bottom=iq.top+iq.height;if(iq.bottom>0&&iq.top<VH()){const c=(iq.top+iq.height/2-VH()/2)/VH();dzS.forEach((d,k)=>{const tgt=cl((VH()-(iq.top+iq.height*d.at))/(VH()*1.05));d.e+=(tgt-d.e)*.05;const ease=1-Math.pow(1-d.e,3),fx=(1-ease)*d.from;dz[k].style.transform=`translate(${fx}vw,${c*d.py}px) ${d.fl?'scaleX(-1) ':''}rotate(${d.rot+c*d.rr+(1-ease)*d.spin}deg)`;dz[k].style.opacity=(d.op*ease).toFixed(3)})}
     himg.style.transform=`scale(${1+p*.16})`;hc.style.opacity=cl(1.15-p*1.5);hc.style.transform=`translateY(${p*-50}px)`;
     
     
@@ -752,7 +765,7 @@ if(FB&&!PREVIEW)fetch(`https://firestore.googleapis.com/v1/projects/${FB.project
  try{localStorage.setItem('haperach-gallery',JSON.stringify(list))}catch(e){}setGallery(list)}).catch(()=>{});
 // back from a tip or legal page: return to the same spot even when the browser did not keep the page in memory
 const YK='hb-back-y';addEventListener('pagehide',()=>{try{sessionStorage.setItem(YK,JSON.stringify([scrollY,Date.now()]))}catch(e){}});
-try{const n=performance.getEntriesByType('navigation')[0],v=JSON.parse(sessionStorage.getItem(YK)||'null');if(n&&n.type==='back_forward'&&v&&Date.now()-v[1]<18e5){const go=()=>{if(Math.abs(scrollY-v[0])>40){document.documentElement.style.scrollBehavior='auto';scrollTo(0,v[0])}};requestAnimationFrame(go);addEventListener('load',()=>requestAnimationFrame(go))}}catch(e){}
+try{const n=performance.getEntriesByType('navigation')[0],v=JSON.parse(sessionStorage.getItem(YK)||'null');if(n&&n.type==='back_forward'&&v&&Date.now()-v[1]<18e5&&scrollY<5){let moved=false;const stopIt=()=>moved=true;addEventListener('touchstart',stopIt,{once:true,passive:true});addEventListener('wheel',stopIt,{once:true,passive:true});const go=()=>{if(!moved&&Math.abs(scrollY-v[0])>40){document.documentElement.style.scrollBehavior='auto';scrollTo(0,v[0])}};requestAnimationFrame(go);setTimeout(go,250)}}catch(e){}
 const yr=$('#yr');if(yr)yr.textContent=new Date().getFullYear();
 if(window.SITE&&SITE.businessId){const b=$('#biz');b.hidden=false;b.textContent='עוסק / ח.פ '+SITE.businessId}
 })();
