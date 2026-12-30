@@ -316,6 +316,21 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero .k,.hero .tag,.hero .acts,.hero .bt,.hero img{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* live site additions */
+@media(min-width:900px){
+ .ghost{font-size:clamp(150px,14vw,200px);top:56px}
+ .serv .head{margin-top:calc(min(14vw,200px) + 70px)}
+ .tips a:nth-child(2){margin-top:0!important}
+ .gal figure{flex-basis:min(calc((100vw - 48px)/5),calc((100svh - 300px)*.75),560px)!important}
+ .foot{grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:40px;max-width:900px;margin-inline:auto}
+ .foot .hrs div{justify-content:center;gap:18px;max-width:none}
+ .foot .hrs #hours{display:grid;justify-content:center;gap:2px}
+}
+@media(min-width:700px){.tips a:nth-child(2){margin-top:0!important}}
+@media(prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){
+ .rev{overflow:clip;view-timeline:--rv block}
+ .rev img{inset:-12% 0!important;height:124%!important;animation:rp linear both;animation-timeline:--rv;animation-range:cover}
+ @keyframes rp{from{transform:translateY(-8%)}to{transform:translateY(8%)}}
+}}
 @supports (animation-timeline: scroll()){
  .hero img{animation:hz linear both;animation-timeline:scroll(root);animation-range:0 100vh}
  .hero .c{animation:hc linear both;animation-timeline:scroll(root);animation-range:0 100vh}
