@@ -75,7 +75,7 @@ a{color:inherit}
 .menu .mf{margin-top:26px;font-size:15px;font-weight:600;letter-spacing:.1em;color:var(--sage-d)}
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--deeper);color:var(--paper)}
+.hero{position:relative;height:100lvh;min-height:620px;overflow:hidden;background:var(--deeper);color:var(--paper)}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
 .hero img{opacity:0;transition:opacity .6s ease;object-fit:cover;object-position:52% 38%;transform-origin:52% 45%;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% 48%,rgba(30,38,32,.32),transparent 70%),linear-gradient(180deg,rgba(35,43,37,.55),rgba(35,43,37,.3) 25%,rgba(35,43,37,.3) 55%,rgba(35,43,37,.7))}
@@ -85,7 +85,7 @@ a{color:inherit}
 .hero .tag{font:300 clamp(23px,4.4vw,30px)/1.55 var(--fh);max-width:21ch;color:#fff;text-shadow:0 1px 2px rgba(15,20,16,.45),0 2px 26px rgba(15,20,16,.6)}
 .hero .acts{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:34px}
 .hero .tb{color:var(--paper);border-color:rgba(251,250,247,.75)}
-.hero .bt{position:absolute;z-index:2;bottom:28px;left:0;right:0;text-align:center;font:600 16px var(--fb);letter-spacing:.16em;text-shadow:0 1px 2px rgba(15,20,16,.45),0 2px 18px rgba(15,20,16,.55)}
+.hero .bt{position:absolute;z-index:2;bottom:calc(100lvh - 100svh + 28px);left:0;right:0;text-align:center;font:600 16px var(--fb);letter-spacing:.16em;text-shadow:0 1px 2px rgba(15,20,16,.45),0 2px 18px rgba(15,20,16,.55)}
 .hero .bt::after{content:"";display:block;width:1px;height:34px;margin:12px auto 0;background:currentColor;animation:cue 2.2s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 
@@ -316,6 +316,11 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero .k,.hero .tag,.hero .acts,.hero .bt,.hero img{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* live site additions */
+.rev{background:var(--deeper)}
+.hero .hb{position:absolute;inset:-40px;background:#3a4339 center/cover no-repeat;filter:blur(18px) saturate(1.05);transform:scale(1.06)}
+.hero picture{z-index:0}.hero::after{z-index:1}
+.hero .hb+picture img{background:none!important}
+html{transition:background-color .35s}
 [hidden]{display:none!important}
 .skip{position:fixed;top:8px;right:8px;z-index:100;padding:12px 18px;background:var(--deep);color:var(--paper);text-decoration:none;transform:translateY(-200%)}.skip:focus{transform:none}
 .intro:focus{outline:none}
@@ -397,6 +402,7 @@ body{zoom:var(--fs,1)}
 </nav>
 
 <section class="hero">
+  <div class="hb" aria-hidden="true" style="background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDIsWabEOcBu9b8cDWiGL72RkNXL6fKUk469q6+wke7iy4+6KykaR8zk9NwLpfrXc6XAFBz0aiiqZJ//9k=)"></div>
   <picture><source media="(min-width:900px)" srcset="media/hero.jpg"><img data-img="hero" style="background:#dfe2d8 url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDIsWabEOcBu9b8cDWiGL72RkNXL6fKUk469q6+wke7iy4+6KykaR8zk9NwLpfrXc6XAFBz0aiiqZJ//9k=) center/cover" src="media/hero-m.jpg" fetchpriority="high" decoding="sync" alt="חתן וכלה עם זר דליות, אנתוריום וקאלות לבנות"></picture>
   <div class="c">
     <div class="k" data-e="heroK" data-l="שורה קטנה מעל השם">מ־1990</div>
@@ -682,8 +688,11 @@ form.addEventListener('submit',async e=>{e.preventDefault();const name=$('#name'
  b.disabled=false});
 // scroll
 const top=$('.top'),hero=$('.hero'),himg=$('.hero img'),hc=$('.hero .c'),gh=$('#ghost'),rimg=$('.rev img'),fb=$('.fbar'),end=$('.end'),faq=$('#faq'),endActs=$('.end .acts'),darks=$$('.why,.rev,.end'),intro=$('.intro'),dz=$$('.dz img'),dzS=[{from:80,at:.02,py:-60,rot:-14,rr:6,spin:40,op:.22,e:0},{from:95,at:.35,py:-35,rot:8,rr:-5,spin:-50,op:.2,fl:1,e:0},{from:110,at:.55,py:-20,rot:22,rr:4,spin:30,op:.16,e:0}];
+let lastBg='';const meta=document.querySelector('meta[name=theme-color]');
+const bgAt=yy=>{let e=document.elementFromPoint(innerWidth/2,yy);while(e&&e!==document.body){if(e.matches&&e.matches('section,.tick,.end')){const c=getComputedStyle(e).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c}e=e.parentElement}return ''};
 function tick(){
   const y=scrollY,p=cl(y/VH());
+  {top.style.pointerEvents='none';const c=(y<VH()*.6?getComputedStyle(hero).backgroundColor:bgAt(top.offsetHeight+2))||getComputedStyle(document.body).getPropertyValue('--bg');top.style.pointerEvents='';if(c&&c!==lastBg){lastBg=c;document.documentElement.style.backgroundColor=c;meta&&meta.setAttribute('content',c)}}
   top.classList.toggle('solid',y>VH()*.85);
   const hb=top.offsetHeight/2;top.classList.toggle('dk',y>VH()*.85&&darks.some(d=>{const q=d.getBoundingClientRect();return q.top<=hb&&q.bottom>=hb}));
   fb.classList.toggle('off',y<VH()*.8||endActs.getBoundingClientRect().top<VH()-20);
