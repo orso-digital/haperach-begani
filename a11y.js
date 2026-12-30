@@ -5,7 +5,7 @@ let st = { fs: 0, hc: false, still: false, links: false, x: null, y: null };
 try { st = { ...st, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const css = document.createElement('style');
 css.textContent = `
-#a11y{position:fixed;z-index:25;width:${S}px;height:${S}px;direction:rtl;font:18px/1.4 var(--fb,Assistant),Arial,sans-serif}
+#a11y{position:fixed;z-index:45;width:${S}px;height:${S}px;direction:rtl;font:18px/1.4 var(--fb,Assistant),Arial,sans-serif}
 #a11yBtn{width:100%;height:100%;padding:0;border:2px solid var(--sage,#e6e9d6);border-radius:50%;background:var(--olive,#3f4a22);color:#fff;display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #a11yBtn.drag{cursor:grabbing}#a11yBtn svg{width:28px;height:28px;pointer-events:none}
 #a11y :focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 6px #fff}
@@ -39,7 +39,7 @@ const apply = () => {
   dispatchEvent(new Event('a11y'));
 };
 // המיקום נשמר כחלק מהמסך, כדי שיתאים גם אחרי סיבוב הטלפון
-const W = () => root.clientWidth - S, H = () => innerHeight - S, keep = (v, m) => Math.min(m - 8, Math.max(8, v));
+const W = () => root.clientWidth - S, H = () => (root.clientHeight || innerHeight) - S, keep = (v, m) => Math.min(m - 8, Math.max(8, v));
 const place = (x, y) => { x = keep(x, W()); y = keep(y, H()); box.style.left = x + 'px'; box.style.top = y + 'px'; return [x, y]; };
 const put = () => st.x === null ? place(16, H() - 150) : place(st.x * W(), st.y * H());
 const move = (x, y) => { [x, y] = place(x, y); st.x = x / W(); st.y = y / H(); };
@@ -47,7 +47,7 @@ const open = on => { pop.hidden = !on; btn.setAttribute('aria-expanded', on); if
   const b = box.getBoundingClientRect(), low = b.top > innerHeight / 2;
   pop.style.left = Math.max(8, Math.min(b.left, root.clientWidth - pop.offsetWidth - 8)) + 'px';
   pop.style.top = low ? 'auto' : b.bottom + 8 + 'px'; pop.style.bottom = low ? innerHeight - b.top + 8 + 'px' : 'auto';
-  pop.style.maxHeight = (low ? b.top : innerHeight - b.bottom) - 20 + 'px'; };
+  pop.style.maxHeight = (low ? b.top - 84 : innerHeight - b.bottom - 20) + 'px'; };
 let d = null, dragged = false;
 btn.addEventListener('pointerdown', e => { if (e.button) return; const b = box.getBoundingClientRect(); d = { x: e.clientX, y: e.clientY, dx: e.clientX - b.left, dy: e.clientY - b.top }; dragged = false; btn.setPointerCapture(e.pointerId); });
 btn.addEventListener('pointermove', e => { if (!d) return; if (!dragged && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 7) return; if (!dragged) { dragged = true; open(false); btn.classList.add('drag'); } move(e.clientX - d.dx, e.clientY - d.dy); });
@@ -61,6 +61,6 @@ pop.addEventListener('click', e => { if (e.target.closest('a')) return open(fals
   apply(); if (a === 'reset') { put(); open(true); } save(); });
 box.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.preventDefault(); e.stopPropagation(); open(false); btn.focus(); } });
 addEventListener('pointerdown', e => { if (!pop.hidden && !box.contains(e.target)) open(false); });
-addEventListener('resize', () => { put(); open(false); });
+let lastW = root.clientWidth; addEventListener('resize', () => { if (root.clientWidth === lastW) return; lastW = root.clientWidth; put(); open(false); });
 apply(); put();
 }

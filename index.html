@@ -60,7 +60,7 @@ a{color:inherit}
 .burger i{position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .45s,top .45s}
 .burger i:first-child{top:7px}.burger i:last-child{top:16px}
 .top.solid{background:rgba(243,241,236,.72);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);color:var(--deep);padding-block:12px;border-bottom:1px solid rgba(207,210,198,.6)}
-.top.solid.dk{background:rgba(35,43,37,.55);color:#eef0ea;border-bottom-color:rgba(233,235,227,.14)}
+.top.solid.dk{background:rgba(35,43,37,.92);color:#eef0ea;border-bottom-color:rgba(233,235,227,.14)}
 .open .burger i:first-child{top:12px;transform:rotate(45deg)}.open .burger i:last-child{top:12px;transform:rotate(-45deg)}
 .open .top{color:var(--deep);background:transparent;border-color:transparent;backdrop-filter:none}
 
@@ -197,7 +197,7 @@ a{color:inherit}
 
 /* reviews */
 .rev{position:relative;color:var(--paper);text-align:center;overflow:hidden;padding:clamp(100px,14vw,170px) 0}
-.rev img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;filter:grayscale(.85) brightness(.38);will-change:transform}
+.rev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.85) brightness(.38);will-change:transform}
 .rev .in{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 var(--pad)}
 .rev .lbl{color:#d8dbd2}
 .rev .st{letter-spacing:.5em;color:var(--warm);margin:22px 0 4px}
@@ -260,7 +260,7 @@ a{color:inherit}
 .fbar{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;transition:transform .5s,opacity .5s;background:rgba(243,241,236,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(207,210,198,.8)}
 .fbar a{padding:14px 0;text-align:center;text-decoration:none;font:600 16px var(--fb);letter-spacing:.06em;color:var(--deep)}
 .fbar a:first-child{background:var(--deep);color:var(--paper)}
-.fbar.off{transform:translateY(140%);opacity:0}
+.fbar.off{transform:translateY(140%);opacity:0;visibility:hidden;transition:transform .5s,opacity .5s,visibility 0s .5s}
 @media(min-width:900px){.fbar{left:auto;right:24px;width:400px}}
 
 
@@ -570,7 +570,7 @@ body{zoom:var(--fs,1)}
 
 <script src="config.js"></script>
 <script src="reviews.js"></script>
-<script src="a11y.js"></script>
+<script src="a11y.js?v=4"></script>
 <script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -704,7 +704,7 @@ function tick(){
     const iq=intro.getBoundingClientRect();if(iq.bottom>0&&iq.top<VH()){const c=(iq.top+iq.height/2-VH()/2)/VH();dzS.forEach((d,k)=>{const r=dz[k].parentElement.getBoundingClientRect();const tgt=cl((VH()-(iq.top+iq.height*d.at))/(VH()*1.05));d.e+=(tgt-d.e)*.05;const ease=1-Math.pow(1-d.e,3),fx=(1-ease)*d.from;dz[k].style.transform=`translate(${fx}vw,${c*d.py}px) ${d.fl?'scaleX(-1) ':''}rotate(${d.rot+c*d.rr+(1-ease)*d.spin}deg)`;dz[k].style.opacity=(d.op*ease).toFixed(3)})}
     himg.style.transform=`scale(${1+p*.16})`;hc.style.opacity=cl(1.15-p*1.5);hc.style.transform=`translateY(${p*-50}px)`;
     
-    const q=rimg.parentElement.getBoundingClientRect();if(q.bottom>0&&q.top<VH())rimg.style.transform=`translateY(${(q.top/VH())*-8}%)`;
+    
   }
   requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
