@@ -741,6 +741,9 @@ if(FB&&!PREVIEW)fetch(`https://firestore.googleapis.com/v1/projects/${FB.project
  const a=j?.fields?.items?.arrayValue?.values;if(!a)return;
  const list=a.map(v=>{const f=v.mapValue?.fields||{};return[f.f?.stringValue||'',f.alt?.stringValue||'',f.tall?.booleanValue?1:0]}).filter(x=>x[0]);
  try{localStorage.setItem('haperach-gallery',JSON.stringify(list))}catch(e){}setGallery(list)}).catch(()=>{});
+// back from a tip or legal page: return to the same spot even when the browser did not keep the page in memory
+const YK='hb-back-y';addEventListener('pagehide',()=>{try{sessionStorage.setItem(YK,JSON.stringify([scrollY,Date.now()]))}catch(e){}});
+try{const n=performance.getEntriesByType('navigation')[0],v=JSON.parse(sessionStorage.getItem(YK)||'null');if(n&&n.type==='back_forward'&&v&&Date.now()-v[1]<18e5){const go=()=>{if(Math.abs(scrollY-v[0])>40){document.documentElement.style.scrollBehavior='auto';scrollTo(0,v[0])}};requestAnimationFrame(go);addEventListener('load',()=>requestAnimationFrame(go))}}catch(e){}
 const yr=$('#yr');if(yr)yr.textContent=new Date().getFullYear();
 if(window.SITE&&SITE.businessId){const b=$('#biz');b.hidden=false;b.textContent='עוסק / ח.פ '+SITE.businessId}
 })();
