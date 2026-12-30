@@ -316,6 +316,7 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero .k,.hero .tag,.hero .acts,.hero .bt,.hero img{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* live site additions */
+.top.at0{position:absolute}
 html,body{background-color:#232b25}
 .gal figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
 .intro,.serv,.gal,.tips{background-color:var(--bg)}
@@ -630,7 +631,7 @@ const mask=()=>{const g=segs[0],o=ol.getBoundingClientRect(),w=wideQ.matches,L=w
  const m=`linear-gradient(${w?'to left':'to bottom'},${p.join(',')})`;g.style.webkitMaskImage=m;g.style.maskImage=m};
 const place2=()=>{const t=segs[0].style.transform,op=segs[0].style.opacity;place();segs[0].style.transform=t;segs[0].style.opacity=op};
 place2();addEventListener('resize',place2);addEventListener('load',place2);setTimeout(place2,1200);
-const olTick=()=>{const o=ol.getBoundingClientRect(),z=sn[sn.length-1].getBoundingClientRect();let t;
+const olTick=()=>{const o=ol.getBoundingClientRect();if(o.bottom<-200||o.top>VH()+200){requestAnimationFrame(olTick);return}const z=sn[sn.length-1].getBoundingClientRect();let t;
  if(wideQ.matches)t=cl((VH()*.85-o.top)/(VH()*.45));else t=cl((VH()*.62-o.top)/((z.top-o.top+z.height/2)||1));
  lp+=(t-lp)*.14;if(Math.abs(t-lp)<.001)lp=t;const g=segs[0];g.style.transform=wideQ.matches?`scaleX(${lp.toFixed(4)})`:`scaleY(${lp.toFixed(4)})`;g.style.opacity=lp>0?1:0;
  const L=wideQ.matches?o.right-z.left:(z.top-o.top+z.height/2);
@@ -693,15 +694,19 @@ form.addEventListener('submit',async e=>{e.preventDefault();const name=$('#name'
 // scroll
 const top=$('.top'),hero=$('.hero'),himg=$('.hero img'),hc=$('.hero .c'),gh=$('#ghost'),rimg=$('.rev img'),fb=$('.fbar'),end=$('.end'),faq=$('#faq'),endActs=$('.end .acts'),darks=$$('.why,.rev,.end'),intro=$('.intro'),dz=$$('.dz img'),dzS=[{from:80,at:.02,py:-60,rot:-14,rr:6,spin:40,op:.22,e:0},{from:95,at:.35,py:-35,rot:8,rr:-5,spin:-50,op:.2,fl:1,e:0},{from:110,at:.55,py:-20,rot:22,rr:4,spin:30,op:.16,e:0}];
 let lastBg='';const meta=document.querySelector('meta[name=theme-color]');
-const bgAt=yy=>{let e=document.elementFromPoint(innerWidth/2,yy);while(e&&e!==document.body){if(e.matches&&e.matches('section,.tick,.end')){const c=getComputedStyle(e).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c}e=e.parentElement}return ''};
+let secs=[];const measureSecs=()=>{secs=$$('body > section,body > .tick').map(e=>({t:e.offsetTop,b:e.offsetTop+e.offsetHeight,c:getComputedStyle(e).backgroundColor}))};measureSecs();addEventListener('load',measureSecs);addEventListener('resize',measureSecs);setTimeout(measureSecs,1500);if('ResizeObserver' in window)new ResizeObserver(()=>measureSecs()).observe(document.body);
+const bgAt=yy=>{for(const q of secs)if(yy>=q.t&&yy<q.b)return q.c;return ''};
+let lastY=-1,still=0;
 function tick(){
   const y=scrollY,p=cl(y/VH());
-  {top.style.pointerEvents='none';const c=(y<VH()*.6?getComputedStyle(hero).backgroundColor:bgAt(top.offsetHeight+2))||getComputedStyle(document.body).getPropertyValue('--bg');top.style.pointerEvents='';if(c&&c!==lastBg){lastBg=c;document.documentElement.style.backgroundColor=c;document.body.style.backgroundColor=c;meta&&meta.setAttribute('content',c)}}
+  if(y===lastY&&still>150){requestAnimationFrame(tick);return}if(y===lastY)still++;else{still=0;lastY=y}
+  top.classList.toggle('at0',y<4);
+  {const c=(y<VH()*.6?'rgb(35, 43, 37)':bgAt(y+60))||'rgb(243, 241, 236)';if(c&&c!==lastBg){lastBg=c;document.documentElement.style.backgroundColor=c;document.body.style.backgroundColor=c;meta&&meta.setAttribute('content',c)}}
   top.classList.toggle('solid',y>VH()*.85);
-  const hb=top.offsetHeight/2;top.classList.toggle('dk',y>VH()*.85&&darks.some(d=>{const q=d.getBoundingClientRect();return q.top<=hb&&q.bottom>=hb}));
+  const hb=top.offsetHeight/2;top.classList.toggle('dk',y>VH()*.85&&/rgb\((46, 56, 48|35, 43, 37)\)/.test(bgAt(y+hb)||''));
   fb.classList.toggle('off',y<VH()*.8||endActs.getBoundingClientRect().top<VH()-20);
   if(!RMf()){
-    const iq=intro.getBoundingClientRect();if(iq.bottom>0&&iq.top<VH()){const c=(iq.top+iq.height/2-VH()/2)/VH();dzS.forEach((d,k)=>{const r=dz[k].parentElement.getBoundingClientRect();const tgt=cl((VH()-(iq.top+iq.height*d.at))/(VH()*1.05));d.e+=(tgt-d.e)*.05;const ease=1-Math.pow(1-d.e,3),fx=(1-ease)*d.from;dz[k].style.transform=`translate(${fx}vw,${c*d.py}px) ${d.fl?'scaleX(-1) ':''}rotate(${d.rot+c*d.rr+(1-ease)*d.spin}deg)`;dz[k].style.opacity=(d.op*ease).toFixed(3)})}
+    const iq=intro.getBoundingClientRect();if(iq.bottom>0&&iq.top<VH()){const c=(iq.top+iq.height/2-VH()/2)/VH();dzS.forEach((d,k)=>{const tgt=cl((VH()-(iq.top+iq.height*d.at))/(VH()*1.05));d.e+=(tgt-d.e)*.05;const ease=1-Math.pow(1-d.e,3),fx=(1-ease)*d.from;dz[k].style.transform=`translate(${fx}vw,${c*d.py}px) ${d.fl?'scaleX(-1) ':''}rotate(${d.rot+c*d.rr+(1-ease)*d.spin}deg)`;dz[k].style.opacity=(d.op*ease).toFixed(3)})}
     himg.style.transform=`scale(${1+p*.16})`;hc.style.opacity=cl(1.15-p*1.5);hc.style.transform=`translateY(${p*-50}px)`;
     
     
