@@ -78,7 +78,7 @@ a{color:inherit}
 .hero{position:relative;height:100lvh;min-height:620px;overflow:hidden;background:var(--deeper);color:var(--paper)}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
 .hero img{opacity:0;transition:opacity .6s ease;object-fit:cover;object-position:52% 38%;transform-origin:52% 45%;will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% 48%,rgba(30,38,32,.32),transparent 70%),linear-gradient(180deg,rgba(35,43,37,.55),rgba(35,43,37,.3) 25%,rgba(35,43,37,.3) 55%,rgba(35,43,37,.7))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#232b25 0,rgba(35,43,37,.9) 28px,rgba(35,43,37,.72) 64px,rgba(35,43,37,.48) 110px,rgba(35,43,37,.26) 160px,rgba(35,43,37,.1) 210px,transparent 260px),radial-gradient(ellipse 70% 40% at 50% 48%,rgba(30,38,32,.32),transparent 70%),linear-gradient(180deg,rgba(35,43,37,.55),rgba(35,43,37,.3) 25%,rgba(35,43,37,.3) 55%,rgba(35,43,37,.7))}
 .hero .c{text-shadow:0 1px 18px rgba(20,26,22,.55);position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--pad);will-change:opacity,transform}
 .hero .k{text-shadow:0 1px 2px rgba(15,20,16,.45),0 2px 20px rgba(15,20,16,.55);font:300 22px var(--fh);letter-spacing:.3em;opacity:.9}
 .hero h1{font-size:clamp(62px,14vw,150px);letter-spacing:.06em;line-height:1;margin:10px 0 16px}
@@ -316,9 +316,11 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero .k,.hero .tag,.hero .acts,.hero .bt,.hero img{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* live site additions */
+html,body{background-color:#232b25}
+.gal figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
 .intro,.serv,.gal,.tips{background-color:var(--bg)}
 .rev{background:var(--deeper)}
-.hero .hb{opacity:0;transition:opacity .3s;position:absolute;inset:-40px;background:#3a4339 center/cover no-repeat;filter:blur(18px) saturate(1.05);transform:scale(1.06)}
+.hero .hb{opacity:0;transition:opacity .3s;position:absolute;inset:-40px;background:#3a4339 center/cover no-repeat;filter:blur(26px) saturate(1.05);transform:scale(1.1)}
 .hero picture{z-index:0}.hero::after{z-index:1}
 .hero .hb+picture img{background:none!important}
 .slow .hero .hb{opacity:1}
@@ -333,7 +335,7 @@ a{color:inherit}
 .rev blockquote.xl p{font-size:clamp(19px,2.8vw,25px);line-height:1.5}
 body{zoom:var(--fs,1)}
 .rev .st{min-height:1.6em}
-.rev .empty{font:300 clamp(24px,4vw,34px)/1.45 var(--fh);letter-spacing:.03em;margin:28px auto 40px;max-width:22ch}
+.rev .empty{font:300 clamp(28px,5vw,48px)/1.35 var(--fh);letter-spacing:.03em;margin:22px auto 44px;max-width:18ch}
 .rev .racts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
 .rev button.sb{background:none;cursor:pointer;color:var(--paper)}
 .gal .vi{position:relative;display:block}
@@ -603,8 +605,8 @@ const upd=()=>{if(!fg.length)return;const i=cur();fg.forEach((f,k)=>f.classList.
 const mkFig=(it,real)=>{const fi=document.createElement('figure'),sp=document.createElement('span'),im=new Image(),fc=document.createElement('figcaption');sp.className='vi';im.decoding='async';im.setAttribute('fetchpriority','low');im.alt=it.cap;if(it.lq)im.style.background=`#dfe2d8 url(${it.lq}) center/cover`;else im.style.background='#dfe2d8';im.src=it.img;sp.append(im);
  if(it.v)sp.insertAdjacentHTML('beforeend','<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>');fc.textContent=it.cap;fi.append(sp,fc);
  if(real){fi.tabIndex=0;fi.setAttribute('role','button');fi.setAttribute('aria-label',(it.v?'סרטון: ':'תמונה: ')+(it.cap||'מהגלריה'))}else{fi.setAttribute('aria-hidden','true');fi.tabIndex=-1}return fi};
-const buildGal=list=>{list=(list||[]).filter(x=>x&&x[0]);if(!list.length)return;const k=JSON.stringify(list.map(x=>[x[0],x[1]]));if(k===galKey)return;galKey=k;
- items=list.map(([f,alt])=>{const v=isV(f),img=v?posterOf(f):srcOf(f);return{v,src:srcOf(f),img,lq:lqOf(img),cap:String(alt||'').replace(/^סרטון:\s*/,'')}});N=items.length;
+const buildGal=list=>{list=(list||[]).filter(x=>x&&x[0]&&!isV(x[0]));if(!list.length)return;const k=JSON.stringify(list.map(x=>[x[0],x[1]]));if(k===galKey)return;galKey=k;
+ items=list.map(([f,alt])=>{const v=isV(f),img=v?posterOf(f):srcOf(f);return{v,src:srcOf(f),img,lq:lqOf(img),cap:String(alt||'').replace(/^סרטון:\s*/,'').split(/[,،]/)[0].trim()}});N=items.length;
  const fr=document.createDocumentFragment();for(let c=0;c<2*C+1;c++)items.forEach(it=>fr.append(mkFig(it,c===C)));st.replaceChildren(fr);fg=$$('figure',st);
  fg.forEach((f,k)=>{f.addEventListener('click',()=>openL(k%N));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openL(k%N)}})});
  lbt.replaceChildren(...items.map((it,k)=>{const b=document.createElement('button'),im=new Image();b.setAttribute('aria-label',(it.v?'סרטון ':'תמונה ')+(k+1));im.alt='';im.loading='lazy';im.src=it.img;b.append(im);if(it.v)b.insertAdjacentHTML('beforeend','<span class="pl" aria-hidden="true">▶</span>');b.onclick=()=>showL(k);return b}));tb=$$('button',lbt);
@@ -668,12 +670,12 @@ setInterval(()=>{if(run&&qs.length>1&&!document.hidden)show(qi+1)},6000);
 $('.rev .rn').onclick=()=>{show(qi+1);stop()};$('.rev .rp').onclick=()=>{show(qi-1);stop()};
 rs.onclick=()=>run?stop():go();qsEl.onclick=()=>run?stop():go();
 const rvMsg=t=>{qsEl.replaceChildren();qs=[];ds=[];fitQs();rctl.hidden=true;rvEmpty.textContent=t;rvEmpty.hidden=false;stars.textContent='★★★★★';stars.removeAttribute('aria-label')};
-const setRev=rows=>{if(!rows||!rows.length)return rvMsg('עוד אין כאן ביקורות. נשמח אם תהיו הראשונים לכתוב.');rvEmpty.hidden=true;
+const setRev=rows=>{if(!rows||!rows.length)return rvMsg('״הביקורת הראשונה כאן יכולה להיות שלכם.״');rvEmpty.hidden=true;
  qsEl.replaceChildren(...rows.map(r=>{const b=document.createElement('blockquote'),p=document.createElement('p'),c=document.createElement('cite'),t=String(r.text||'').trim();b.dataset.r=r.rating;if(t.length>110)b.classList.add('long');if(t.length>260)b.classList.add('xl');p.textContent='״'+t+'״';c.textContent=r.name||'';b.append(p,c);return b}));qs=$$('blockquote',qsEl);
  dotsEl.replaceChildren(...rows.slice(0,12).map((r,k)=>{const d=document.createElement('button');d.setAttribute('aria-label','ביקורת '+(k+1));d.onclick=()=>{show(k);stop()};return d}));ds=$$('button',dotsEl);dotsEl.hidden=rows.length>12;
  rctl.hidden=rows.length<2;qi=0;show(0);requestAnimationFrame(fitQs);setTimeout(fitQs,600)};
 addEventListener('resize',fitQs);document.fonts&&document.fonts.ready.then(fitQs);
-if(window.Reviews)Reviews.watchApproved(setRev,()=>rvMsg('לא הצלחנו לטעון את הביקורות. נסו לרענן את העמוד.'));else rvMsg('עוד אין כאן ביקורות. נשמח אם תהיו הראשונים לכתוב.');
+if(window.Reviews)Reviews.watchApproved(setRev,()=>rvMsg('לא הצלחנו לטעון את הביקורות. נסו לרענן את העמוד.'));else rvMsg('״הביקורת הראשונה כאן יכולה להיות שלכם.״');
 // write a review
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.6 7L12 17.6l-6.4 3.6 1.6-7L1.8 9.4 9 8.6z"/></svg>';
 $('#pick').innerHTML=[5,4,3,2,1].map(n=>`<input type="radio" name="rating" id="r${n}" value="${n}" aria-label="${n} ${n===1?'כוכב':'כוכבים'}"><label for="r${n}">${star}</label>`).join('');
