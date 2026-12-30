@@ -316,6 +316,9 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero .k,.hero .tag,.hero .acts,.hero .bt,.hero img{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* live site additions */
+@media(min-width:900px){.gal{padding:clamp(60px,7vw,100px) 0 clamp(50px,6vw,80px)}.gal .hd{margin-bottom:24px}
+ .gal figure{flex:0 0 min(36vw,calc((100svh - 300px)*.75),560px)}
+ .gal .gbot{display:flex;justify-content:center;margin-top:22px}.gal .gbot .ctl{font-size:22px}.gal .gbot .ctl button{font-size:26px;padding:8px 14px}}
 .top.at0{position:absolute}
 html,body{background-color:#232b25}
 .gal figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
@@ -619,6 +622,7 @@ st.addEventListener('scroll',()=>{upd();clearTimeout(tmo);tmo=setTimeout(wrap,42
 if('onscrollend' in window)st.addEventListener('scrollend',()=>{clearTimeout(tmo);wrap()});
 const step=d=>{if(!fg.length)return;busy=true;st.scrollTo({left:center(cur()+d),behavior:'smooth'});setTimeout(()=>{busy=false;wrap()},650)};
 $('.gal .nx').onclick=()=>step(1);$('.gal .pv').onclick=()=>step(-1);
+{const ctl=$('.gal .ctl'),hd=$('.gal .hd'),bot=document.createElement('div');bot.className='gbot';st.after(bot);const mq=matchMedia('(min-width:900px)');const mv=()=>{(mq.matches?bot:hd).append(ctl)};mv();mq.addEventListener('change',mv)}
 // order glow line (segments between numbers)
 const ol=$('#steps'),segs=$$('.oline i'),sn=$$('.order .sn');let lp=0;
 const wideQ=matchMedia('(min-width:700px)');
