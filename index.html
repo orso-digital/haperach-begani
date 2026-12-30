@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="media/hero-m.jpg" media="(max-width:899px)" fetchpriority="high">
 <link rel="preload" as="image" href="media/hero.jpg" media="(min-width:900px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/noto-serif-hebrew-hebrew-300-normal.woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="fonts.css?v=3">
 <script>(()=>{const FONTS={elegant:['Frank Ruhl Libre:wght@300;400;700','Heebo:wght@400;600;700'],modern:['Rubik:wght@300;400;600;700'],festive:['Suez One:wght@400','Assistant:wght@400;600;700'],soft:['Varela Round:wght@400'],hand:['Amatic SC:wght@400;700','Heebo:wght@400;600;700']};
 const hx=h=>/^#[0-9a-f]{6}$/i.test(h||'')?[1,3,5].map(i=>parseInt(h.substr(i,2),16)):null,mx=(a,b,t)=>a.map((v,i)=>Math.round(v*t+b[i]*(1-t))),hs=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''),W=[255,255,255],K=[0,0,0],C=['--sage','--sage-d','--bg2','--bg','--line','--deep','--deeper','--olive'];
 window.hbTheme=T=>{T=T||{};const R=document.documentElement.style,P=hx(T.theme_c1),L=hx(T.theme_c2),D=hx(T.theme_c3);
@@ -316,12 +316,13 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero .k,.hero .tag,.hero .acts,.hero .bt,.hero img{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* live site additions */
+.intro,.serv,.gal,.tips{background-color:var(--bg)}
 .rev{background:var(--deeper)}
 .hero .hb{opacity:0;transition:opacity .3s;position:absolute;inset:-40px;background:#3a4339 center/cover no-repeat;filter:blur(18px) saturate(1.05);transform:scale(1.06)}
 .hero picture{z-index:0}.hero::after{z-index:1}
 .hero .hb+picture img{background:none!important}
 .slow .hero .hb{opacity:1}
-html{transition:background-color .35s}
+
 [hidden]{display:none!important}
 .skip{position:fixed;top:8px;right:8px;z-index:100;padding:12px 18px;background:var(--deep);color:var(--paper);text-decoration:none;transform:translateY(-200%)}.skip:focus{transform:none}
 .intro:focus{outline:none}
@@ -693,7 +694,7 @@ let lastBg='';const meta=document.querySelector('meta[name=theme-color]');
 const bgAt=yy=>{let e=document.elementFromPoint(innerWidth/2,yy);while(e&&e!==document.body){if(e.matches&&e.matches('section,.tick,.end')){const c=getComputedStyle(e).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c}e=e.parentElement}return ''};
 function tick(){
   const y=scrollY,p=cl(y/VH());
-  {top.style.pointerEvents='none';const c=(y<VH()*.6?getComputedStyle(hero).backgroundColor:bgAt(top.offsetHeight+2))||getComputedStyle(document.body).getPropertyValue('--bg');top.style.pointerEvents='';if(c&&c!==lastBg){lastBg=c;document.documentElement.style.backgroundColor=c;meta&&meta.setAttribute('content',c)}}
+  {top.style.pointerEvents='none';const c=(y<VH()*.6?getComputedStyle(hero).backgroundColor:bgAt(top.offsetHeight+2))||getComputedStyle(document.body).getPropertyValue('--bg');top.style.pointerEvents='';if(c&&c!==lastBg){lastBg=c;document.documentElement.style.backgroundColor=c;document.body.style.backgroundColor=c;meta&&meta.setAttribute('content',c)}}
   top.classList.toggle('solid',y>VH()*.85);
   const hb=top.offsetHeight/2;top.classList.toggle('dk',y>VH()*.85&&darks.some(d=>{const q=d.getBoundingClientRect();return q.top<=hb&&q.bottom>=hb}));
   fb.classList.toggle('off',y<VH()*.8||endActs.getBoundingClientRect().top<VH()-20);
